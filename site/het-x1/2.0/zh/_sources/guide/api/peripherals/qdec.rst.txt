@@ -1,48 +1,188 @@
 QDEC 正交解码器（het_qdec.h）
 =============================
 
-源文件：``platform/hal/api/het_qdec.h``
+``sdk/include/hal_api/het_qdec.h``
 
-概述
-----
+传入实例与配置，启动后读取计数和方向。软件解码路径需周期调用 ``het_qdec_process``。清零前保存计数，退出时停止并注销回调。
 
-Het-X1 集成 1 路正交解码器，可读取旋转编码器的计数和方向，适用于旋钮、滚轮和位置检测。
+X1 状态接口成功返回 ``HET_OK`` （0）。默认配置函数返回配置结构。
 
-用法
-----
+函数声明与参数
+--------------
 
-取得默认配置并初始化实例后启动计数，周期读取计数值和方向。使用回调时先注册，停止后再反初始化。
+.. index:: single: het_qdec_def_cfg
 
-典型流程
---------
+.. rst-class:: api-entry
 
-#. 获取默认配置或准备板级配置。
-#. 初始化外设并检查返回值。
-#. 执行读写、控制或回调注册操作。
-#. 停止异步来源并反初始化外设。
-
-示例
-----
+het_qdec_def_cfg
+^^^^^^^^^^^^^^^^
 
 .. code-block:: c
 
-   #include "het_qdec.h"
+   het_qdec_config_t het_qdec_def_cfg(void);
 
-   int qdec_read_count(het_qdec_id_t id, int32_t *count)
-   {
-       het_qdec_config_t cfg = het_qdec_def_cfg();
-       int ret = het_qdec_init(id, &cfg);
-       if (ret != HET_OK) return ret;
-       if ((ret = het_qdec_start(id)) == HET_OK)
-           ret = het_qdec_get_count(id, count);
-       het_qdec_stop(id);
-       het_qdec_deinit(id);
-       return ret;
-   }
+获取正交编码器默认配置。
 
-API 介绍
---------
+* **返回值** 默认配置：软件模式、滤波长度 4、软件扫描周期 1 ms，输入为 PA0 和 PA1。
 
-.. doxygenfile:: het_qdec.h
-   :project: bt8790
-   :sections: func
+.. index:: single: het_qdec_init
+
+.. rst-class:: api-entry
+
+het_qdec_init
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_init(het_qdec_id_t id, const het_qdec_config_t *config);
+
+初始化正交编码器实例。
+
+* ``id`` 编码器实例 ID；硬件模式仅支持 HET_QDEC_ID_HW。
+* ``config`` 编码器配置，不可为 NULL。
+* **返回值** HET_OK 表示成功，否则返回 HET 错误码。
+
+.. index:: single: het_qdec_deinit
+
+.. rst-class:: api-entry
+
+het_qdec_deinit
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_deinit(het_qdec_id_t id);
+
+反初始化正交编码器实例并释放相关资源。
+
+* ``id`` 编码器实例 ID。
+* **返回值** HET_OK 表示成功，否则返回 HET 错误码。
+
+.. index:: single: het_qdec_start
+
+.. rst-class:: api-entry
+
+het_qdec_start
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_start(het_qdec_id_t id);
+
+启动正交编码器计数和事件检测。
+
+* ``id`` 编码器实例 ID。
+* **返回值** HET_OK 表示成功，否则返回 HET 错误码。
+
+.. index:: single: het_qdec_stop
+
+.. rst-class:: api-entry
+
+het_qdec_stop
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_stop(het_qdec_id_t id);
+
+停止正交编码器计数和事件检测。
+
+* ``id`` 编码器实例 ID。
+* **返回值** HET_OK 表示成功，否则返回 HET 错误码。
+
+.. index:: single: het_qdec_get_count
+
+.. rst-class:: api-entry
+
+het_qdec_get_count
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_get_count(het_qdec_id_t id, int32_t *count);
+
+获取编码器累计计数值。
+
+* ``id`` 编码器实例 ID。
+* ``count`` 累计计数值输出指针；正向事件加一，反向事件减一。
+* **返回值** HET_OK 表示成功，否则返回 HET 错误码。
+
+.. index:: single: het_qdec_get_direction
+
+.. rst-class:: api-entry
+
+het_qdec_get_direction
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_get_direction(het_qdec_id_t id, het_qdec_direction_t *direction);
+
+获取编码器最近一次运动方向。
+
+* ``id`` 编码器实例 ID。
+* ``direction`` 运动方向输出指针。
+* **返回值** HET_OK 表示成功，否则返回 HET 错误码。
+
+.. index:: single: het_qdec_clear_count
+
+.. rst-class:: api-entry
+
+het_qdec_clear_count
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_clear_count(het_qdec_id_t id);
+
+清零累计计数，并将运动方向重置为静止。
+
+* ``id`` 编码器实例 ID。
+* **返回值** HET_OK 表示成功，否则返回 HET 错误码。
+
+.. index:: single: het_qdec_register_cb
+
+.. rst-class:: api-entry
+
+het_qdec_register_cb
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_register_cb(het_qdec_id_t id, het_qdec_cb_t cb, void *user_ctx);
+
+注册编码器转动事件回调。
+
+* ``id`` 编码器实例 ID。
+* ``cb`` 事件回调函数，不可为 NULL。（回调函数需增加 AT(.com_text.qdec) 修饰）
+* ``user_ctx`` 用户上下文，触发事件时原样传给回调函数。
+* **返回值** HET_OK 表示成功，否则返回 HET 错误码。
+
+.. index:: single: het_qdec_unregister_cb
+
+.. rst-class:: api-entry
+
+het_qdec_unregister_cb
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_unregister_cb(het_qdec_id_t id);
+
+注销编码器转动事件回调。
+
+* ``id`` 编码器实例 ID。
+* **返回值** HET_OK 表示成功，否则返回 HET 错误码。
+
+.. index:: single: het_qdec_process
+
+.. rst-class:: api-entry
+
+het_qdec_process
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_qdec_process(void);
+
+对编码器的两个输入引脚执行一次采样和软件解码。

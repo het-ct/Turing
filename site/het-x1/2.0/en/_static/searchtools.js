@@ -62,7 +62,8 @@ const _displayItem = (item, searchTerms, highlightTerms) => {
   const docBuilder = DOCUMENTATION_OPTIONS.BUILDER;
   const docFileSuffix = DOCUMENTATION_OPTIONS.FILE_SUFFIX;
   const docLinkSuffix = DOCUMENTATION_OPTIONS.LINK_SUFFIX;
-  const showSearchSummary = DOCUMENTATION_OPTIONS.SHOW_SEARCH_SUMMARY;
+  // Offline pages can use the index but cannot fetch snippets from sibling files.
+  const showSearchSummary = window.location.protocol !== "file:" && DOCUMENTATION_OPTIONS.SHOW_SEARCH_SUMMARY;
   const contentRoot = document.documentElement.dataset.content_root;
 
   const [docName, title, anchor, descr, score, _filename, kind] = item;
@@ -365,7 +366,7 @@ const Search = {
             filenames[file],
             SearchResultKind.index,
           ];
-          if (isMain) {
+          if (isMain || (entry === queryLower && entry.startsWith("het_"))) {
             normalResults.push(result);
           } else {
             nonMainIndexResults.push(result);
@@ -401,7 +402,9 @@ const Search = {
     // note the reversing of results, so that in the case of duplicates, the highest-scoring entry is kept
     let seen = new Set();
     results = results.reverse().reduce((acc, result) => {
-      let resultStr = result.slice(0, 4).concat([result[5]]).map(v => String(v)).join(',');
+      // The heading, index entry and body can all match the same API symbol.
+      const exactSymbol = queryLower.startsWith("het_") && Object.hasOwn(indexEntries, queryLower);
+      const resultStr = exactSymbol ? result[0] : result.slice(0, 4).concat([result[5]]).map(v => String(v)).join(',');
       if (!seen.has(resultStr)) {
         acc.push(result);
         seen.add(resultStr);

@@ -1,0 +1,260 @@
+het_dropdown 下拉列表
+=====================
+
+``sdk/include/ui_api/het_dropdown.h``
+
+创建前请检查 :doc:`../api/ui` 的公共类型与页面生命周期。
+
+接口声明
+--------
+
+.. index:: single: het_dropdown_create
+
+.. rst-class:: api-entry
+
+het_dropdown_create
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void *het_dropdown_create(compo_form_t *frm, uint8_t visble_cnt);
+
+创建一个下拉选择组件
+
+* ``frm`` 所属窗体
+* ``visble_cnt`` 下拉列表可见选项数（超出则需滚动）
+* **返回值** 成功时为组件对象，失败时为 NULL。
+
+.. index:: single: het_dropdown_set_geometry
+
+.. rst-class:: api-entry
+
+het_dropdown_set_geometry
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_geometry(void *obj, const rect_t rect);
+
+设置几何属性（中心坐标 + 宽高）
+
+* ``obj`` 下拉组件对象指针
+* ``rect`` 几何属性（传值）
+
+.. index:: single: het_dropdown_set_button_area
+
+.. rst-class:: api-entry
+
+het_dropdown_set_button_area
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_button_area(void *obj, void *button);
+
+绑定主按钮区域
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+* ``button`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+
+.. index:: single: het_dropdown_set_options
+
+.. rst-class:: api-entry
+
+het_dropdown_set_options
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_options(void *obj, const char **opts, uint16_t opt_cnt);
+
+设置选项列表
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+* ``opts`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``opt_cnt`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+
+.. index:: single: het_dropdown_set_selected
+
+.. rst-class:: api-entry
+
+het_dropdown_set_selected
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_selected(void *obj, uint16_t idx);
+
+直接跳转到指定索引（无动画）
+
+* ``obj`` 下拉组件对象指针
+* ``idx`` 目标索引（0-based）
+
+.. index:: single: het_dropdown_set_row_height
+
+.. rst-class:: api-entry
+
+het_dropdown_set_row_height
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_row_height(void *obj, int16_t row_h);
+
+设置下拉列表每行高度
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+* ``row_h`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+
+.. index:: single: het_dropdown_set_color
+
+.. rst-class:: api-entry
+
+het_dropdown_set_color
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_color(
+       void *obj,
+       uint16_t bg_color,
+       uint16_t text_color,
+       uint16_t sel_bg_color,
+       uint16_t sel_text_color);
+
+设置配色方案
+
+* ``obj`` 下拉组件对象指针
+* ``bg_color`` 普通背景色（RGB565）
+* ``text_color`` 普通文字色（RGB565）
+* ``sel_bg_color`` 选中项背景色（RGB565）
+* ``sel_text_color`` 选中项文字色（RGB565）
+
+.. index:: single: het_dropdown_set_font
+
+.. rst-class:: api-entry
+
+het_dropdown_set_font
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_font(void *obj, uint32_t font);
+
+设置字体
+
+* ``obj`` 对象指针
+* ``font`` 字体资源地址
+
+.. index:: single: het_dropdown_set_radius
+
+.. rst-class:: api-entry
+
+het_dropdown_set_radius
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_radius(void *obj, uint16_t radius);
+
+设置圆角半径
+
+* ``obj`` 对象指针
+* ``radius`` 圆角半径（0 = 直角）
+
+.. index:: single: het_dropdown_set_inf
+
+.. rst-class:: api-entry
+
+het_dropdown_set_inf
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_inf(void *obj, bool inf);
+
+启用/禁用无限循环滚动
+
+* ``obj`` 下拉组件对象指针
+* ``inf`` true = 首尾相接循环，false = 两端限位
+
+.. index:: single: het_dropdown_set_visible
+
+.. rst-class:: api-entry
+
+het_dropdown_set_visible
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_visible(void *obj, bool visible);
+
+设置下拉组件可见性
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+* ``visible`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+
+.. index:: single: het_dropdown_set_slot
+
+.. rst-class:: api-entry
+
+het_dropdown_set_slot
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_slot(void *dropdown, event_cb slot, void *user_data);
+
+注册值变更回调
+
+* ``dropdown`` 下拉组件对象指针
+* ``slot`` 回调函数   event_cb
+* ``user_data`` 透传用户数据
+
+.. index:: single: het_dropdown_set_physics
+
+.. rst-class:: api-entry
+
+het_dropdown_set_physics
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_physics(void *obj, const het_dropdown_physics_t *physics);
+
+设置物理效果参数
+
+* ``obj`` 下拉组件对象指针
+* ``physics`` 物理参数配置（NULL = 恢复默认 SNAP 模式）
+
+.. index:: single: het_dropdown_get_selected
+
+.. rst-class:: api-entry
+
+het_dropdown_get_selected
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   uint16_t het_dropdown_get_selected(const void *obj);
+
+获取当前选中索引
+
+* ``obj`` 下拉组件对象指针
+* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+
+.. index:: single: het_dropdown_get_selected_str
+
+.. rst-class:: api-entry
+
+het_dropdown_get_selected_str
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   const char *het_dropdown_get_selected_str(const void *obj);
+
+获取当前选中项的字符串
+
+* ``obj`` 下拉组件对象指针
+* **返回值** 返回组件管理的字符串；调用方不得释放，内容有效期按组件状态约定。

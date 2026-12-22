@@ -6,12 +6,12 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VS Code and plug-ins &mdash; Turing SDK Development Manual 2.0</title>
+  <title>HET-IDE project management &mdash; Turing SDK Development Manual 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
@@ -21,18 +21,18 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Compile, download and debug" href="build-download.html" />
-    <link rel="prev" title="tool" href="index.html" /> 
+    <link rel="next" title="Build, flash and debug" href="build-download.html" />
+    <link rel="prev" title="Tools" href="index.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK Development Manual
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -45,24 +45,26 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Document directory</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">Quick start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Example</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demonstration project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demo projects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">Hardware platform</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">tool</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">VS Code and plug-ins</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id1">Suggested plugins</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tools</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">HET-IDE project management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#choose-the-template-source">Choose the template source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#open-or-create-a-project">Open or create a project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#include-a-new-source-file">Include a new source file</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="build-download.html">Compile, download and debug</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gui-tools.html">GUI design tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="build-download.html">Build, flash and debug</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui-tools.html">HET-IDE UI design and simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="planned-tools.html">planning tools</a></li>
-<li class="toctree-l2"><a class="reference internal" href="docs-toolchain.html">Documentation tool chain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docs-toolchain.html">Documentation tools</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Support and Reference</a></li>
@@ -82,27 +84,60 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">tool</a></li>
-      <li class="breadcrumb-item active">VS Code and plug-ins</li>
+          <li class="breadcrumb-item"><a href="index.html">Tools</a></li>
+      <li class="breadcrumb-item active">HET-IDE project management</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">Switch language</span><select aria-label="Switch language"><option value="../../../en/guide/tools/vscode.html" selected>English</option><option value="../../../zh/guide/tools/vscode.html">简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="vs-code">
-<h1>VS Code and plug-ins<a class="headerlink" href="#vs-code" title="Link to this heading"></a></h1>
-<p>VS Code is used for project browsing, source code editing, Git, terminal and plug-in integration. For the installation process, see <a class="reference internal" href="../getting-started/environment.html"><span class="doc">Environment setup</span></a>。</p>
-<section id="id1">
-<h2>Suggested plugins<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+
+  <section id="het-ide-project-management">
+<h1>HET-IDE project management<a class="headerlink" href="#het-ide-project-management" title="Link to this heading"></a></h1>
+<p>Open HET-IDE from the VS Code Activity Bar or search for HET-IDE in the Command Palette. For installation, see <a class="reference internal" href="../getting-started/environment.html"><span class="doc">HET-IDE installation and setup</span></a>.</p>
+<section id="choose-the-template-source">
+<h2>Choose the template source<a class="headerlink" href="#choose-the-template-source" title="Link to this heading"></a></h2>
+<p>In Explorer open <strong>HET开发套件 → 项目管理 → 新建工程</strong>. Use letters, digits and underscores for the project name, for example <code class="docutils literal notranslate"><span class="pre">hetX1_blank</span></code>. Choose the parent directory and <strong>图灵X1</strong>. Skip this section for an existing project.</p>
 <ul class="simple">
-<li><p>C/C++: Code navigation and basic diagnostics.</p></li>
-<li><p>PlatformIO IDE: Auxiliary capabilities such as serial port terminals do not replace the Make construction of the project itself.</p></li>
-<li><p>PlantUML: Maintain architecture diagrams and process diagrams.</p></li>
-<li><p>HeT Plugin: Project configuration, code templates and API help; the current offline installation package and stable function scope are subject to the delivered version.</p></li>
+<li><p><strong>GitLab online</strong>　Fetch the template from the repository. Network connectivity and repository access are required.</p></li>
+<li><p><strong>Local offline</strong>　Use the snapshot bundled with the installed environment. It may differ from the online revision. Record its origin and version.</p></li>
 </ul>
-<p>The new tasks, timers, HAL, CBB, GUI pages, automatic graph cutting, performance monitoring and automatic testing capabilities planned in the instructions have not yet all formed verifiable plug-in functions in the warehouse, and the unverified parts are <strong>to be developed</strong>.</p>
+<p>Select <code class="docutils literal notranslate"><span class="pre">blank</span></code> and keep the template display settings for this example. Available templates depend on the release and permissions.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../_static/img/het-new-project.png"><img alt="Select the platform, template source and project." class="manual-figure" src="../../_static/img/het-new-project.png" /></a>
+<figcaption>
+<p><span class="caption-text">Select the platform, template source and project.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="open-or-create-a-project">
+<h2>Open or create a project<a class="headerlink" href="#open-or-create-a-project" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Choose <strong>Open project</strong> in the workbench and select the root or <code class="docutils literal notranslate"><span class="pre">het-project.json</span></code>. For a new project, choose <strong>New project</strong>, HET-X1 and the available blank template, then select a fresh directory.</p></li>
+<li><p>Confirm <code class="docutils literal notranslate"><span class="pre">platform</span></code> is <code class="docutils literal notranslate"><span class="pre">het-x1</span></code>. The supplied <code class="docutils literal notranslate"><span class="pre">blank</span></code> template uses 480 × 272, 24-bit color and 0° rotation. Review <a class="reference internal" href="../developer-guide/board-config.html"><span class="doc">Board configuration</span></a> when changing panels.</p></li>
+<li><p>Build the current project. Check the log for the first error or <code class="docutils literal notranslate"><span class="pre">BUILD</span> <span class="pre">SUCCESS:</span> <span class="pre">application</span></code>. Verify <code class="docutils literal notranslate"><span class="pre">dist/application/app.dcf</span></code> and continue to <a class="reference internal" href="build-download.html"><span class="doc">Build, flash and debug</span></a>.</p></li>
+</ol>
+</section>
+<section id="include-a-new-source-file">
+<h2>Include a new source file<a class="headerlink" href="#include-a-new-source-file" title="Link to this heading"></a></h2>
+<p>The default lists are <code class="docutils literal notranslate"><span class="pre">APP_SOURCES</span></code> and <code class="docutils literal notranslate"><span class="pre">APP_INCLUDE_DIRS</span></code> in <code class="docutils literal notranslate"><span class="pre">application/application.mk</span></code>. For a new file at <code class="docutils literal notranslate"><span class="pre">application/src/features/func_example.c</span></code>, add this line.</p>
+<div class="highlight-make notranslate"><div class="highlight"><pre><span></span><span class="nv">APP_SOURCES</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="k">$(</span>APP_DIR<span class="k">)</span>/src/features/func_example.c
+</pre></div>
+</div>
+<p>If using the extension, configure the source list and include directories there. Review additions, exclusions and include overrides in <code class="docutils literal notranslate"><span class="pre">application/config/build/user.mk</span></code>. Inspect the evaluated list without generating resources.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">make</span> <span class="n">PROJECT</span><span class="p">=</span><span class="n">application</span> <span class="n">het-ide-build-inputs</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="s2">"HET_SOURCE=|HET_INCLUDE="</span>
+</pre></div>
+</div>
+<p>Look for the file in <code class="docutils literal notranslate"><span class="pre">HET_SOURCE</span></code> and its include paths in <code class="docutils literal notranslate"><span class="pre">HET_INCLUDE</span></code>. See <a class="reference internal" href="gui-tools.html"><span class="doc">HET-IDE UI design and simulation</span></a> for generated UI files and <a class="reference internal" href="../api/cbb.html"><span class="doc">CBB API</span></a> for component lists.</p>
+<p>If a file is missing, rescan before selecting it. Restoring defaults resets the template list, so record custom selections first. Change selections in the extension to regenerate <code class="docutils literal notranslate"><span class="pre">user.mk</span></code>.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../_static/img/het-build-inputs.png"><img alt="X1 source selection, include directories and generated user.mk." class="manual-figure" src="../../_static/img/het-build-inputs.png" /></a>
+<figcaption>
+<p><span class="caption-text">X1 source selection, include directories and generated user.mk.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 </section>
 
@@ -110,22 +145,22 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="tool" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="build-download.html" class="btn btn-neutral float-right" title="Compile, download and debug" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="index.html" class="btn btn-neutral float-left" title="Tools" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="build-download.html" class="btn btn-neutral float-right" title="Build, flash and debug" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
     <p>&#169; Copyright .
-      <span class="lastupdated">Last updated on 2026-09-18.
+      <span class="lastupdated">Last updated on 2026-12-22.
       </span></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -136,7 +171,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

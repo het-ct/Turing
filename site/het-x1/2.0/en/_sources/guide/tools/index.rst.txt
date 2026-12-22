@@ -1,7 +1,7 @@
-工具
-====
+Tools
+=====
 
-工具章节整理说明书中的开发工具使用方法，并按当前可用、交付中和规划中区分状态。
+After :doc:`../getting-started/environment`, use HET-IDE to manage projects, design the UI, build and flash.
 
 .. toctree::
    :maxdepth: 2

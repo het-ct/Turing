@@ -6,12 +6,12 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GUI 设计工具 &mdash; Turing SDK开发手册 2.0</title>
+  <title>HET-IDE UI 设计与仿真 &mdash; Turing SDK开发手册 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -23,17 +23,17 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="规划工具" href="planned-tools.html" />
-    <link rel="prev" title="编译、下载与调试" href="build-download.html" /> 
+    <link rel="prev" title="编译、下载与调试" href="build-download.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -51,14 +51,19 @@
 <li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">硬件平台</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">工具</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="vscode.html">VS Code 与插件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vscode.html">HET-IDE 工程管理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="build-download.html">编译、下载与调试</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">GUI 设计工具</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">HET-IDE UI 设计与仿真</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">示例：从首页进入设置页</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">从设计到固件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">验证界面</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="planned-tools.html">规划工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="docs-toolchain.html">文档工具链</a></li>
 </ul>
@@ -81,22 +86,58 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">工具</a></li>
-      <li class="breadcrumb-item active">GUI 设计工具</li>
+      <li class="breadcrumb-item active">HET-IDE UI 设计与仿真</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../en/guide/tools/gui-tools.html">English</option><option value="../../../zh/guide/tools/gui-tools.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="gui">
-<h1>GUI 设计工具<a class="headerlink" href="#gui" title="Link to this heading"></a></h1>
-<p>当前 GUI 开发以代码、资源文件、<code class="docutils literal notranslate"><span class="pre">config.h</span></code> 和 <code class="docutils literal notranslate"><span class="pre">platform/middlewares/gui</span></code> 为基础。可使用
-VS Code 编辑页面与控件，通过 <code class="docutils literal notranslate"><span class="pre">projects/*/functions/demos</span></code> 验证组件。</p>
-<img alt="工程配置界面" class="manual-figure" src="../../_images/project-config.png" />
-<p>Pixso 自动切图、分辨率一键适配、可视化页面编辑、CBB 事件绑定、资源一致性检查及稳定插件发布包
-尚未在当前仓库形成完整工作流，<strong>待开发</strong>。在此之前，生成资源必须记录原始设计稿、像素格式、
-压缩方式、目标地址和版本。</p>
+
+  <section id="het-ide-ui">
+<h1>HET-IDE UI 设计与仿真<a class="headerlink" href="#het-ide-ui" title="Link to this heading"></a></h1>
+<p>在 HET-IDE 工作台打开 <strong>UI 设计器</strong> ，确认当前工程、画布尺寸和屏幕方向。先修改一个标签，在仿真和目标板上对照文本、位置与触摸响应。</p>
+<section id="id1">
+<h2>示例：从首页进入设置页<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>在页面列表中保留 <code class="docutils literal notranslate"><span class="pre">home</span></code>，点击加号新建 <code class="docutils literal notranslate"><span class="pre">page2</span></code>。给两个页面设置不同标题，便于判断是否跳转成功。</p></li>
+<li><p>从控件栏拖一个按钮到 <code class="docutils literal notranslate"><span class="pre">home</span></code>，选中后在右侧属性面板设置位置、尺寸和文字“设置”。</p></li>
+<li><p>在该按钮的事件面板将触发事件设为 <code class="docutils literal notranslate"><span class="pre">Clicked</span></code>，执行动作选 <strong>跳转页面</strong> ，目标选 <code class="docutils literal notranslate"><span class="pre">page2</span></code>。在 <code class="docutils literal notranslate"><span class="pre">page2</span></code> 增加返回按钮，用同样方法跳回 <code class="docutils literal notranslate"><span class="pre">home</span></code>。</p></li>
+</ol>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../../_static/img/het-ui-properties.png"><img alt="按钮的属性面板。" class="manual-figure" src="../../_static/img/het-ui-properties.png" /></a>
+<figcaption>
+<p><span class="caption-text">选中按钮后，在属性面板修改文字和位置。</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../../_static/img/het-ui-event.png"><img alt="给按钮绑定 Clicked 事件并选择目标页面。" class="manual-figure" src="../../_static/img/het-ui-event.png" /></a>
+<figcaption>
+<p><span class="caption-text">给按钮绑定 Clicked 事件并选择目标页面。</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>点击右上角的运行按钮生成代码并启动模拟器。依次点击“设置”和“返回”，确认只切换一次且标题正确。</p>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../../_static/img/het-ui-simulator.png"><img alt="通过模拟器检查界面和交互。" class="manual-figure" src="../../_static/img/het-ui-simulator.png" /></a>
+<figcaption>
+<p><span class="caption-text">通过模拟器检查界面和交互。</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id2">
+<h2>从设计到固件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>检查 <code class="docutils literal notranslate"><span class="pre">het-project.json</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">uiSources</span></code> 和 <code class="docutils literal notranslate"><span class="pre">resourceRoots</span></code>。本模板使用 <code class="docutils literal notranslate"><span class="pre">application/generated/xml/</span></code> 保存 UI 源文件，资源根目录为 <code class="docutils literal notranslate"><span class="pre">application/assets/</span></code>。</p></li>
+<li><p>保存设计并生成代码，核对 <code class="docutils literal notranslate"><span class="pre">application/generated/ui/</span></code>。将手写逻辑放在 <code class="docutils literal notranslate"><span class="pre">application/custom/ui/</span></code> 或 <code class="docutils literal notranslate"><span class="pre">application/src/</span></code>，以免再次生成时丢失。</p></li>
+<li><p>本机仿真需要配套的 <code class="docutils literal notranslate"><span class="pre">sim-sdk/</span></code>、<code class="docutils literal notranslate"><span class="pre">platform/simulator/</span></code> 和环境包中的仿真工具。切换环境后检查 <code class="docutils literal notranslate"><span class="pre">hetIde.simulator.msys2Root</span></code> 是否仍指向旧目录。</p></li>
+<li><p>重新 <a class="reference internal" href="build-download.html"><span class="doc">编译、下载与调试</span></a>。设备构建排除生成的 <code class="docutils literal notranslate"><span class="pre">het_ui_runtime.c</span></code>，改用 <code class="docutils literal notranslate"><span class="pre">application/custom/ui/het_ui_runtime_device.c</span></code>。出现重复符号时检查编译清单。</p></li>
+</ol>
+</section>
+<section id="id3">
+<h2>验证界面<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>仿真验证布局和页面切换。上板后还要检查色彩、触摸坐标、刷新和内存占用。控件声明见 <a class="reference internal" href="../api/ui.html"><span class="doc">UI API</span></a>。</p>
+</section>
 </section>
 
 
@@ -111,14 +152,14 @@ VS Code 编辑页面与控件，通过 <code class="docutils literal notranslate
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -129,7 +170,7 @@ VS Code 编辑页面与控件，通过 <code class="docutils literal notranslate
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

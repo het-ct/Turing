@@ -1,17 +1,8 @@
-watch320 演示工程
-=================
+watch320 demo project
+=====================
 
-``projects/watch320`` 是当前主要参考工程，包含板级 ``config.h``、页面、UI 控件演示、资源和
-构建清单。它也是 README 中默认的首次编译目标。
+``watch320`` is a legacy standalone project and is absent from the current blank template. Use the 1.0 manual and its matching tools and resources for maintenance.
 
-.. code-block:: powershell
+For migration, create a separate HET-X1 project and verify wiring, panel and flash layout before moving features and UI. See :doc:`../developer-guide/architecture`.
 
-   cd .\projects\watch320
-   python gen-srclist.py
-   make
-
-``functions/demos`` 中包含 arc、bar、button、camera、database、filesystem、image、label、layout、
-page、roller、slider 和 textarea 等运行示例。下载前按目标板修改 ``config.h``，固件输出为
-``Output/bin/app.dcf``。
-
-板型、屏幕、触摸和无线功能的完整验收基线 **待开发**。
+An updated template is in development.

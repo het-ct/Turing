@@ -1,48 +1,111 @@
-ADC 模数转换（het_adc.h）
-=========================
+ADC analog-to-digital conversion (het_adc.h)
+============================================
 
-源文件：``platform/hal/api/het_adc.h``
+``sdk/include/hal_api/het_adc.h``
 
-概述
-----
+Use ``HET_ADC_ID_0``. Initialize, enable and start conversion, then read the same channel. ``HET_ERR_COMMON_BUSY`` means data is pending. A successful read clears readiness.
 
-Het-X1 集成 10 位、16 通道 SAR ADC，可用于电池电压、按键和温度等模拟量采集，并支持 DMA 数据传输。
-
-用法
-----
-
-使用默认句柄打开 ADC，按需使能通道并读取采样值；退出前关闭通道。通道和引脚由板级配置确定。
-
-典型流程
---------
-
-#. 获取默认配置或准备板级配置。
-#. 初始化外设并检查返回值。
-#. 执行读写、控制或回调注册操作。
-#. 停止异步来源并反初始化外设。
-
-示例
-----
+X1 status calls return ``HET_OK`` (0) on success. Configuration factories return a structure.
 
 .. code-block:: c
 
+   #include "het_err.h"
    #include "het_adc.h"
 
-   int adc_read_once(uint16_t *sample)
+   int start_sample(het_adc_ch_t channel)
    {
-       het_adc_handle_t adc = het_adc_def_cfg();
-       int ret = het_adc_open(&adc);
-       if (ret != HET_OK) return ret;
-       ret = het_adc_enable(&adc, 1);
-       if (ret == HET_OK) ret = het_adc_read(&adc, sample);
-       het_adc_enable(&adc, 0);
-       het_adc_close(&adc);
-       return ret;
+       het_adc_config_t cfg = het_adc_def_cfg();
+       cfg.id = HET_ADC_ID_0;
+       cfg.ch = channel;
+       int rc = het_adc_init(&cfg);
+       if (rc != HET_OK) return rc;
+       rc = het_adc_enable(cfg.id, 1);
+       if (rc == HET_OK) rc = het_adc_start(cfg.id, channel);
+       if (rc != HET_OK) het_adc_deinit(cfg.id);
+       return rc;
    }
 
-API 介绍
---------
+After conversion, read the result with ``het_adc_read``. Finish with ``het_adc_enable(id, 0)`` and ``het_adc_deinit(id)``.
 
-.. doxygenfile:: het_adc.h
-   :project: bt8790
-   :sections: func
+Configuration
+-------------
+
+
+
+.. code-block:: c
+
+   typedef struct
+   {
+       het_adc_id_t id;
+       het_adc_ch_t ch;
+       het_adc_cb_t callback;
+   } het_adc_config_t;
+
+Functions and parameters
+------------------------
+
+.. index:: single: het_adc_init
+
+.. rst-class:: api-entry
+
+het_adc_init
+^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_adc_init(const het_adc_config_t *const config);
+
+.. index:: single: het_adc_deinit
+
+.. rst-class:: api-entry
+
+het_adc_deinit
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_adc_deinit(het_adc_id_t id);
+
+.. index:: single: het_adc_enable
+
+.. rst-class:: api-entry
+
+het_adc_enable
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_adc_enable(het_adc_id_t id, uint8_t en);
+
+.. index:: single: het_adc_start
+
+.. rst-class:: api-entry
+
+het_adc_start
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_adc_start(het_adc_id_t id, het_adc_ch_t ch);
+
+.. index:: single: het_adc_read
+
+.. rst-class:: api-entry
+
+het_adc_read
+^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_adc_read(het_adc_id_t id, het_adc_ch_t ch, uint16_t *const p_buf);
+
+.. index:: single: het_adc_def_cfg
+
+.. rst-class:: api-entry
+
+het_adc_def_cfg
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_adc_config_t het_adc_def_cfg(void);

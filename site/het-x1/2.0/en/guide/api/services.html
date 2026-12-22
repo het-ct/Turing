@@ -6,12 +6,12 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Service API &mdash; Turing SDK Development Manual 2.0</title>
+  <title>Unified service API &mdash; Turing SDK Development Manual 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
@@ -21,18 +21,18 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Example" href="../examples/index.html" />
-    <link rel="prev" title="UI API" href="ui.html" /> 
+    <link rel="next" title="Examples" href="../examples/index.html" />
+    <link rel="prev" title="UI API" href="ui.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK Development Manual
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -45,31 +45,86 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Document directory</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">Quick start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">Developer Guide</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">API reference</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="index.html#id1">Table of contents</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="peripherals/index.html">Peripheral HAL (on-chip and on-chip peripherals)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="middleware.html">Middleware API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="cbb.html">CBB API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ui.html">UI API</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Service API</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#id1">Audio playback statement</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#ui">UI form declaration</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#ota">OTA Statement</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">Peripheral HAL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="middleware.html">Middleware API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui.html">UI API</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Unified service API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#choose-a-call-pattern">Choose a call pattern</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#read-display-brightness">Read display brightness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#observe-and-release">Observe and release</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#x1-coverage">X1 coverage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-display-h">het_svc_display.h</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-display-set-brightness">het_svc_display_set_brightness</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-display-get-snapshot">het_svc_display_get_snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-device-h">het_svc_device.h</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-device-get-snapshot">het_svc_device_get_snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-settings-h">het_svc_settings.h</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-settings-get-int">het_svc_settings_get_int</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-settings-set-int">het_svc_settings_set_int</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-input-h">het_svc_input.h</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-input-observe">het_svc_input_observe</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-sensor-h">het_svc_sensor.h</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-sensor-read">het_svc_sensor_read</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-sensor-observe">het_svc_sensor_observe</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-actuator-h">het_svc_actuator.h</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-actuator-apply">het_svc_actuator_apply</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-runtime-h">het_svc_runtime.h</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-get">het_svc_request_get</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-cancel">het_svc_request_cancel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-release">het_svc_request_release</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-light-h">het_svc_light.h</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-light-apply">het_svc_light_apply</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-log-h">het_svc_log.h</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-log-write">het_svc_log_write</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-store-h">het_svc_store.h</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-store-read">het_svc_store_read</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-store-write">het_svc_store_write</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-store-remove">het_svc_store_remove</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-power-h">het_svc_power.h</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-power-request">het_svc_power_request</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-power-hold-awake">het_svc_power_hold_awake</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-usb-h">het_svc_usb.h</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-usb-observe">het_svc_usb_observe</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#additional-service-declarations">Additional service declarations</a></li>
 </ul>
 </li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Example</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demonstration project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demo projects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">Hardware platform</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">tool</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Support and Reference</a></li>
 </ul>
 
@@ -87,425 +142,321 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">API reference</a></li>
-      <li class="breadcrumb-item active">Service API</li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+      <li class="breadcrumb-item active">Unified service API</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">Switch language</span><select aria-label="Switch language"><option value="../../../en/guide/api/services.html" selected>English</option><option value="../../../zh/guide/api/services.html">简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="api">
-<h1>Service API<a class="headerlink" href="#api" title="Link to this heading"></a></h1>
-<p>This section only introduces the public services in <code class="docutils literal notranslate"><span class="pre">platform/services</span></code> that use the <code class="docutils literal notranslate"><span class="pre">het</span></code> prefix. Services usually span multiple HALs and middleware and should be initialized uniformly by the product application and should not be started implicitly by a single control in an event callback.</p>
-<table class="docutils align-default" id="id2">
-<caption><span class="caption-text">Current service entrance</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+
+  <section id="unified-service-api">
+<h1>Unified service API<a class="headerlink" href="#unified-service-api" title="Link to this heading"></a></h1>
+<p>Use <code class="docutils literal notranslate"><span class="pre">sdk/include/service_api/het_api_service.h</span></code> and the types in <code class="docutils literal notranslate"><span class="pre">het_svc_types.h</span></code>. A <code class="docutils literal notranslate"><span class="pre">het_svc_target_t</span></code> combines a service kind with a registered logical instance. Do not pass a native pointer, file descriptor or pin number.</p>
+<section id="choose-a-call-pattern">
+<h2>Choose a call pattern<a class="headerlink" href="#choose-a-call-pattern" title="Link to this heading"></a></h2>
+<p>For synchronous operations such as reading settings, check the status and output. For asynchronous operations, retain the accepted request handle and wait for events. A playback action targets a logical player while the adapter handles Bluetooth protocol objects.</p>
+<p>The common design also covers media, audio, cameras, updates, Bluetooth, BLE, networking, voice, inference and HTTP. These contracts describe how the APIs work across platforms. Verify backend availability separately.</p>
+</section>
+<section id="read-display-brightness">
+<h2>Read display brightness<a class="headerlink" href="#read-display-brightness" title="Link to this heading"></a></h2>
+<p>Read instance 0 after board display initialization. Desired and applied percentages have separate validity flags and can differ even after a successful write.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"service_api/het_svc_display.h"</span>
+
+<span class="n">het_status_t</span><span class="w"> </span><span class="nf">read_preference</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">percent</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">percent</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">HET_ERR_COMMON_NULL_PTR</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">panel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">HET_SVC_KIND_DISPLAY</span><span class="p">,</span><span class="w"> </span><span class="mi">0u</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="n">het_svc_display_snapshot_t</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="w">    </span><span class="n">het_status_t</span><span class="w"> </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_svc_display_get_snapshot</span><span class="p">(</span><span class="n">panel</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HET_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">rc</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">valid_fields</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">HET_SVC_DISPLAY_VALID_DESIRED</span><span class="p">))</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">HET_ERR_COMMON_NOT_FOUND</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">percent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">desired_percent</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HET_OK</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">het_svc_display_set_brightness</span></code> persists a preference from 0 to 100. This backend depends on <code class="docutils literal notranslate"><span class="pre">GUI_TFT_480_272_ST6201</span></code>. An invalid field does not mean zero brightness.</p>
+</section>
+<section id="observe-and-release">
+<h2>Observe and release<a class="headerlink" href="#observe-and-release" title="Link to this heading"></a></h2>
+<p>The X1 dispatcher in <code class="docutils literal notranslate"><span class="pre">sdk/services/requests/het_svc_runtime.c</span></code> routes request queries, cancellation and release to input and sensor observations. Keep the returned handle, query as needed, cancel and confirm termination, then pass its address to <code class="docutils literal notranslate"><span class="pre">het_svc_request_release</span></code>. Keep callbacks and context valid until stopped.</p>
+<ul class="simple">
+<li><p><strong>Acceptance and completion</strong>　Requests normally progress from <code class="docutils literal notranslate"><span class="pre">ACCEPTED</span></code> to <code class="docutils literal notranslate"><span class="pre">RUNNING</span></code> and end in <code class="docutils literal notranslate"><span class="pre">SUCCEEDED</span></code>, <code class="docutils literal notranslate"><span class="pre">FAILED</span></code> or <code class="docutils literal notranslate"><span class="pre">CANCELLED</span></code>. For long-running tasks, <code class="docutils literal notranslate"><span class="pre">READY</span></code> and <code class="docutils literal notranslate"><span class="pre">ACQUIRED</span></code> are intermediate events. Normal execution delivers one terminal callback per accepted request.</p></li>
+<li><p><strong>Evidence</strong>　<code class="docutils literal notranslate"><span class="pre">HET_SVC_LOCAL_DISPATCHED</span></code> means sent locally, <code class="docutils literal notranslate"><span class="pre">HET_SVC_LOCAL_APPLIED</span></code> means applied locally and <code class="docutils literal notranslate"><span class="pre">HET_SVC_REMOTE_CONFIRMED</span></code> means acknowledged remotely. Local dispatch alone cannot justify showing remote playback as active.</p></li>
+<li><p><strong>Cancellation and release</strong>　A zero cancel result acknowledges the request to cancel. Wait until the original terminal callback exits before freeing user context. Successful release clears the token. Releasing a connection record leaves the connection intact.</p></li>
+<li><p><strong>Callback data</strong>　Dedicated callbacks deliver frames, PCM and frequent samples. Source buffers are valid only during the callback. Copy data for later processing and move blocking work or persistence to an application task.</p></li>
+<li><p><strong>Timeouts</strong>　For service async options and sensor reads, <code class="docutils literal notranslate"><span class="pre">timeout_ms=0</span></code> selects the action default. In OSAL waits it means poll immediately. Use <code class="docutils literal notranslate"><span class="pre">UINT32_MAX</span></code> for indefinite service waits only where explicitly supported.</p></li>
+</ul>
+</section>
+<section id="x1-coverage">
+<h2>X1 coverage<a class="headerlink" href="#x1-coverage" title="Link to this heading"></a></h2>
+<p>The following entries match X1 sources. USB detection needs a board state reader, power actions need board hooks, and storage needs FlashDB. For other declarations such as audio, media, networking and updates, check that the target library supplies the symbols.</p>
+</section>
+<section id="het-svc-display-h">
+<h2>het_svc_display.h<a class="headerlink" href="#het-svc-display-h" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-svc-display-set-brightness">
+<span id="index-0"></span><span id="c.het_svc_display_set_brightness"></span><h3>het_svc_display_set_brightness<a class="headerlink" href="#het-svc-display-set-brightness" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_display_set_brightness</span><span class="p">(</span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">percent</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-display-get-snapshot">
+<span id="index-1"></span><span id="c.het_svc_display_get_snapshot"></span><h3>het_svc_display_get_snapshot<a class="headerlink" href="#het-svc-display-get-snapshot" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_display_get_snapshot</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_display_snapshot_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_snapshot</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="het-svc-device-h">
+<h2>het_svc_device.h<a class="headerlink" href="#het-svc-device-h" title="Link to this heading"></a></h2>
+<p>Read each field only when its validity flag is set.</p>
+<section class="api-entry" id="het-svc-device-get-snapshot">
+<span id="index-2"></span><span id="c.het_svc_device_get_snapshot"></span><h3>het_svc_device_get_snapshot<a class="headerlink" href="#het-svc-device-get-snapshot" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_device_get_snapshot</span><span class="p">(</span><span class="n">het_svc_device_snapshot_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_snapshot</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="het-svc-settings-h">
+<h2>het_svc_settings.h<a class="headerlink" href="#het-svc-settings-h" title="Link to this heading"></a></h2>
+<p>Use a registered key and its allowed range. Read and write integer settings with the same key.</p>
+<section class="api-entry" id="het-svc-settings-get-int">
+<span id="index-3"></span><span id="c.het_svc_settings_get_int"></span><h3>het_svc_settings_get_int<a class="headerlink" href="#het-svc-settings-get-int" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_settings_get_int</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_value</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-settings-set-int">
+<span id="index-4"></span><span id="c.het_svc_settings_set_int"></span><h3>het_svc_settings_set_int<a class="headerlink" href="#het-svc-settings-set-int" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_settings_set_int</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="het-svc-input-h">
+<h2>het_svc_input.h<a class="headerlink" href="#het-svc-input-h" title="Link to this heading"></a></h2>
+<p>Keep the callback context alive until the final callback returns.</p>
+<section class="api-entry" id="het-svc-input-observe">
+<span id="index-5"></span><span id="c.het_svc_input_observe"></span><h3>het_svc_input_observe<a class="headerlink" href="#het-svc-input-observe" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_input_observe</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_input_watch_t</span><span class="w"> </span><span class="o">*</span><span class="n">watch</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="het-svc-sensor-h">
+<h2>het_svc_sensor.h<a class="headerlink" href="#het-svc-sensor-h" title="Link to this heading"></a></h2>
+<p>On X1, instance 0 maps to LIS2DH12. A valid sample contains three acceleration values in <code class="docutils literal notranslate"><span class="pre">HET_SVC_UNIT_MPS2</span></code> and a timestamp in milliseconds.</p>
+<section class="api-entry" id="het-svc-sensor-read">
+<span id="index-6"></span><span id="c.het_svc_sensor_read"></span><h3>het_svc_sensor_read<a class="headerlink" href="#het-svc-sensor-read" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_sensor_read</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">max_age_ms</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_measurement_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_measurement</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-sensor-observe">
+<span id="index-7"></span><span id="c.het_svc_sensor_observe"></span><h3>het_svc_sensor_observe<a class="headerlink" href="#het-svc-sensor-observe" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_sensor_observe</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_sensor_watch_t</span><span class="w"> </span><span class="o">*</span><span class="n">watch</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="het-svc-actuator-h">
+<h2>het_svc_actuator.h<a class="headerlink" href="#het-svc-actuator-h" title="Link to this heading"></a></h2>
+<p>Verify the load, supply and safe state on a test board before issuing an action.</p>
+<section class="api-entry" id="het-svc-actuator-apply">
+<span id="index-8"></span><span id="c.het_svc_actuator_apply"></span><h3>het_svc_actuator_apply<a class="headerlink" href="#het-svc-actuator-apply" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_actuator_apply</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_actuator_target_t</span><span class="w"> </span><span class="o">*</span><span class="n">goal</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="het-svc-runtime-h">
+<h2>het_svc_runtime.h<a class="headerlink" href="#het-svc-runtime-h" title="Link to this heading"></a></h2>
+<p>A successful query retrieves the status. Wait for a terminal state even after successful cancellation.</p>
+<section class="api-entry" id="het-svc-request-get">
+<span id="index-9"></span><span id="c.het_svc_request_get"></span><h3>het_svc_request_get<a class="headerlink" href="#het-svc-request-get" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_get</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">request</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_status_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_status</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-request-cancel">
+<span id="index-10"></span><span id="c.het_svc_request_cancel"></span><h3>het_svc_request_cancel<a class="headerlink" href="#het-svc-request-cancel" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_cancel</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-request-release">
+<span id="index-11"></span><span id="c.het_svc_request_release"></span><h3>het_svc_request_release<a class="headerlink" href="#het-svc-request-release" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_release</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="het-svc-light-h">
+<h2>het_svc_light.h<a class="headerlink" href="#het-svc-light-h" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-svc-light-apply">
+<span id="index-12"></span><span id="c.het_svc_light_apply"></span><h3>het_svc_light_apply<a class="headerlink" href="#het-svc-light-apply" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_light_apply</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_light_state_t</span><span class="w"> </span><span class="o">*</span><span class="n">state</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="het-svc-log-h">
+<h2>het_svc_log.h<a class="headerlink" href="#het-svc-log-h" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-svc-log-write">
+<span id="index-13"></span><span id="c.het_svc_log_write"></span><h3>het_svc_log_write<a class="headerlink" href="#het-svc-log-write" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_log_write</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_log_level_t</span><span class="w"> </span><span class="n">level</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">tag</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">message</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="het-svc-store-h">
+<h2>het_svc_store.h<a class="headerlink" href="#het-svc-store-h" title="Link to this heading"></a></h2>
+<p>Initialize storage first. Check buffer capacity and process only the returned byte count.</p>
+<section class="api-entry" id="het-svc-store-read">
+<span id="index-14"></span><span id="c.het_svc_store_read"></span><h3>het_svc_store_read<a class="headerlink" href="#het-svc-store-read" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_store_read</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">buffer</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">capacity</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_length</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-store-write">
+<span id="index-15"></span><span id="c.het_svc_store_write"></span><h3>het_svc_store_write<a class="headerlink" href="#het-svc-store-write" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_store_write</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-store-remove">
+<span id="index-16"></span><span id="c.het_svc_store_remove"></span><h3>het_svc_store_remove<a class="headerlink" href="#het-svc-store-remove" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_store_remove</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="het-svc-power-h">
+<h2>het_svc_power.h<a class="headerlink" href="#het-svc-power-h" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-svc-power-request">
+<span id="index-17"></span><span id="c.het_svc_power_request"></span><h3>het_svc_power_request<a class="headerlink" href="#het-svc-power-request" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_power_request</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_power_action_t</span><span class="w"> </span><span class="n">action</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-power-hold-awake">
+<span id="index-18"></span><span id="c.het_svc_power_hold_awake"></span><h3>het_svc_power_hold_awake<a class="headerlink" href="#het-svc-power-hold-awake" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_power_hold_awake</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_wake_options_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="het-svc-usb-h">
+<h2>het_svc_usb.h<a class="headerlink" href="#het-svc-usb-h" title="Link to this heading"></a></h2>
+<p>The low-level reader is a placeholder. Add board detection before testing plug and unplug events.</p>
+<section class="api-entry" id="het-svc-usb-observe">
+<span id="index-19"></span><span id="c.het_svc_usb_observe"></span><h3>het_svc_usb_observe<a class="headerlink" href="#het-svc-usb-observe" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_usb_observe</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_usb_watch_t</span><span class="w"> </span><span class="o">*</span><span class="n">watch</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="additional-service-declarations">
+<h2>Additional service declarations<a class="headerlink" href="#additional-service-declarations" title="Link to this heading"></a></h2>
+<p>Use this directory to locate additional shared declarations when porting. These entry points are unverified on X1. A vendor driver may still need a service adapter.</p>
+<table class="docutils align-default">
 <colgroup>
 <col style="width: 24.0%" />
-<col style="width: 42.0%" />
-<col style="width: 34.0%" />
+<col style="width: 32.0%" />
+<col style="width: 44.0%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Serve</p></th>
-<th class="head"><p>Code entry</p></th>
-<th class="head"><p>state</p></th>
+<tr class="row-odd"><th class="head"><p>Capability</p></th>
+<th class="head"><p>Header</p></th>
+<th class="head"><p>Example declaration</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>audio playback</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">services/audio/het_audio_play.h</span></code></p></td>
-<td><p>Already have examples</p></td>
+<tr class="row-even"><td><p>Remote media</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_media.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_remote_media_control</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Bluetooth/OTA</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">services/BT/ble/het_ota.h</span></code></p></td>
-<td><p>Need to be verified in conjunction with the target project</p></td>
+<tr class="row-odd"><td><p>Audio</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_audio.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_audio_play</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>UI form</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">services/UI/form/het_api_form.h</span></code></p></td>
-<td><p>Incorporated into Doxygen</p></td>
+<tr class="row-even"><td><p>Camera</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_camera.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_camera_capture_into</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Update</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_update.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_update_start</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Bluetooth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_bt.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_bt_discover</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>BLE channel</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_ble.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_ble_channel_open</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Networking</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_network.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_wifi_scan</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Voice</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_voice.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_voice_set_enabled</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Inference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_inference.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_inference_run</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>HTTP</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_http.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_http_request</span></code></p></td>
 </tr>
 </tbody>
 </table>
-<p>Audio playback and UI forms for <code class="docutils literal notranslate"><span class="pre">het*.h</span></code> have been incorporated into Doxygen. TinyML internal interfaces and non-<code class="docutils literal notranslate"><span class="pre">het</span></code> compatible interfaces are not scanned.</p>
-<section id="id1">
-<h2>Audio playback statement<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_audio_init">
-<span class="target" id="het__audio__play_8h_1a1f2a3c5aac853e79eedddeee85ee77e8"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_audio_init</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.het_audio_id_t" title="het_audio_id_t"><span class="n"><span class="pre">het_audio_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">het_audio_config_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">config</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_audio_init" title="Link to this definition"></a><br /></dt>
-<dd><p>初始化音频播放设备。 </p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>DAC 硬件配置必须在首次使用 DAC 前完成。 </p>
-</div>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> – <strong>[in]</strong> 音频设备 ID。 </p></li>
-<li><p><strong>config</strong> – <strong>[in]</strong> 初始化配置；传入 NULL 时使用模块默认配置。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 初始化成功；其他值为 het_err_t 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_audio_play">
-<span class="target" id="het__audio__play_8h_1a783943170bb2812382f136d4fd139903"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_audio_play</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.het_audio_id_t" title="het_audio_id_t"><span class="n"><span class="pre">het_audio_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.het_audio_type_t" title="het_audio_type_t"><span class="n"><span class="pre">het_audio_type_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">type</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">addr</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">len</span></span>, <a class="reference internal" href="#c.het_audio_mode_t" title="het_audio_mode_t"><span class="n"><span class="pre">het_audio_mode_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">mode</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_audio_play" title="Link to this definition"></a><br /></dt>
-<dd><p>播放 Flash 中的 MP3 或 WAV 音频资源。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> – <strong>[in]</strong> 音频设备 ID。 </p></li>
-<li><p><strong>type</strong> – <strong>[in]</strong> 音频资源类型。 </p></li>
-<li><p><strong>addr</strong> – <strong>[in]</strong> 音频资源的 Flash 地址。 </p></li>
-<li><p><strong>len</strong> – <strong>[in]</strong> 音频资源长度，单位为字节。 </p></li>
-<li><p><strong>mode</strong> – <strong>[in]</strong> 阻塞或异步播放模式。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 播放启动成功；其他值为 het_err_t 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_audio_stop">
-<span class="target" id="het__audio__play_8h_1afa1d29bfd469e7bf89f88fc43c2e4415"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_audio_stop</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.het_audio_id_t" title="het_audio_id_t"><span class="n"><span class="pre">het_audio_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_audio_stop" title="Link to this definition"></a><br /></dt>
-<dd><p>停止音频资源播放。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> – <strong>[in]</strong> 音频设备 ID。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 停止成功；其他值为 het_err_t 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_audio_process">
-<span class="target" id="het__audio__play_8h_1a2a2f52e39844a5aa11f8d6695b174a2a"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_audio_process</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.het_audio_id_t" title="het_audio_id_t"><span class="n"><span class="pre">het_audio_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_audio_process" title="Link to this definition"></a><br /></dt>
-<dd><p>处理异步音频播放任务。 </p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>异步播放期间应在主循环中周期调用本接口。 </p>
-</div>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> – <strong>[in]</strong> 音频设备 ID。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 处理成功；其他值为 het_err_t 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_audio_is_playing">
-<span class="target" id="het__audio__play_8h_1a8566937da7b267d429ceadceecf0aab9"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_audio_is_playing</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.het_audio_id_t" title="het_audio_id_t"><span class="n"><span class="pre">het_audio_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">playing</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_audio_is_playing" title="Link to this definition"></a><br /></dt>
-<dd><p>查询音频资源是否正在播放。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> – <strong>[in]</strong> 音频设备 ID。 </p></li>
-<li><p><strong>playing</strong> – <strong>[out]</strong> 返回播放状态，true 表示正在播放。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 查询成功；其他值为 het_err_t 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_audio_play_block">
-<span class="target" id="het__audio__play_8h_1a7e418ef64237d6334ad850d6fbfb79f9"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_audio_play_block</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.het_audio_id_t" title="het_audio_id_t"><span class="n"><span class="pre">het_audio_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.het_audio_type_t" title="het_audio_type_t"><span class="n"><span class="pre">het_audio_type_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">type</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">addr</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_audio_play_block" title="Link to this definition"></a><br /></dt>
-<dd><p>阻塞播放 MP3 或 WAV 音频资源。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> – <strong>[in]</strong> 音频设备 ID。 </p></li>
-<li><p><strong>type</strong> – <strong>[in]</strong> 音频资源类型。 </p></li>
-<li><p><strong>addr</strong> – <strong>[in]</strong> 音频资源的 Flash 地址。 </p></li>
-<li><p><strong>len</strong> – <strong>[in]</strong> 音频资源长度，单位为字节。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 播放完成；其他值为 het_err_t 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_player_set_volume">
-<span class="target" id="het__audio__play_8h_1a5c8df714e52a73bba030b7df5e03b036"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_player_set_volume</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.het_audio_id_t" title="het_audio_id_t"><span class="n"><span class="pre">het_audio_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n"><span class="pre">volume</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_player_set_volume" title="Link to this definition"></a><br /></dt>
-<dd><p>设置音频播放音量。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> – <strong>[in]</strong> 音频设备 ID。 </p></li>
-<li><p><strong>volume</strong> – <strong>[in]</strong> 音量，范围 0~100。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 设置成功；其他值为 het_err_t 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-</div>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
-<dl class="c enum">
-<dt class="sig sig-object c" id="c.het_audio_id_t">
-<span class="target" id="het__audio__play_8h_1afecb55dc374f3a7b9e828a2fc84f693a"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_audio_id_t</span></span></span><a class="headerlink" href="#c.het_audio_id_t" title="Link to this definition"></a><br /></dt>
-<dd><p>音频播放设备 ID。 </p>
-<p><em>Values:</em></p>
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_id_t.HET_AUDIO_ID_0">
-<span class="target" id="het__audio__play_8h_1afecb55dc374f3a7b9e828a2fc84f693aa9f24a0f838ae714ba015af5b95e33193"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_ID_0</span></span></span><a class="headerlink" href="#c.het_audio_id_t.HET_AUDIO_ID_0" title="Link to this definition"></a><br /></dt>
-<dd><p>片上 DAC 音频设备。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_id_t.HET_AUDIO_ID_MAX">
-<span class="target" id="het__audio__play_8h_1afecb55dc374f3a7b9e828a2fc84f693aadfc940b88876edbcb659b81ddd72856f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_ID_MAX</span></span></span><a class="headerlink" href="#c.het_audio_id_t.HET_AUDIO_ID_MAX" title="Link to this definition"></a><br /></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="c enum">
-<dt class="sig sig-object c" id="c.het_audio_type_t">
-<span class="target" id="het__audio__play_8h_1a5c3609d74d35221fefeb14abda3f5fd4"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_audio_type_t</span></span></span><a class="headerlink" href="#c.het_audio_type_t" title="Link to this definition"></a><br /></dt>
-<dd><p>音频资源类型。 </p>
-<p><em>Values:</em></p>
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_type_t.HET_AUDIO_TYPE_MP3">
-<span class="target" id="het__audio__play_8h_1a5c3609d74d35221fefeb14abda3f5fd4a9802bd79975d24e25b98237fda693043"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_TYPE_MP3</span></span></span><a class="headerlink" href="#c.het_audio_type_t.HET_AUDIO_TYPE_MP3" title="Link to this definition"></a><br /></dt>
-<dd><p>MP3 音频资源。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_type_t.HET_AUDIO_TYPE_WAV">
-<span class="target" id="het__audio__play_8h_1a5c3609d74d35221fefeb14abda3f5fd4a020f3d6afb9084218a1ae0ddd6565dae"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_TYPE_WAV</span></span></span><a class="headerlink" href="#c.het_audio_type_t.HET_AUDIO_TYPE_WAV" title="Link to this definition"></a><br /></dt>
-<dd><p>WAV 音频资源。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_type_t.HET_AUDIO_TYPE_MAX">
-<span class="target" id="het__audio__play_8h_1a5c3609d74d35221fefeb14abda3f5fd4a15d0de010fb0a727ae59c425c1c154c2"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_TYPE_MAX</span></span></span><a class="headerlink" href="#c.het_audio_type_t.HET_AUDIO_TYPE_MAX" title="Link to this definition"></a><br /></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="c enum">
-<dt class="sig sig-object c" id="c.het_audio_mode_t">
-<span class="target" id="het__audio__play_8h_1affa49c35bafc063df23e9e7fbf3caf7f"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_audio_mode_t</span></span></span><a class="headerlink" href="#c.het_audio_mode_t" title="Link to this definition"></a><br /></dt>
-<dd><p>音频播放模式。 </p>
-<p><em>Values:</em></p>
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_mode_t.HET_AUDIO_PLAY_BLOCK">
-<span class="target" id="het__audio__play_8h_1affa49c35bafc063df23e9e7fbf3caf7fa78f97d9f7eb3df5ca75c107e315d65a9"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_PLAY_BLOCK</span></span></span><a class="headerlink" href="#c.het_audio_mode_t.HET_AUDIO_PLAY_BLOCK" title="Link to this definition"></a><br /></dt>
-<dd><p>阻塞播放，播放结束后返回。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_mode_t.HET_AUDIO_PLAY_ASYNC">
-<span class="target" id="het__audio__play_8h_1affa49c35bafc063df23e9e7fbf3caf7faeef4ed5d140df374c233504d52c443c6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_PLAY_ASYNC</span></span></span><a class="headerlink" href="#c.het_audio_mode_t.HET_AUDIO_PLAY_ASYNC" title="Link to this definition"></a><br /></dt>
-<dd><p>异步播放，需要周期调用 het_audio_process()。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_mode_t.HET_AUDIO_PLAY_MODE_MAX">
-<span class="target" id="het__audio__play_8h_1affa49c35bafc063df23e9e7fbf3caf7fa69ee05c185c1ab2b7b1670ec62437fda"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_PLAY_MODE_MAX</span></span></span><a class="headerlink" href="#c.het_audio_mode_t.HET_AUDIO_PLAY_MODE_MAX" title="Link to this definition"></a><br /></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="c enum">
-<dt class="sig sig-object c" id="c.het_audio_dac_channel_t">
-<span class="target" id="het__audio__play_8h_1a7e42e25d34c670d9b417cae44879d864"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_audio_dac_channel_t</span></span></span><a class="headerlink" href="#c.het_audio_dac_channel_t" title="Link to this definition"></a><br /></dt>
-<dd><p>DAC 声道模式。 </p>
-<p><em>Values:</em></p>
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_channel_t.HET_AUDIO_DAC_STEREO">
-<span class="target" id="het__audio__play_8h_1a7e42e25d34c670d9b417cae44879d864a18c9876ce6f438d2c174a687969c2423"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_STEREO</span></span></span><a class="headerlink" href="#c.het_audio_dac_channel_t.HET_AUDIO_DAC_STEREO" title="Link to this definition"></a><br /></dt>
-<dd><p>单端双声道。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_channel_t.HET_AUDIO_DAC_MONO">
-<span class="target" id="het__audio__play_8h_1a7e42e25d34c670d9b417cae44879d864a3bbec48a4b032c15cd968fc6d872c0f9"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_MONO</span></span></span><a class="headerlink" href="#c.het_audio_dac_channel_t.HET_AUDIO_DAC_MONO" title="Link to this definition"></a><br /></dt>
-<dd><p>单端单声道。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_channel_t.HET_AUDIO_DAC_CHANNEL_MAX">
-<span class="target" id="het__audio__play_8h_1a7e42e25d34c670d9b417cae44879d864aad525b6d790235c98f7f5bf45f3f0567"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_CHANNEL_MAX</span></span></span><a class="headerlink" href="#c.het_audio_dac_channel_t.HET_AUDIO_DAC_CHANNEL_MAX" title="Link to this definition"></a><br /></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="c enum">
-<dt class="sig sig-object c" id="c.het_audio_dac_ldo_t">
-<span class="target" id="het__audio__play_8h_1a19a335d062b36ed85b24f1842a1cfa0e"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_audio_dac_ldo_t</span></span></span><a class="headerlink" href="#c.het_audio_dac_ldo_t" title="Link to this definition"></a><br /></dt>
-<dd><p>VDDDAC 电压选择。 </p>
-<p><em>Values:</em></p>
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_2V5">
-<span class="target" id="het__audio__play_8h_1a19a335d062b36ed85b24f1842a1cfa0ea4eb801243330225b4901e8aa3c6b1645"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_LDO_2V5</span></span></span><a class="headerlink" href="#c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_2V5" title="Link to this definition"></a><br /></dt>
-<dd><p>2.5 V。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_2V6">
-<span class="target" id="het__audio__play_8h_1a19a335d062b36ed85b24f1842a1cfa0eac45bdd733dfbbec21fc86b3432b9c8ba"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_LDO_2V6</span></span></span><a class="headerlink" href="#c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_2V6" title="Link to this definition"></a><br /></dt>
-<dd><p>2.6 V。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_2V7">
-<span class="target" id="het__audio__play_8h_1a19a335d062b36ed85b24f1842a1cfa0eab7702b13e150b2be31c85bede4a030ba"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_LDO_2V7</span></span></span><a class="headerlink" href="#c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_2V7" title="Link to this definition"></a><br /></dt>
-<dd><p>2.7 V。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_2V8">
-<span class="target" id="het__audio__play_8h_1a19a335d062b36ed85b24f1842a1cfa0ead838c197420439a595c44e7eb184eede"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_LDO_2V8</span></span></span><a class="headerlink" href="#c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_2V8" title="Link to this definition"></a><br /></dt>
-<dd><p>2.8 V。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_2V9">
-<span class="target" id="het__audio__play_8h_1a19a335d062b36ed85b24f1842a1cfa0ea1127b95e578389cb1991ba42f2142584"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_LDO_2V9</span></span></span><a class="headerlink" href="#c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_2V9" title="Link to this definition"></a><br /></dt>
-<dd><p>2.9 V。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_3V0">
-<span class="target" id="het__audio__play_8h_1a19a335d062b36ed85b24f1842a1cfa0ead2575834ffba57389aeea62ecfb1a726"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_LDO_3V0</span></span></span><a class="headerlink" href="#c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_3V0" title="Link to this definition"></a><br /></dt>
-<dd><p>3.0 V。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_3V1">
-<span class="target" id="het__audio__play_8h_1a19a335d062b36ed85b24f1842a1cfa0ea926aefb0b7bf00bd08f3f3e6b2557479"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_LDO_3V1</span></span></span><a class="headerlink" href="#c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_3V1" title="Link to this definition"></a><br /></dt>
-<dd><p>3.1 V。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_3V2">
-<span class="target" id="het__audio__play_8h_1a19a335d062b36ed85b24f1842a1cfa0ea76ab5ec32daf575d23d77754112d5739"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_LDO_3V2</span></span></span><a class="headerlink" href="#c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_3V2" title="Link to this definition"></a><br /></dt>
-<dd><p>3.2 V。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_MAX">
-<span class="target" id="het__audio__play_8h_1a19a335d062b36ed85b24f1842a1cfa0ead0b73006f88e611b7a4af2d07fc7dca6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_LDO_MAX</span></span></span><a class="headerlink" href="#c.het_audio_dac_ldo_t.HET_AUDIO_DAC_LDO_MAX" title="Link to this definition"></a><br /></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="c enum">
-<dt class="sig sig-object c" id="c.het_audio_dac_bypass_t">
-<span class="target" id="het__audio__play_8h_1a0077e54010a68395247c50e58ee594a3"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_audio_dac_bypass_t</span></span></span><a class="headerlink" href="#c.het_audio_dac_bypass_t" title="Link to this definition"></a><br /></dt>
-<dd><p>VDDDAC 旁路模式。 </p>
-<p><em>Values:</em></p>
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_bypass_t.HET_AUDIO_DAC_BYPASS_DISABLE">
-<span class="target" id="het__audio__play_8h_1a0077e54010a68395247c50e58ee594a3a020d1edadf54c12337a2423f96257194"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_BYPASS_DISABLE</span></span></span><a class="headerlink" href="#c.het_audio_dac_bypass_t.HET_AUDIO_DAC_BYPASS_DISABLE" title="Link to this definition"></a><br /></dt>
-<dd><p>禁用省 VDDDAC 方案。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_bypass_t.HET_AUDIO_DAC_BYPASS_ENABLE">
-<span class="target" id="het__audio__play_8h_1a0077e54010a68395247c50e58ee594a3a7f778fa098319dfd0aff14fbc65dbf68"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_BYPASS_ENABLE</span></span></span><a class="headerlink" href="#c.het_audio_dac_bypass_t.HET_AUDIO_DAC_BYPASS_ENABLE" title="Link to this definition"></a><br /></dt>
-<dd><p>启用省 VDDDAC 方案。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_bypass_t.HET_AUDIO_DAC_BYPASS_MAX">
-<span class="target" id="het__audio__play_8h_1a0077e54010a68395247c50e58ee594a3a1df03c28fb28053ea1771993a13c6d56"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_BYPASS_MAX</span></span></span><a class="headerlink" href="#c.het_audio_dac_bypass_t.HET_AUDIO_DAC_BYPASS_MAX" title="Link to this definition"></a><br /></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-<dl class="c enum">
-<dt class="sig sig-object c" id="c.het_audio_dac_gain_t">
-<span class="target" id="het__audio__play_8h_1a401a17db6273ca9d97c60467ea4abcc4"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_audio_dac_gain_t</span></span></span><a class="headerlink" href="#c.het_audio_dac_gain_t" title="Link to this definition"></a><br /></dt>
-<dd><p>DAC 最大模拟增益。 </p>
-<p><em>Values:</em></p>
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_0DB">
-<span class="target" id="het__audio__play_8h_1a401a17db6273ca9d97c60467ea4abcc4aef6d3852632bb2d8f73443686617f939"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_GAIN_0DB</span></span></span><a class="headerlink" href="#c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_0DB" title="Link to this definition"></a><br /></dt>
-<dd><p>0 dB。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N1DB">
-<span class="target" id="het__audio__play_8h_1a401a17db6273ca9d97c60467ea4abcc4a6cd7609ad17c12798f1b75c0f7352ad0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_GAIN_N1DB</span></span></span><a class="headerlink" href="#c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N1DB" title="Link to this definition"></a><br /></dt>
-<dd><p>-1 dB。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N2DB">
-<span class="target" id="het__audio__play_8h_1a401a17db6273ca9d97c60467ea4abcc4a47a92f657db37ef30a0af4ca9d7ea2de"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_GAIN_N2DB</span></span></span><a class="headerlink" href="#c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N2DB" title="Link to this definition"></a><br /></dt>
-<dd><p>-2 dB。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N3DB">
-<span class="target" id="het__audio__play_8h_1a401a17db6273ca9d97c60467ea4abcc4a73025c90f9ed1ef2e456fde0c1786c7a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_GAIN_N3DB</span></span></span><a class="headerlink" href="#c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N3DB" title="Link to this definition"></a><br /></dt>
-<dd><p>-3 dB。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N4DB">
-<span class="target" id="het__audio__play_8h_1a401a17db6273ca9d97c60467ea4abcc4aeed9c342726003e268a9116f35d2e1be"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_GAIN_N4DB</span></span></span><a class="headerlink" href="#c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N4DB" title="Link to this definition"></a><br /></dt>
-<dd><p>-4 dB。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N5DB">
-<span class="target" id="het__audio__play_8h_1a401a17db6273ca9d97c60467ea4abcc4a05f1030f4f5b6615005aff7a258ee324"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_GAIN_N5DB</span></span></span><a class="headerlink" href="#c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N5DB" title="Link to this definition"></a><br /></dt>
-<dd><p>-5 dB。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N6DB">
-<span class="target" id="het__audio__play_8h_1a401a17db6273ca9d97c60467ea4abcc4ad69e93a1267c2218b31406e6c477249b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_GAIN_N6DB</span></span></span><a class="headerlink" href="#c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N6DB" title="Link to this definition"></a><br /></dt>
-<dd><p>-6 dB。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N7DB">
-<span class="target" id="het__audio__play_8h_1a401a17db6273ca9d97c60467ea4abcc4a6209b290201b7c608cff905941f0f2b6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_GAIN_N7DB</span></span></span><a class="headerlink" href="#c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_N7DB" title="Link to this definition"></a><br /></dt>
-<dd><p>-7 dB。 </p>
-</dd></dl>
-
-<dl class="c enumerator">
-<dt class="sig sig-object c" id="c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_MAX">
-<span class="target" id="het__audio__play_8h_1a401a17db6273ca9d97c60467ea4abcc4a80210cb083d91c5572af0bb410cae807"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_AUDIO_DAC_GAIN_MAX</span></span></span><a class="headerlink" href="#c.het_audio_dac_gain_t.HET_AUDIO_DAC_GAIN_MAX" title="Link to this definition"></a><br /></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
-</div>
-</section>
-<section id="ui">
-<h2>UI form declaration<a class="headerlink" href="#ui" title="Link to this heading"></a></h2>
-</section>
-<section id="ota">
-<h2>OTA Statement<a class="headerlink" href="#ota" title="Link to this heading"></a></h2>
 </section>
 </section>
 
@@ -514,21 +465,21 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="ui.html" class="btn btn-neutral float-left" title="UI API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../examples/index.html" class="btn btn-neutral float-right" title="Example" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../examples/index.html" class="btn btn-neutral float-right" title="Examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
     <p>&#169; Copyright .
-      <span class="lastupdated">Last updated on 2026-09-18.
+      <span class="lastupdated">Last updated on 2026-12-22.
       </span></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -539,7 +490,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

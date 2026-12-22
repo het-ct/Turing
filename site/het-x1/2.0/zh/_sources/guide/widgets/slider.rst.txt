@@ -1,206 +1,310 @@
-.. Generated from platform/docs/pages/gui\slider.js
-
 het_slider 滑动条组件
 =====================
 
-.. container:: module-summary widget-summary
+``sdk/include/ui_api/het_slider.h``
 
-   **UI 组件**
+创建前请检查 :doc:`../api/ui` 的公共类型与页面生命周期。
 
-   include/het_slider.h · src/het_slider.c
-
-include/het_slider.h · src/het_slider.c
-
-类图
-----
-
-生命周期序列图
---------------
-
-事件拦截过滤
-------------
-
-组件说明
+接口声明
 --------
 
-het_slider 基于 het_bar 扩展，提供可拖动旋钮，用于交互式数值选择（音量、亮度、进度定位等）。
-
-参数与选项
-----------
-
-.. list-table::
-   :header-rows: 1
-
-   * - 监听消息
-     - 过滤条件
-     - 结果
-   * - MSG_CTP_TOUCH/CLICK/LONG/LONG\_\*/SHORT\_\*
-     - 触点命中 slider 命中区（轨道与旋钮尺寸取较大范围）
-     - 更新 dragging 状态
-   * - MSG_CTP_MOVE_RT/LT/UP/DN（及默认分支）
-     - dragging=true 且可获取当前触点
-     - 可更新时：消费消息并刷新值；否则：透传消息
-
-API 介绍
---------
+.. index:: single: het_slider_create
 
 .. rst-class:: api-entry
 
-void \* het_slider_create(compo_form_t \*frm)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-创建 slider 组件。
-
-参数：frm 目标表单。
-
-返回：void\* slider 组件句柄，失败返回 NULL。
-
-.. rst-class:: api-entry
-
-void het_slider_set_geometry(void \*obj, const rect_t rect)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置位置和大小。
-
-参数：obj slider 句柄；rect 几何信息。
-
-.. rst-class:: api-entry
-
-void het_slider_set_range(void \*obj, const int32_t min, const int32_t max)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置取值范围。
-
-参数：obj slider 句柄；min 最小值；max 最大值。
-
-.. rst-class:: api-entry
-
-void het_slider_set_value(void \*obj, const int32_t value)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置值，不触发回调。
-
-参数：obj slider 句柄；value 目标值。
-
-.. rst-class:: api-entry
-
-void het_slider_set_value_notify(void \*obj, const int32_t value, void \*param)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置值并触发值变化事件，param 可透传业务上下文。
-
-参数：obj slider 句柄；value 目标值；param 回调透传参数。
-
-.. rst-class:: api-entry
-
-void het_slider_set_knob_size(void \*obj, const uint8_t size)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置旋钮尺寸。
-
-参数：obj slider 句柄；size 旋钮尺寸。
-
-.. rst-class:: api-entry
-
-void het_slider_set_knob_color(void \*obj, const uint16_t color)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置旋钮颜色（RGB565）。
-
-参数：obj slider 句柄；color 旋钮颜色。
-
-.. rst-class:: api-entry
-
-void het_slider_set_color(void \*obj, const uint16_t knob_color, const uint16_t indic_color, const uint16_t bg_color)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-一次性设置旋钮、指示器和轨道背景色。
-
-参数：obj slider 句柄；knob_color 旋钮颜色；indic_color 已走过区域颜色；bg_color 轨道背景色。
-
-.. rst-class:: api-entry
-
-void het_slider_set_radius(void \*obj, const uint16_t radius)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置轨道圆角。
-
-参数：obj slider 句柄；radius 轨道圆角半径。
-
-.. rst-class:: api-entry
-
-void het_slider_set_indic_padding(void \*obj, const het_pad_t padding)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置指示器内缩，控制已走过区域与轨道边缘间距。
-
-参数：obj slider 句柄；padding 指示器内边距。
-
-.. rst-class:: api-entry
-
-void het_slider_set_orientation(void \*obj, const het_bar_orientation orientation)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置水平或垂直方向。
-
-参数：obj slider 句柄；orientation 方向枚举。
-
-.. rst-class:: api-entry
-
-void het_slider_set_slot(void \*obj, event_cb slot, void \*user_data)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-注册回调，事件码为 HET_EVENT_VALUE_CHANGED。
-
-参数：obj slider 句柄；slot 回调函数；user_data 用户透传指针。
-
-.. rst-class:: api-entry
-
-void het_slider_set_visible(void \*obj, const bool visible)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置可见性。
-
-参数：obj slider 句柄；visible 是否显示。
-
-.. rst-class:: api-entry
-
-int32_t het_slider_get_value(const void \*obj)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-获取当前值。
-
-参数：obj slider 句柄。
-
-返回：int32_t 当前值。
-
-.. rst-class:: api-entry
-
-int32_t het_slider_get_min(const void \*obj) / int32_t het_slider_get_max(const void \*obj)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-获取最小值 / 最大值。
-
-参数：obj slider 句柄。
-
-返回：int32_t 当前配置的最小值或最大值。
-
-使用示例
---------
+het_slider_create
+^^^^^^^^^^^^^^^^^
 
 .. code-block:: c
 
-   static void on_volume_changed(const het_event_t * const e)
-   {
-       void *slider = e->original;
-       int32_t vol = het_slider_get_value(slider);
-       (void)vol;
-   }
-   
-   void *slider = het_slider_create(frm);
-   het_slider_set_geometry(slider, HET_GEOMETRY(160, 152, 180, 22));
-   het_slider_set_range(slider, 0, 100);
-   het_slider_set_color(slider, COLOR_WHITE, make_color(67, 145, 255), make_color(45, 52, 66));
-   het_slider_set_knob_size(slider, 18);
-   het_slider_set_value(slider, 40);
-   het_slider_set_slot(slider, on_volume_changed, NULL);
+   void * het_slider_create(void * pool, widget_page_t *page);
+
+创建一个 slider 组件（继承自 bar，增加可拖动圆形旋钮）
+
+* ``pool`` 内存池
+* ``page`` 所属页面
+* **返回值** 成功时为组件对象，失败时为 NULL。
+
+.. index:: single: het_slider_set_geometry
+
+.. rst-class:: api-entry
+
+het_slider_set_geometry
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_geometry(void *obj, const rect_t rect);
+
+设置 slider 的几何属性
+
+* ``obj`` slider 对象指针
+* ``rect`` slider 的几何属性，包括位置和大小
+
+.. index:: single: het_slider_set_range
+
+.. rst-class:: api-entry
+
+het_slider_set_range
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_range(void *obj, const int32_t min, const int32_t max);
+
+设置 slider 的范围
+
+* ``obj`` slider 对象指针
+* ``min`` 最小值
+* ``max`` 最大值
+
+.. index:: single: het_slider_set_value
+
+.. rst-class:: api-entry
+
+het_slider_set_value
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_value(void *obj, const int32_t value);
+
+设置 slider 的值
+
+* ``obj`` slider 对象指针
+* ``value`` 要设置的值
+
+.. index:: single: het_slider_set_value_notify
+
+.. rst-class:: api-entry
+
+het_slider_set_value_notify
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_value_notify(void *obj, const int32_t value, void *param);
+
+设置 slider 的值并进行事件通知
+
+* ``obj`` slider 对象指针
+* ``value`` 要设置的值
+* ``param`` 通知参数
+
+.. index:: single: het_slider_set_knob_size
+
+.. rst-class:: api-entry
+
+het_slider_set_knob_size
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_knob_size(void *obj, const uint8_t size);
+
+设置 slider 的旋钮大小
+
+* ``obj`` slider 对象指针
+* ``size`` 旋钮大小
+
+.. index:: single: het_slider_set_knob_color
+
+.. rst-class:: api-entry
+
+het_slider_set_knob_color
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_knob_color(void *obj, const het_bg_res_t color);
+
+设置 slider 的旋钮颜色
+
+* ``obj`` slider 对象指针
+* ``color`` 旋钮颜色
+
+.. index:: single: het_slider_set_color
+
+.. rst-class:: api-entry
+
+het_slider_set_color
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_color(
+       void *obj,
+       const het_bg_res_t knob_color,
+       const het_bg_res_t indic_color,
+       const het_bg_res_t bg_color);
+
+设置 slider 配色
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+* ``knob_color`` 旋钮填充色
+* ``indic_color`` 已走过区域颜色
+* ``bg_color`` 轨道背景颜色
+
+.. index:: single: het_slider_set_radius
+
+.. rst-class:: api-entry
+
+het_slider_set_radius
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_radius(void *obj, const uint16_t radius);
+
+设置 slider 的圆角
+
+* ``obj`` slider 对象指针
+* ``radius`` 圆角半径
+
+.. index:: single: het_slider_set_indic_padding
+
+.. rst-class:: api-entry
+
+het_slider_set_indic_padding
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_indic_padding(void *obj, const uint8_t padding);
+
+设置 slider 的指示器内缩
+
+* ``obj`` slider 对象指针
+* ``padding`` 指示器内缩属性
+
+.. index:: single: het_slider_set_orientation
+
+.. rst-class:: api-entry
+
+het_slider_set_orientation
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_orientation(void *obj, const het_bar_orientation orientation);
+
+设置 slider 的方向
+
+* ``obj`` slider 对象指针
+* ``orientation`` 方向
+
+.. index:: single: het_slider_set_visible
+
+.. rst-class:: api-entry
+
+het_slider_set_visible
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_visible(void *obj, const bool visible);
+
+设置 slider 的可见性
+
+* ``obj`` slider 对象指针
+* ``visible`` 是否可见
+
+.. index:: single: het_slider_set_slot
+
+.. rst-class:: api-entry
+
+het_slider_set_slot
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_slot(void *obj, event_cb slot, void *user_data);
+
+设置 slider 的事件回调函数
+
+* ``obj`` slider 对象指针
+* ``slot`` 回调函数
+* ``user_data`` 用户数据
+
+.. index:: single: het_slider_set_gradient
+
+.. rst-class:: api-entry
+
+het_slider_set_gradient
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_gradient(
+       void * obj,
+       const het_gradient_t * const in,
+       const het_gradient_t * const bg);
+
+设置 slider 的渐变颜色
+
+* ``obj`` slider 对象指针
+* ``in`` slider 对象指针
+* ``bg`` 背景渐变颜色
+
+.. index:: single: het_slider_set_ring
+
+.. rst-class:: api-entry
+
+het_slider_set_ring
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_slider_set_ring(void * obj);
+
+设置滑块组件的环形显示模式
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+
+.. index:: single: het_slider_get_value
+
+.. rst-class:: api-entry
+
+het_slider_get_value
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int32_t het_slider_get_value(const void *obj);
+
+获取 slider 的当前值
+
+* ``obj`` slider 对象指针
+* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+
+.. index:: single: het_slider_get_min
+
+.. rst-class:: api-entry
+
+het_slider_get_min
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int32_t het_slider_get_min(const void *obj);
+
+获取 slider 的最小值
+
+* ``obj`` slider 对象指针
+* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+
+.. index:: single: het_slider_get_max
+
+.. rst-class:: api-entry
+
+het_slider_get_max
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int32_t het_slider_get_max(const void *obj);
+
+获取 slider 的最大值
+
+* ``obj`` slider 对象指针
+* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。

@@ -1,14 +1,18 @@
 CBB API
 =======
 
-CBB API 按能力组件组织，专题页面提供概述、流程、示例和预期接口。只有仓库中存在且经过当前工程
-验证的头文件才能作为稳定 API；其余接口保持“待开发”。
+《HET-IDE 使用指南 2.0》中的品类 CBB 目录只提供测试 Demo。使用在线组件前需要对应 GitLab 仓库的读取权限。洗衣机脱水、咖啡机搅拌等是组件设计示例，实际可下载项以组件列表为准。
 
-音频播放已有 ``platform/services/audio/het_audio_play.h``，GUI 组件已有
-``platform/middlewares/gui/components/include`` 下的公开头文件。通信、算法、充电、安全存储等
-能力的统一 ``het_*`` API 完整度不一，使用前应核对 :doc:`../cbb/index` 和实际工程。
+在 HET-IDE 的 **HET CBB 组件** 中选择与目标平台匹配的组件，核对其 ``cbb.json`` 中的构建配置。安装后由插件维护 ``application/cbb/cbb.mk``。
 
-音频播放和 UI 组件公开头文件已纳入 Doxygen，其余组件以专题页标注的实际头文件为准。
+* ``CBB_SOURCES`` — 参与编译的 C 文件。
+* ``CBB_INCLUDE_DIRS`` — 头文件搜索目录。
 
-当前具有稳定 ``het`` 公共头文件的 CBB 声明在 :doc:`services` 与 :doc:`ui` 中展示；仅有规划
-名称、内部函数或非 ``het`` 接口的组件不生成 API。
+两者都相对 ``application/cbb/``，使用正斜杠。清单为空或不存在时不会增加文件。根 ``makefile`` 在应用清单之后合并组件，再使用 :doc:`../tools/vscode` 中的命令核对实际输入。
+
+:doc:`../cbb/index` 介绍应用场景。已安装组件的 API 以组件自带头文件为准，跨平台服务见 :doc:`services`。
+
+调用组件
+--------
+
+下载完成后在 ``application/cbb/`` 找到组件目录，核对头文件和清单。业务文件包含组件公开头，按组件说明完成初始化并调用 API。若出现未定义符号，先检查组件源文件是否进入最终清单，再确认依赖和平台支持。

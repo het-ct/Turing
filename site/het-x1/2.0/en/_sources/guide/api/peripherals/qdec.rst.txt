@@ -1,48 +1,132 @@
-QDEC 正交解码器（het_qdec.h）
-=============================
+QDEC Quadrature Decoder (het_qdec.h)
+====================================
 
-源文件：``platform/hal/api/het_qdec.h``
+``sdk/include/hal_api/het_qdec.h``
 
-概述
-----
+Supply an instance and configuration. Start counting and read direction and count. Call ``het_qdec_process`` periodically for software decoding. Save the count before clearing, then stop and unregister.
 
-Het-X1 集成 1 路正交解码器，可读取旋转编码器的计数和方向，适用于旋钮、滚轮和位置检测。
+X1 status calls return ``HET_OK`` (0) on success. Configuration factories return a structure.
 
-用法
-----
+Functions and parameters
+------------------------
 
-取得默认配置并初始化实例后启动计数，周期读取计数值和方向。使用回调时先注册，停止后再反初始化。
+.. index:: single: het_qdec_def_cfg
 
-典型流程
---------
+.. rst-class:: api-entry
 
-#. 获取默认配置或准备板级配置。
-#. 初始化外设并检查返回值。
-#. 执行读写、控制或回调注册操作。
-#. 停止异步来源并反初始化外设。
-
-示例
-----
+het_qdec_def_cfg
+^^^^^^^^^^^^^^^^
 
 .. code-block:: c
 
-   #include "het_qdec.h"
+   het_qdec_config_t het_qdec_def_cfg(void);
 
-   int qdec_read_count(het_qdec_id_t id, int32_t *count)
-   {
-       het_qdec_config_t cfg = het_qdec_def_cfg();
-       int ret = het_qdec_init(id, &cfg);
-       if (ret != HET_OK) return ret;
-       if ((ret = het_qdec_start(id)) == HET_OK)
-           ret = het_qdec_get_count(id, count);
-       het_qdec_stop(id);
-       het_qdec_deinit(id);
-       return ret;
-   }
+.. index:: single: het_qdec_init
 
-API 介绍
---------
+.. rst-class:: api-entry
 
-.. doxygenfile:: het_qdec.h
-   :project: bt8790
-   :sections: func
+het_qdec_init
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_init(het_qdec_id_t id, const het_qdec_config_t *config);
+
+.. index:: single: het_qdec_deinit
+
+.. rst-class:: api-entry
+
+het_qdec_deinit
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_deinit(het_qdec_id_t id);
+
+.. index:: single: het_qdec_start
+
+.. rst-class:: api-entry
+
+het_qdec_start
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_start(het_qdec_id_t id);
+
+.. index:: single: het_qdec_stop
+
+.. rst-class:: api-entry
+
+het_qdec_stop
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_stop(het_qdec_id_t id);
+
+.. index:: single: het_qdec_get_count
+
+.. rst-class:: api-entry
+
+het_qdec_get_count
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_get_count(het_qdec_id_t id, int32_t *count);
+
+.. index:: single: het_qdec_get_direction
+
+.. rst-class:: api-entry
+
+het_qdec_get_direction
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_get_direction(het_qdec_id_t id, het_qdec_direction_t *direction);
+
+.. index:: single: het_qdec_clear_count
+
+.. rst-class:: api-entry
+
+het_qdec_clear_count
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_clear_count(het_qdec_id_t id);
+
+.. index:: single: het_qdec_register_cb
+
+.. rst-class:: api-entry
+
+het_qdec_register_cb
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_register_cb(het_qdec_id_t id, het_qdec_cb_t cb, void *user_ctx);
+
+.. index:: single: het_qdec_unregister_cb
+
+.. rst-class:: api-entry
+
+het_qdec_unregister_cb
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_qdec_unregister_cb(het_qdec_id_t id);
+
+.. index:: single: het_qdec_process
+
+.. rst-class:: api-entry
+
+het_qdec_process
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_qdec_process(void);

@@ -1,7 +1,7 @@
-开始使用
-========
+Get started
+===========
 
-本章完成开发主机配置，并验证工具链、串口和工程构建。建议在连接开发板之前完成全部命令行检查。
+Install the **environment package** and **VS Code extension** to create your first HET-X1 project from an offline template. If both are installed, go to :doc:`../tools/vscode`.
 
 .. toctree::
    :maxdepth: 2

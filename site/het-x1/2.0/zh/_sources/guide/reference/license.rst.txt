@@ -6,10 +6,10 @@
 
 仓库包含带独立许可的第三方组件，例如：
 
-* lwIP：``platform/libs/net/modules/lwip/COPYING``。
-* LittleFS：``platform/middlewares/fs/LICENSE.md``。
-* FAL：``platform/middlewares/db/fal/LICENSE``。
-* FlashDB：``platform/middlewares/db/flashdb/LICENSE``。
+* lwIP：``sdk/vendor/sdk/vendor/platform/libs/net/modules/lwip/COPYING``。
+* LittleFS：``sdk/middlewares/fs/LICENSE.md``。
+* FAL：``sdk/middlewares/db/fal/LICENSE``。
+* FlashDB：``sdk/middlewares/db/flashdb/LICENSE``。
 * TinyML SMT：对应目录中的 ``LICENSE`` 与 ``NOTICE``。
 
 发布前应生成第三方软件清单，保留版权、许可证和 NOTICE，检查静态库、模型、字体、图片和工具的

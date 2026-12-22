@@ -1,8 +1,7 @@
-开发者指南
-==========
+Developer Guide
+===============
 
-本章说明 Het-X1 固件的分层、配置和模块接入方法。每个专题先说明职责边界，再给出配置流程、
-注意事项、最小示例和主要 API 入口。
+This chapter explains the layering, configuration and module access methods of Het-X1 firmware. Each topic first explains the boundaries of responsibilities, and then gives the configuration process, precautions, minimum examples, and main API entries.
 
 .. toctree::
    :maxdepth: 2

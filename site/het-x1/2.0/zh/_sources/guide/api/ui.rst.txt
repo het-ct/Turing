@@ -1,14 +1,21 @@
 UI API
 ======
 
-UI API 分为基础控件、布局/物理参数和产品表单三层：
+两平台优先统一 UI 设计器中 15 类控件的基础能力。特效和渲染实现随平台而异，迁移时单独验证动画、布局和事件。
 
-* 基础控件：``platform/middlewares/gui/components/include``。
-* GUI 运行时、屏幕和触摸：``platform/middlewares/gui``。
-* 页面、菜单和业务表单：``platform/services/UI/form``。
+统一入口为 ``sdk/include/ui_api/het_api_ui.h``。组件的创建参数因类型而异。以标签为例，传入对象池、所属页面和最大字符数，检查返回句柄再设置文本。
 
-控件清单与示例见 :doc:`../widgets/index`。控件创建后由父对象或页面管理生命周期；事件回调应
-快速返回，动画和页面退出时必须停止异步来源。组件和表单公开头文件已纳入 Doxygen。
+.. code-block:: c
 
-表单聚合 API 见 :doc:`services`；各 ``het`` 控件头文件的概述、用法和示例见
-:doc:`../widgets/index`。
+   #include "ui_api/het_label.h"
+
+   void *create_status(void *pool, widget_page_t *page)
+   {
+       void *label = het_label_create(pool, page, 32);
+       if (label) het_label_set_text(label, "Ready");
+       return label;
+   }
+
+公共类型位于 ``het_ui_types.h``，默认矩形字段为 ``x/y/wid/hei``。已有原生类型时，按平台约定用 ``HET_UI_PLATFORM_TYPES_HEADER`` 引入桥接定义。避免同时包含同名的私有和公共组件头。
+
+组件签名和参数见 :doc:`../widgets/index`。设计、生成和仿真见 :doc:`../tools/gui-tools`。

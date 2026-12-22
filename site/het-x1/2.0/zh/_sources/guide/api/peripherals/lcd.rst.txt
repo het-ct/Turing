@@ -1,48 +1,138 @@
 LCD 显示控制器（het_lcd.h）
 ===========================
 
-源文件：``platform/hal/api/het_lcd.h``
+``sdk/include/hal_api/het_lcd.h``
 
-概述
-----
+面板驱动使用 ``lcd_drv_t``，需核对屏幕型号、复位、总线和时序。产品亮度偏好请使用 :doc:`../services`。以下列出 LCD 控制接口，底层 TFT 总线操作由驱动管理。
 
-Het-X1 LCD 控制器支持串行/并行 RGB、8080、DSPI、QSPI 和 3/4 线 SPI 等接口，并支持多种像素格式及 GPU 渲染结果输出。
+函数声明与参数
+--------------
 
-用法
-----
+.. index:: single: het_lcd_init
 
-准备与面板匹配的驱动描述后初始化 LCD，再配置亮度、传输时序和 TE 模式。面板命令与像素传输应遵守具体屏幕的数据手册。
+.. rst-class:: api-entry
 
-典型流程
---------
-
-#. 获取默认配置或准备板级配置。
-#. 初始化外设并检查返回值。
-#. 执行读写、控制或回调注册操作。
-#. 停止异步来源并反初始化外设。
-
-示例
-----
+het_lcd_init
+^^^^^^^^^^^^
 
 .. code-block:: c
 
-   #include "het_lcd.h"
+   int het_lcd_init(lcd_drv_t *drv);
 
-   int display_start(lcd_drv_t *driver, u8 brightness)
-   {
-       int ret = het_lcd_init(driver);
-       if (ret != HET_OK) return ret;
-       return het_lcd_set_brightness(brightness);
-   }
-   
-   void display_stop(void)
-   {
-       het_lcd_deinit();
-   }
+初始化 LCD 驱动
 
-API 介绍
---------
+* ``drv`` LCD 驱动结构体指针
+* **返回值** 初始化结果，0 表示成功
 
-.. doxygenfile:: het_lcd.h
-   :project: bt8790
-   :sections: func
+.. index:: single: het_lcd_deinit
+
+.. rst-class:: api-entry
+
+het_lcd_deinit
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_lcd_deinit(void);
+
+反初始化 LCD 驱动
+
+.. index:: single: het_lcd_read_id
+
+.. rst-class:: api-entry
+
+het_lcd_read_id
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   uint32_t het_lcd_read_id(void);
+
+读取 LCD ID
+
+* **返回值** LCD ID 值
+
+.. index:: single: het_lcd_set_brightness
+
+.. rst-class:: api-entry
+
+het_lcd_set_brightness
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_lcd_set_brightness(u8 brightness);
+
+设置 LCD 亮度
+
+* ``brightness`` 亮度值
+
+.. index:: single: het_lcd_set_temode
+
+.. rst-class:: api-entry
+
+het_lcd_set_temode
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_lcd_set_temode(u8 mode);
+
+设置 TE 模式
+
+* ``mode`` TE 模式
+
+.. index:: single: het_lcd_bglight_en
+
+.. rst-class:: api-entry
+
+het_lcd_bglight_en
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_lcd_bglight_en(void);
+
+开启背光电源门控
+
+.. index:: single: het_lcd_set_baud
+
+.. rst-class:: api-entry
+
+het_lcd_set_baud
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_lcd_set_baud(u8 baud1, u8 baud2);
+
+设置 SPI 波特率
+
+* ``baud1`` 波特率 1
+* ``baud2`` 波特率 2
+
+.. index:: single: het_lcd_bglight_first_set_check
+
+.. rst-class:: api-entry
+
+het_lcd_bglight_first_set_check
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_lcd_bglight_first_set_check(void);
+
+背光首次设置检查
+
+.. index:: single: het_lcd_te_isr
+
+.. rst-class:: api-entry
+
+het_lcd_te_isr
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_lcd_te_isr(void);
+
+LCD TE 中断服务函数

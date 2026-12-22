@@ -1,13 +1,47 @@
-GUI 设计工具
-============
+HET-IDE UI design and simulation
+================================
 
-当前 GUI 开发以代码、资源文件、``config.h`` 和 ``platform/middlewares/gui`` 为基础。可使用
-VS Code 编辑页面与控件，通过 ``projects/*/functions/demos`` 验证组件。
+Open the **UI Designer** in HET-IDE. Confirm the project, canvas size and orientation. Change one label and compare its text, position and touch response in the simulator and on the board.
 
-.. image:: /_static/img/manual/project-config.png
-   :alt: 工程配置界面
+Example — navigate to Settings
+-------------------------------
+
+1. Keep ``home`` in the page list. Use the plus button to create ``page2``. Give each page a distinct title.
+2. Drag a button onto ``home``. Select it and set its position, dimensions and text to “Settings” in the property panel.
+3. In the button event panel set the trigger to ``Clicked``, choose **跳转页面** and select ``page2``. Add a return button on ``page2`` targeting ``home``.
+
+.. figure:: /_static/img/het-ui-properties.png
+   :alt: Button properties.
+   :align: center
    :class: manual-figure
 
-Pixso 自动切图、分辨率一键适配、可视化页面编辑、CBB 事件绑定、资源一致性检查及稳定插件发布包
-尚未在当前仓库形成完整工作流，**待开发**。在此之前，生成资源必须记录原始设计稿、像素格式、
-压缩方式、目标地址和版本。
+   Select the button to edit its text and position.
+
+.. figure:: /_static/img/het-ui-event.png
+   :alt: Bind the Clicked event to the destination page.
+   :align: center
+   :class: manual-figure
+
+   Bind the Clicked event to the destination page.
+
+Click Run in the upper right to generate code and start the simulator. Select Settings, then Back. Check that each click changes the screen once and that the title matches.
+
+.. figure:: /_static/img/het-ui-simulator.png
+   :alt: Check the layout and interactions in the simulator.
+   :align: center
+   :class: manual-figure
+
+   Check the layout and interactions in the simulator.
+
+From design to firmware
+-----------------------
+
+1. Check ``uiSources`` and ``resourceRoots`` in ``het-project.json``. This template uses ``application/generated/xml/`` for UI sources and ``application/assets/`` for resources.
+2. Save and generate code. Inspect ``application/generated/ui/``. Keep handwritten logic in ``application/custom/ui/`` or ``application/src/`` so regeneration preserves it.
+3. Host simulation requires the matching ``sim-sdk/``, ``platform/simulator/`` and simulator tools. Check ``hetIde.simulator.msys2Root`` for a stale override after switching environments.
+4. Follow :doc:`build-download`. The device build excludes generated ``het_ui_runtime.c`` and uses ``application/custom/ui/het_ui_runtime_device.c``. Check the source list for duplicate definitions.
+
+Verify the UI
+-------------
+
+Use simulation for layout and navigation. On hardware, also check colors, touch coordinates, refresh and memory use. See :doc:`../api/ui` for widget declarations.

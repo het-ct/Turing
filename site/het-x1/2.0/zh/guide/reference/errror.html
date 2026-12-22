@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -22,17 +22,17 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="prev" title="联系我们" href="contact.html" /> 
+    <link rel="prev" title="联系我们" href="contact.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -50,7 +50,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">硬件平台</a></li>
@@ -63,11 +63,8 @@
 <li class="toctree-l2"><a class="reference internal" href="license.html">许可与第三方软件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="contact.html">联系我们</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">统一错误码</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id2">错误模型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id3">编码布局</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id4">常用错误</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id5">使用示例</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id6">调用约束</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">判断返回值</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">常见错误</a></li>
 </ul>
 </li>
 </ul>
@@ -93,74 +90,31 @@
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../en/guide/reference/errror.html">English</option><option value="../../../zh/guide/reference/errror.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="id1">
 <h1>统一错误码<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<p>文件位置：<code class="docutils literal notranslate"><span class="pre">platform/common/het_err.h</span></code>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">common_api/het_types.h</span></code> 将 <code class="docutils literal notranslate"><span class="pre">het_status_t</span></code> 定义为 <code class="docutils literal notranslate"><span class="pre">het_err_t</span></code>。在 <code class="docutils literal notranslate"><span class="pre">sdk/include/common_api/het_err.h</span></code> 中，<code class="docutils literal notranslate"><span class="pre">HET_OK</span></code> 为 0，<code class="docutils literal notranslate"><span class="pre">HET_FAIL</span></code> 为 −1。先按返回类型判断，再读取输出参数。</p>
 <section id="id2">
-<h2>错误模型<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>统一错误类型为 <code class="docutils literal notranslate"><span class="pre">het_err_t``（``int32_t</span></code>）。返回值必须结合具体接口语义解释：负值表示错误，零可能表示
-成功、无数据或无进展，正值通常表示成功或传输长度。不能把事件消费结果、状态枚举或长度值直接当作错误码。</p>
+<h2>判断返回值<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>服务、OSAL 状态接口及 <code class="docutils literal notranslate"><span class="pre">het_gpio_init</span></code> 等 HAL 状态接口以 <code class="docutils literal notranslate"><span class="pre">HET_OK</span></code> 表示成功。失败时保留完整返回值。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">het_gpio_read</span></code> 通过输出指针返回电平。<code class="docutils literal notranslate"><span class="pre">het_lcd_read_id</span></code> 直接返回 ID。控件创建函数返回指针时检查 <code class="docutils literal notranslate"><span class="pre">NULL</span></code>。</p></li>
+</ul>
 </section>
 <section id="id3">
-<h2>编码布局<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>错误码为带符号的结构化值，包含严重级别、软件层级、模块和明细字段：</p>
-<table class="docutils align-default" id="id7">
-<caption><span class="caption-text">错误码字段</span><a class="headerlink" href="#id7" title="Link to this table"></a></caption>
-<thead>
-<tr class="row-odd"><th class="head"><p>字段</p></th>
-<th class="head"><p>位域</p></th>
-<th class="head"><p>说明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Severity</p></td>
-<td><p>bit30..28</p></td>
-<td><p>信息、警告、错误、致命</p></td>
-</tr>
-<tr class="row-odd"><td><p>Layer</p></td>
-<td><p>bit27..24</p></td>
-<td><p>Common、HAL、BSP、Driver、OS、App</p></td>
-</tr>
-<tr class="row-even"><td><p>Module</p></td>
-<td><p>bit23..16</p></td>
-<td><p>外设或软件模块编号</p></td>
-</tr>
-<tr class="row-odd"><td><p>Detail</p></td>
-<td><p>bit15..0</p></td>
-<td><p>模块内具体原因</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id4">
-<h2>常用错误<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">HET_ERR_FAIL</span></code>、<code class="docutils literal notranslate"><span class="pre">HET_ERR_NULL_PTR</span></code>、<code class="docutils literal notranslate"><span class="pre">HET_ERR_INVALID_PARAM</span></code>、<code class="docutils literal notranslate"><span class="pre">HET_ERR_NO_MEMORY</span></code>、
-<code class="docutils literal notranslate"><span class="pre">HET_ERR_TIMEOUT</span></code>、<code class="docutils literal notranslate"><span class="pre">HET_ERR_BUSY</span></code>、<code class="docutils literal notranslate"><span class="pre">HET_ERR_NOT_INIT</span></code>、<code class="docutils literal notranslate"><span class="pre">HET_ERR_NOT_SUPPORT</span></code>、
-<code class="docutils literal notranslate"><span class="pre">HET_ERR_IO</span></code>、<code class="docutils literal notranslate"><span class="pre">HET_ERR_CRC</span></code> 和 <code class="docutils literal notranslate"><span class="pre">HET_ERR_STATE</span></code> 是常见基础错误。外设模块还会定义实例、配置、总线、
-收发和回调相关的细分错误，最终含义以对应头文件中的枚举和宏定义为准。</p>
-</section>
-<section id="id5">
-<h2>使用示例<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_err_t</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_gpio_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cfg</span><span class="p">);</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="cm">/* 记录错误并执行降级或重试，不能继续使用未初始化的 GPIO */</span>
-<span class="w">    </span><span class="n">log_error</span><span class="p">(</span><span class="s">"gpio init failed: %ld"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="p">)</span><span class="n">ret</span><span class="p">);</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</section>
-<section id="id6">
-<h2>调用约束<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<h2>常见错误<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>调用者必须检查返回值，不能用一个固定的零值或负值判断所有接口。</p></li>
-<li><p>跨层转发时保留原始错误；需要补充上下文时记录模块、实例和操作阶段。</p></li>
-<li><p>中断上下文只返回无阻塞、可在 ISR 使用的错误，不执行重试、日志格式化或动态分配。</p></li>
-<li><p>新增错误项应同步更新头文件、测试和本页；当前尚未覆盖的模块错误说明 <strong>待开发</strong>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NULL_PTR</span></code> — 检查配置、缓冲区和输出地址。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_INVALID_PARAM</span></code> — 检查类型、长度、范围和超时。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NOT_FOUND</span></code> — 核对实例、设备节点或请求句柄。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NOT_SUPPORTED</span></code> — 当前后端不支持此操作，切换到已实现路径。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_BUSY</span></code> — 检查操作是否完成，避免在中断里循环重试。</p></li>
 </ul>
+<p>结构化错误为编码值的相反数。取绝对值后，位 30–28 为严重程度，27–24 为层级，23–16 为模块，15–0 为明细。通用 <code class="docutils literal notranslate"><span class="pre">HET_FAIL</span></code> 不含这些字段。</p>
 </section>
 </section>
 
@@ -175,14 +129,14 @@
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -193,7 +147,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

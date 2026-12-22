@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -22,18 +22,18 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="GUI 设计工具" href="gui-tools.html" />
-    <link rel="prev" title="VS Code 与插件" href="vscode.html" /> 
+    <link rel="next" title="HET-IDE UI 设计与仿真" href="gui-tools.html" />
+    <link rel="prev" title="HET-IDE 工程管理" href="vscode.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -51,19 +51,21 @@
 <li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">硬件平台</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">工具</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="vscode.html">VS Code 与插件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vscode.html">HET-IDE 工程管理</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">编译、下载与调试</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id2">编译</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id3">下载</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id4">调试</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#powershell">在 PowerShell 构建</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">核对产物</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">烧录和监视</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#map">一键部署与 Map 分析</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">解析异常地址</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="gui-tools.html">GUI 设计工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui-tools.html">HET-IDE UI 设计与仿真</a></li>
 <li class="toctree-l2"><a class="reference internal" href="planned-tools.html">规划工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="docs-toolchain.html">文档工具链</a></li>
 </ul>
@@ -90,31 +92,69 @@
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../en/guide/tools/build-download.html">English</option><option value="../../../zh/guide/tools/build-download.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="id1">
 <h1>编译、下载与调试<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<section id="id2">
-<h2>编译<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd </span><span class="p">.\</span><span class="n">projects</span><span class="p">\</span><span class="n">watch320</span>
-<span class="n">python</span> <span class="n">gen-srclist</span><span class="p">.</span><span class="n">py</span>
-<span class="n">make</span>
+<p>在 HET-IDE 中打开 HET-X1 工程，执行 <strong>构建</strong> 。首次上板建议分开执行构建、烧录和监视，便于确定故障发生在哪一步。</p>
+<section id="powershell">
+<h2>在 PowerShell 构建<a class="headerlink" href="#powershell" title="Link to this heading"></a></h2>
+<p>独立终端需要能从 <code class="docutils literal notranslate"><span class="pre">PATH</span></code> 找到 Make 和 RV32 工具链。进入包含 <code class="docutils literal notranslate"><span class="pre">makefile</span></code> 的根目录，执行以下检查和完整构建。</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">make</span> <span class="p">-</span><span class="n">-version</span>
+<span class="nb">Get-Command</span> <span class="n">riscv32-elf-gcc</span><span class="p">,</span> <span class="n">riscv32-elf-ld</span><span class="p">,</span> <span class="n">riscv32-elf-objcopy</span><span class="p">,</span> <span class="n">riscv32-elf-xmaker</span>
+<span class="n">make</span> <span class="n">PROJECT</span><span class="p">=</span><span class="n">application</span>
 </pre></div>
 </div>
-<p>固件位于 <code class="docutils literal notranslate"><span class="pre">Output/bin/app.dcf</span></code>。编译前检查 <code class="docutils literal notranslate"><span class="pre">config.h</span></code>，编译后保存工具链版本、Git 提交、
-构建日志和固件校验值。</p>
+<p>默认 <code class="docutils literal notranslate"><span class="pre">make</span></code> 构建同一个应用。<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">PROJECT=application</span> <span class="pre">link</span></code> 只链接 ELF，不能据此判断 DCF 已更新。需要清除旧产物时，先归档调试文件，再执行 <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">PROJECT=application</span> <span class="pre">rebuild</span></code>。</p>
+</section>
+<section id="id2">
+<h2>核对产物<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dist/application/app.dcf</span></code> — 完整下载包，配套配置为 <code class="docutils literal notranslate"><span class="pre">dist/application/Settings/HeT_X1.setting</span></code>。专用板使用交付指定的配置。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dist/application/app.rv32</span></code> — 带符号 ELF。<code class="docutils literal notranslate"><span class="pre">build/application/map.txt</span></code> 用于检查链接布局。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dist/application/app.bin</span></code> — 裸二进制。仅在已确认写入地址、擦除范围和资源布局时使用。</p></li>
+</ul>
 </section>
 <section id="id3">
-<h2>下载<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>当前工程输出目录包含 Downloader 工具。选择与目标板匹配的 <code class="docutils literal notranslate"><span class="pre">app.dcf</span></code>，关闭串口占用后下载，
-复位并核对启动日志。串口下载参数、加密烧录和强制恢复手册 <strong>待开发</strong>。</p>
+<h2>烧录和监视<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>检查板型、电源和下载线，按板卡说明进入下载模式。选择实际的 COM 端口，释放占用它的监视器。</p></li>
+<li><p>在 HET-IDE 选择 <strong>烧录</strong> 。使用配套下载器时，选择同一次构建的 DCF 和 setting 文件。保持供电，等待工具明确报告该端口成功。</p></li>
+<li><p>复位后选择日志端口，按工程配置设置波特率，打开 <strong>监视</strong> 。确认启动版本、首页、触摸和目标外设。默认 <code class="docutils literal notranslate"><span class="pre">USB_SD_UPDATE_EN=0</span></code>，不使用 U 盘或 SD 卡离线升级。</p></li>
+</ol>
+<p>电脑只连接一个串口时，插件可自动识别。多端口时，点击底部 HET-IDE 面板中的 <strong>端口</strong> ，按设备管理器中的名称和编号选择。图中 COM3 仅为示例。</p>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../../_static/img/het-flash-port.png"><img alt="从开发工具箱或底部工具栏烧录。" class="manual-figure" src="../../_static/img/het-flash-port.png" /></a>
+<figcaption>
+<p><span class="caption-text">从开发工具箱或底部工具栏烧录。</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>在 <strong>串口监视</strong> 中核对波特率、数据位、校验和停止位，点击 <strong>开始</strong> 后复位开发板。需要提交问题时保存完整启动日志。再次烧录前先停止共用端口的监视。</p>
+</section>
+<section id="map">
+<h2>一键部署与 Map 分析<a class="headerlink" href="#map" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>已连接目标板且端口正确时，点击 <strong>一键部署</strong> 连续完成构建和烧录。若构建失败，先检查构建日志。</p></li>
+<li><p>完成链接后，打开 <strong>开发工具箱 → Map 分析</strong> ，确认当前文件为 <code class="docutils literal notranslate"><span class="pre">build/application/map.txt</span></code>。查看 Flash/ROM、SRAM 和最大段，按输出段排名定位占用增长。重新构建后点击 <strong>重新分析</strong> 。</p></li>
+</ul>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../../_static/img/het-map-analysis.png"><img alt="Map 分析展示当前构建的段大小，图中数值仅作示例。" class="manual-figure" src="../../_static/img/het-map-analysis.png" /></a>
+<figcaption>
+<p><span class="caption-text">Map 分析展示当前构建的段大小，图中数值仅作示例。</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id4">
-<h2>调试<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>串口日志至少输出固件版本、板型、复位原因和关键初始化错误。BLE 无线终端、性能监控、一键日志
-解析和自动化测试软件在说明书中属于规划能力，<strong>待开发</strong>。</p>
+<h2>解析异常地址<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>保留原始日志和本次 ELF。把下面的示例地址替换为日志中的程序地址，重新编译得到的 ELF 不能用于旧固件。</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">Get-FileHash</span> <span class="n">dist</span><span class="p">/</span><span class="n">application</span><span class="p">/</span><span class="n">app</span><span class="p">.</span><span class="n">dcf</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span>
+<span class="n">riscv32-elf-addr2line</span> <span class="n">-e</span> <span class="n">dist</span><span class="p">/</span><span class="n">application</span><span class="p">/</span><span class="n">app</span><span class="p">.</span><span class="n">rv32</span> <span class="n">-a</span> <span class="o">-f</span> <span class="n">10016236</span> <span class="n">10016db6</span>
+</pre></div>
+</div>
+<p>遇到问题见 <a class="reference internal" href="../reference/faq.html"><span class="doc">FAQ</span></a>。</p>
 </section>
 </section>
 
@@ -122,22 +162,22 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="vscode.html" class="btn btn-neutral float-left" title="VS Code 与插件" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="gui-tools.html" class="btn btn-neutral float-right" title="GUI 设计工具" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="vscode.html" class="btn btn-neutral float-left" title="HET-IDE 工程管理" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="gui-tools.html" class="btn btn-neutral float-right" title="HET-IDE UI 设计与仿真" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -148,7 +188,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

@@ -1,0 +1,119 @@
+het_keyboard keyboard
+=====================
+
+``sdk/include/ui_api/het_keyboard.h``
+
+Check shared types and page lifetime in :doc:`../api/ui` before creating widgets.
+
+Declarations
+------------
+
+.. index:: single: het_keyboard_create
+
+.. rst-class:: api-entry
+
+het_keyboard_create
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void * het_keyboard_create(compo_form_t *frm, const het_keyboard_mode_t mode);
+
+.. index:: single: het_keyboard_set_textarea
+
+.. rst-class:: api-entry
+
+het_keyboard_set_textarea
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_textarea(void *obj, void *textarea_obj);
+
+.. index:: single: het_keyboard_set_geometry
+
+.. rst-class:: api-entry
+
+het_keyboard_set_geometry
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_geometry(void *obj, rect_t *geometry);
+
+.. index:: single: het_keyboard_get_geometry
+
+.. rst-class:: api-entry
+
+het_keyboard_get_geometry
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_keyboard_get_geometry(void *obj, rect_t *geometry);
+
+.. index:: single: het_keyboard_set_bg_color
+
+.. rst-class:: api-entry
+
+het_keyboard_set_bg_color
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_bg_color(void *obj, uint16_t color);
+
+.. index:: single: het_keyboard_set_bg_alpha
+
+.. rst-class:: api-entry
+
+het_keyboard_set_bg_alpha
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_bg_alpha(void *obj, uint8_t alpha);
+
+.. index:: single: het_keyboard_set_bg_radius
+
+.. rst-class:: api-entry
+
+het_keyboard_set_bg_radius
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_bg_radius(void *obj, uint8_t radius);
+
+.. index:: single: het_keyboard_set_text_color
+
+.. rst-class:: api-entry
+
+het_keyboard_set_text_color
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_text_color(void *obj, uint16_t color);
+
+.. index:: single: het_keyboard_set_font
+
+.. rst-class:: api-entry
+
+het_keyboard_set_font
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_font(void *obj, uint32_t font);
+
+.. index:: single: het_keyboard_set_slot
+
+.. rst-class:: api-entry
+
+het_keyboard_set_slot
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_slot(void *obj, event_cb slot, void *user_data);

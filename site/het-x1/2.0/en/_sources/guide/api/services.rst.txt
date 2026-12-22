@@ -1,45 +1,406 @@
-服务 API
-========
+Unified service API
+===================
 
-本节只介绍 ``platform/services`` 中采用 ``het`` 前缀的公开服务。服务通常跨越多个 HAL 和
-中间件，应由产品应用统一初始化，不应由单个控件在事件回调中隐式启动。
+Use ``sdk/include/service_api/het_api_service.h`` and the types in ``het_svc_types.h``. A ``het_svc_target_t`` combines a service kind with a registered logical instance. Do not pass a native pointer, file descriptor or pin number.
 
-.. list-table:: 当前服务入口
-   :header-rows: 1
-   :widths: 24 42 34
+Choose a call pattern
+---------------------
 
-   * - 服务
-     - 代码入口
-     - 状态
-   * - 音频播放
-     - ``services/audio/het_audio_play.h``
-     - 已有示例
-   * - 蓝牙/OTA
-     - ``services/BT/ble/het_ota.h``
-     - 需结合目标工程验证
-   * - UI 表单
-     - ``services/UI/form/het_api_form.h``
-     - 已纳入 Doxygen
+For synchronous operations such as reading settings, check the status and output. For asynchronous operations, retain the accepted request handle and wait for events. A playback action targets a logical player while the adapter handles Bluetooth protocol objects.
 
-音频播放和 UI 表单的 ``het*.h`` 已纳入 Doxygen。TinyML 内部接口和非 ``het`` 兼容接口不扫描。
+The common design also covers media, audio, cameras, updates, Bluetooth, BLE, networking, voice, inference and HTTP. These contracts describe how the APIs work across platforms. Verify backend availability separately.
 
-音频播放声明
-------------
+Read display brightness
+-----------------------
 
-.. doxygenfile:: het_audio_play.h
-   :project: bt8790
-   :sections: func typedef enum struct
+Read instance 0 after board display initialization. Desired and applied percentages have separate validity flags and can differ even after a successful write.
 
-UI 表单声明
+.. code-block:: c
+
+   #include "service_api/het_svc_display.h"
+
+   het_status_t read_preference(uint8_t *percent)
+   {
+       if (!percent) return HET_ERR_COMMON_NULL_PTR;
+       const het_svc_target_t panel = { HET_SVC_KIND_DISPLAY, 0u };
+       het_svc_display_snapshot_t s = {0};
+       het_status_t rc = het_svc_display_get_snapshot(panel, &s);
+       if (rc != HET_OK) return rc;
+       if (!(s.valid_fields & HET_SVC_DISPLAY_VALID_DESIRED))
+           return HET_ERR_COMMON_NOT_FOUND;
+       *percent = s.desired_percent;
+       return HET_OK;
+   }
+
+``het_svc_display_set_brightness`` persists a preference from 0 to 100. This backend depends on ``GUI_TFT_480_272_ST6201``. An invalid field does not mean zero brightness.
+
+Observe and release
+-------------------
+
+The X1 dispatcher in ``sdk/services/requests/het_svc_runtime.c`` routes request queries, cancellation and release to input and sensor observations. Keep the returned handle, query as needed, cancel and confirm termination, then pass its address to ``het_svc_request_release``. Keep callbacks and context valid until stopped.
+
+* **Acceptance and completion**　Requests normally progress from ``ACCEPTED`` to ``RUNNING`` and end in ``SUCCEEDED``, ``FAILED`` or ``CANCELLED``. For long-running tasks, ``READY`` and ``ACQUIRED`` are intermediate events. Normal execution delivers one terminal callback per accepted request.
+* **Evidence**　``HET_SVC_LOCAL_DISPATCHED`` means sent locally, ``HET_SVC_LOCAL_APPLIED`` means applied locally and ``HET_SVC_REMOTE_CONFIRMED`` means acknowledged remotely. Local dispatch alone cannot justify showing remote playback as active.
+* **Cancellation and release**　A zero cancel result acknowledges the request to cancel. Wait until the original terminal callback exits before freeing user context. Successful release clears the token. Releasing a connection record leaves the connection intact.
+* **Callback data**　Dedicated callbacks deliver frames, PCM and frequent samples. Source buffers are valid only during the callback. Copy data for later processing and move blocking work or persistence to an application task.
+* **Timeouts**　For service async options and sensor reads, ``timeout_ms=0`` selects the action default. In OSAL waits it means poll immediately. Use ``UINT32_MAX`` for indefinite service waits only where explicitly supported.
+
+X1 coverage
 -----------
 
-.. doxygenfile:: het_api_form.h
-   :project: bt8790
-   :sections: func typedef enum struct
+The following entries match X1 sources. USB detection needs a board state reader, power actions need board hooks, and storage needs FlashDB. For other declarations such as audio, media, networking and updates, check that the target library supplies the symbols.
 
-OTA 声明
----------
+het_svc_display.h
+-----------------
 
-.. doxygenfile:: het_ota.h
-   :project: bt8790
-   :sections: func typedef enum struct
+.. index:: single: het_svc_display_set_brightness
+
+.. rst-class:: api-entry
+
+het_svc_display_set_brightness
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_display_set_brightness(het_svc_target_t target, uint8_t percent);
+
+.. index:: single: het_svc_display_get_snapshot
+
+.. rst-class:: api-entry
+
+het_svc_display_get_snapshot
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_display_get_snapshot(
+       het_svc_target_t target,
+       het_svc_display_snapshot_t *out_snapshot);
+
+het_svc_device.h
+----------------
+
+Read each field only when its validity flag is set.
+
+.. index:: single: het_svc_device_get_snapshot
+
+.. rst-class:: api-entry
+
+het_svc_device_get_snapshot
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_device_get_snapshot(het_svc_device_snapshot_t *out_snapshot);
+
+het_svc_settings.h
+------------------
+
+Use a registered key and its allowed range. Read and write integer settings with the same key.
+
+.. index:: single: het_svc_settings_get_int
+
+.. rst-class:: api-entry
+
+het_svc_settings_get_int
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_settings_get_int(const char *key, int32_t *out_value);
+
+.. index:: single: het_svc_settings_set_int
+
+.. rst-class:: api-entry
+
+het_svc_settings_set_int
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_settings_set_int(const char *key, int32_t value);
+
+het_svc_input.h
+---------------
+
+Keep the callback context alive until the final callback returns.
+
+.. index:: single: het_svc_input_observe
+
+.. rst-class:: api-entry
+
+het_svc_input_observe
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_input_observe(
+       het_svc_target_t target,
+       const het_svc_input_watch_t *watch,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+het_svc_sensor.h
+----------------
+
+On X1, instance 0 maps to LIS2DH12. A valid sample contains three acceleration values in ``HET_SVC_UNIT_MPS2`` and a timestamp in milliseconds.
+
+.. index:: single: het_svc_sensor_read
+
+.. rst-class:: api-entry
+
+het_svc_sensor_read
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_sensor_read(
+       het_svc_target_t target,
+       uint32_t max_age_ms,
+       het_svc_measurement_t *out_measurement,
+       uint32_t timeout_ms);
+
+.. index:: single: het_svc_sensor_observe
+
+.. rst-class:: api-entry
+
+het_svc_sensor_observe
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_sensor_observe(
+       het_svc_target_t target,
+       const het_svc_sensor_watch_t *watch,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+het_svc_actuator.h
+------------------
+
+Verify the load, supply and safe state on a test board before issuing an action.
+
+.. index:: single: het_svc_actuator_apply
+
+.. rst-class:: api-entry
+
+het_svc_actuator_apply
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_actuator_apply(
+       het_svc_target_t target,
+       const het_svc_actuator_target_t *goal);
+
+het_svc_runtime.h
+-----------------
+
+A successful query retrieves the status. Wait for a terminal state even after successful cancellation.
+
+.. index:: single: het_svc_request_get
+
+.. rst-class:: api-entry
+
+het_svc_request_get
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_request_get(
+       het_svc_request_t request,
+       het_svc_request_status_t *out_status);
+
+.. index:: single: het_svc_request_cancel
+
+.. rst-class:: api-entry
+
+het_svc_request_cancel
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_request_cancel(het_svc_request_t request);
+
+.. index:: single: het_svc_request_release
+
+.. rst-class:: api-entry
+
+het_svc_request_release
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_request_release(het_svc_request_t *request);
+
+het_svc_light.h
+---------------
+
+.. index:: single: het_svc_light_apply
+
+.. rst-class:: api-entry
+
+het_svc_light_apply
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_light_apply(
+       het_svc_target_t target,
+       const het_svc_light_state_t *state);
+
+het_svc_log.h
+-------------
+
+.. index:: single: het_svc_log_write
+
+.. rst-class:: api-entry
+
+het_svc_log_write
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_log_write(
+       het_svc_log_level_t level,
+       const char *tag,
+       const char *message);
+
+het_svc_store.h
+---------------
+
+Initialize storage first. Check buffer capacity and process only the returned byte count.
+
+.. index:: single: het_svc_store_read
+
+.. rst-class:: api-entry
+
+het_svc_store_read
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_store_read(
+       const char *key,
+       uint8_t *buffer,
+       size_t capacity,
+       size_t *out_length);
+
+.. index:: single: het_svc_store_write
+
+.. rst-class:: api-entry
+
+het_svc_store_write
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_store_write(const char *key, const uint8_t *data, size_t length);
+
+.. index:: single: het_svc_store_remove
+
+.. rst-class:: api-entry
+
+het_svc_store_remove
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_store_remove(const char *key);
+
+het_svc_power.h
+---------------
+
+.. index:: single: het_svc_power_request
+
+.. rst-class:: api-entry
+
+het_svc_power_request
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_power_request(
+       het_svc_target_t target,
+       het_svc_power_action_t action,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. index:: single: het_svc_power_hold_awake
+
+.. rst-class:: api-entry
+
+het_svc_power_hold_awake
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_power_hold_awake(
+       het_svc_target_t target,
+       const het_svc_wake_options_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+het_svc_usb.h
+-------------
+
+The low-level reader is a placeholder. Add board detection before testing plug and unplug events.
+
+.. index:: single: het_svc_usb_observe
+
+.. rst-class:: api-entry
+
+het_svc_usb_observe
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_usb_observe(
+       het_svc_target_t target,
+       const het_svc_usb_watch_t *watch,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+
+Additional service declarations
+-------------------------------
+
+Use this directory to locate additional shared declarations when porting. These entry points are unverified on X1. A vendor driver may still need a service adapter.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 32 44
+
+   * - Capability
+     - Header
+     - Example declaration
+   * - Remote media
+     - ``het_svc_media.h``
+     - ``het_svc_remote_media_control``
+   * - Audio
+     - ``het_svc_audio.h``
+     - ``het_svc_audio_play``
+   * - Camera
+     - ``het_svc_camera.h``
+     - ``het_svc_camera_capture_into``
+   * - Update
+     - ``het_svc_update.h``
+     - ``het_svc_update_start``
+   * - Bluetooth
+     - ``het_svc_bt.h``
+     - ``het_svc_bt_discover``
+   * - BLE channel
+     - ``het_svc_ble.h``
+     - ``het_svc_ble_channel_open``
+   * - Networking
+     - ``het_svc_network.h``
+     - ``het_svc_wifi_scan``
+   * - Voice
+     - ``het_svc_voice.h``
+     - ``het_svc_voice_set_enabled``
+   * - Inference
+     - ``het_svc_inference.h``
+     - ``het_svc_inference_run``
+   * - HTTP
+     - ``het_svc_http.h``
+     - ``het_svc_http_request``

@@ -6,12 +6,12 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Compile, download and debug &mdash; Turing SDK Development Manual 2.0</title>
+  <title>Build, flash and debug &mdash; Turing SDK Development Manual 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
@@ -21,18 +21,18 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="GUI design tools" href="gui-tools.html" />
-    <link rel="prev" title="VS Code and plug-ins" href="vscode.html" /> 
+    <link rel="next" title="HET-IDE UI design and simulation" href="gui-tools.html" />
+    <link rel="prev" title="HET-IDE project management" href="vscode.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK Development Manual
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -45,26 +45,28 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Document directory</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">Quick start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Example</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demonstration project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demo projects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">Hardware platform</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">tool</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="vscode.html">VS Code and plug-ins</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Compile, download and debug</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id2">compile</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id3">download</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id4">debug</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tools</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="vscode.html">HET-IDE project management</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Build, flash and debug</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#build-in-powershell">Build in PowerShell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#verify-artifacts">Verify artifacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flash-and-monitor">Flash and monitor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#one-click-deployment-and-map-analysis">One-click deployment and Map analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resolve-a-crash-address">Resolve a crash address</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="gui-tools.html">GUI design tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui-tools.html">HET-IDE UI design and simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="planned-tools.html">planning tools</a></li>
-<li class="toctree-l2"><a class="reference internal" href="docs-toolchain.html">Documentation tool chain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docs-toolchain.html">Documentation tools</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Support and Reference</a></li>
@@ -84,33 +86,74 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">tool</a></li>
-      <li class="breadcrumb-item active">Compile, download and debug</li>
+          <li class="breadcrumb-item"><a href="index.html">Tools</a></li>
+      <li class="breadcrumb-item active">Build, flash and debug</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">Switch language</span><select aria-label="Switch language"><option value="../../../en/guide/tools/build-download.html" selected>English</option><option value="../../../zh/guide/tools/build-download.html">简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="id1">
-<h1>Compile, download and debug<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<section id="id2">
-<h2>compile<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd </span><span class="p">.\</span><span class="n">projects</span><span class="p">\</span><span class="n">watch320</span>
-<span class="n">python</span> <span class="n">gen-srclist</span><span class="p">.</span><span class="n">py</span>
-<span class="n">make</span>
+
+  <section id="build-flash-and-debug">
+<h1>Build, flash and debug<a class="headerlink" href="#build-flash-and-debug" title="Link to this heading"></a></h1>
+<p>Open the HET-X1 project in HET-IDE and choose <strong>Build</strong>. Run build, flash and monitor separately on the first pass to isolate failures.</p>
+<section id="build-in-powershell">
+<h2>Build in PowerShell<a class="headerlink" href="#build-in-powershell" title="Link to this heading"></a></h2>
+<p>A standalone terminal needs Make and the RV32 tools on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. From the root containing <code class="docutils literal notranslate"><span class="pre">makefile</span></code>, check the tools and build the complete package.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">make</span> <span class="p">-</span><span class="n">-version</span>
+<span class="nb">Get-Command</span> <span class="n">riscv32-elf-gcc</span><span class="p">,</span> <span class="n">riscv32-elf-ld</span><span class="p">,</span> <span class="n">riscv32-elf-objcopy</span><span class="p">,</span> <span class="n">riscv32-elf-xmaker</span>
+<span class="n">make</span> <span class="n">PROJECT</span><span class="p">=</span><span class="n">application</span>
 </pre></div>
 </div>
-<p>The firmware is located at <code class="docutils literal notranslate"><span class="pre">Output/bin/app.dcf</span></code>. Check <code class="docutils literal notranslate"><span class="pre">config.h</span></code> before compilation, and save the tool chain version, Git commit, build log and firmware check value after compilation.</p>
+<p>Plain <code class="docutils literal notranslate"><span class="pre">make</span></code> builds the same application. <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">PROJECT=application</span> <span class="pre">link</span></code> only links the ELF and leaves any existing DCF stale. Archive debugging files before using <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">PROJECT=application</span> <span class="pre">rebuild</span></code> to clean and rebuild.</p>
 </section>
-<section id="id3">
-<h2>download<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>The current project output directory contains the Downloader tool. Select <code class="docutils literal notranslate"><span class="pre">app.dcf</span></code> that matches the target board, close the serial port occupation and then download, reset and check the startup log. Serial port download parameters, encrypted burning and forced recovery manual <strong>to be developed</strong>.</p>
+<section id="verify-artifacts">
+<h2>Verify artifacts<a class="headerlink" href="#verify-artifacts" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dist/application/app.dcf</span></code> — complete package with <code class="docutils literal notranslate"><span class="pre">dist/application/Settings/HeT_X1.setting</span></code>. Use the designated setting for custom boards.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dist/application/app.rv32</span></code> — ELF with symbols. Use <code class="docutils literal notranslate"><span class="pre">build/application/map.txt</span></code> to inspect memory placement.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dist/application/app.bin</span></code> — raw binary. Use only with verified offsets, erase ranges and resource layout.</p></li>
+</ul>
 </section>
-<section id="id4">
-<h2>debug<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>The serial port log outputs at least the firmware version, board type, reset reason and key initialization errors. BLE wireless terminal, performance monitoring, one-click log analysis and automated testing software are included in the manual as planning capabilities and are <strong>to be developed</strong>.</p>
+<section id="flash-and-monitor">
+<h2>Flash and monitor<a class="headerlink" href="#flash-and-monitor" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Check the board, power and cable. Enter download mode as specified for the board. Select the detected COM port and close any monitor using it.</p></li>
+<li><p>Choose <strong>Flash</strong> in HET-IDE. In a standalone downloader select the DCF and setting from the same build. Keep power stable until the tool reports success for that port.</p></li>
+<li><p>Reset, select the log port and configured baud rate, then start <strong>Monitor</strong>. Check the boot version, home screen, touch and peripherals. Offline USB/SD updates are disabled by default (<code class="docutils literal notranslate"><span class="pre">USB_SD_UPDATE_EN=0</span></code>).</p></li>
+</ol>
+<p>The extension can detect a single serial port. With several ports, click the port selector in the HET-IDE panel and match the name and number in Device Manager. COM3 is an example.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../_static/img/het-flash-port.png"><img alt="Flash from the toolbox or the bottom toolbar." class="manual-figure" src="../../_static/img/het-flash-port.png" /></a>
+<figcaption>
+<p><span class="caption-text">Flash from the toolbox or the bottom toolbar.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>In the serial monitor check baud rate, data bits, parity and stop bits. Click <strong>Start</strong> and reset the board. Save the complete boot log for issue reports. Stop monitoring before flashing over the same port.</p>
+</section>
+<section id="one-click-deployment-and-map-analysis">
+<h2>One-click deployment and Map analysis<a class="headerlink" href="#one-click-deployment-and-map-analysis" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>With the board attached and the port verified, choose <strong>One-click deployment</strong> to build and flash in sequence. Check the build log if compilation fails.</p></li>
+<li><p>After linking, open <strong>Map analysis</strong> in the toolbox and check <code class="docutils literal notranslate"><span class="pre">build/application/map.txt</span></code>. Inspect Flash/ROM, SRAM and the largest section. Compare section sizes to locate growth. Reanalyze after rebuilding.</p></li>
+</ul>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../_static/img/het-map-analysis.png"><img alt="Section sizes for an example build. Values vary by project." class="manual-figure" src="../../_static/img/het-map-analysis.png" /></a>
+<figcaption>
+<p><span class="caption-text">Section sizes for an example build. Values vary by project.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="resolve-a-crash-address">
+<h2>Resolve a crash address<a class="headerlink" href="#resolve-a-crash-address" title="Link to this heading"></a></h2>
+<p>Keep the original log and matching ELF. Replace the example addresses with those from the log. A later build cannot reliably resolve addresses from an earlier image.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">Get-FileHash</span> <span class="n">dist</span><span class="p">/</span><span class="n">application</span><span class="p">/</span><span class="n">app</span><span class="p">.</span><span class="n">dcf</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span>
+<span class="n">riscv32-elf-addr2line</span> <span class="n">-e</span> <span class="n">dist</span><span class="p">/</span><span class="n">application</span><span class="p">/</span><span class="n">app</span><span class="p">.</span><span class="n">rv32</span> <span class="n">-a</span> <span class="o">-f</span> <span class="n">10016236</span> <span class="n">10016db6</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="../reference/faq.html"><span class="doc">FAQ</span></a> for troubleshooting.</p>
 </section>
 </section>
 
@@ -118,22 +161,22 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="vscode.html" class="btn btn-neutral float-left" title="VS Code and plug-ins" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="gui-tools.html" class="btn btn-neutral float-right" title="GUI design tools" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="vscode.html" class="btn btn-neutral float-left" title="HET-IDE project management" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="gui-tools.html" class="btn btn-neutral float-right" title="HET-IDE UI design and simulation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
     <p>&#169; Copyright .
-      <span class="lastupdated">Last updated on 2026-09-18.
+      <span class="lastupdated">Last updated on 2026-12-22.
       </span></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -144,7 +187,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

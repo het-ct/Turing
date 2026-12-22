@@ -1,147 +1,178 @@
-.. Generated from platform/docs/pages/gui\switch.js
-
 het_switch 拨动开关组件
 =======================
 
-.. container:: module-summary widget-summary
+``sdk/include/ui_api/het_switch.h``
 
-   **UI 组件**
+创建前请检查 :doc:`../api/ui` 的公共类型与页面生命周期。
 
-   include/het_switch.h · src/het_switch.c
-
-include/het_switch.h · src/het_switch.c
-
-类图
-----
-
-生命周期序列图
---------------
-
-事件拦截过滤
-------------
-
-组件说明
+接口声明
 --------
 
-het_switch 提供 ON/OFF 二态切换交互，适合 Wi-Fi、蓝牙、通知、节能模式等布尔开关配置。
-
-参数与选项
-----------
-
-.. list-table::
-   :header-rows: 1
-
-   * - 监听消息
-     - 过滤条件
-     - 结果
-   * - MSG_CTP_CLICK
-     - 触点命中开关轨道区域（中心命中检测）
-     - 命中：切换状态并消费消息；未命中：透传消息
-
-API 介绍
---------
+.. index:: single: het_switch_create
 
 .. rst-class:: api-entry
 
-void \* het_switch_create(compo_form_t \*frm)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-创建 switch 组件。
-
-参数：frm 目标表单。
-
-返回：void\* switch 组件句柄，失败返回 NULL。
-
-.. rst-class:: api-entry
-
-void het_switch_set_geometry(void \*obj, const rect_t rect)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置位置和大小（x/y 为中心坐标）。
-
-参数：obj switch 句柄；rect 几何信息。
-
-.. rst-class:: api-entry
-
-void het_switch_set_checked(void \*obj, const bool checked)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置 ON/OFF 状态（带滑动动画，不触发事件）。
-
-参数：obj switch 句柄；checked 目标状态。
-
-.. rst-class:: api-entry
-
-void het_switch_set_checked_notify(void \*obj, const bool checked, void \*param)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置状态并触发事件，param 透传给回调。
-
-参数：obj switch 句柄；checked 目标状态；param 回调透传参数。
-
-.. rst-class:: api-entry
-
-void het_switch_set_knob_size(void \*obj, const uint8_t size)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置旋钮直径。
-
-参数：obj switch 句柄；size 旋钮尺寸。
-
-.. rst-class:: api-entry
-
-void het_switch_set_color(void \*obj, const het_bg_res_t on_style, const het_bg_res_t off_style, const uint16_t knob_color)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置 ON 轨道、OFF 轨道和旋钮颜色。
-
-参数：obj switch 句柄；on_style ON 态轨道样式；off_style OFF 态轨道样式；knob_color 旋钮颜色。
-
-.. rst-class:: api-entry
-
-void het_switch_set_slot(void \*obj, event_cb cb, void \*user_data)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-注册回调，事件码为 HET_EVENT_VALUE_CHANGED。
-
-参数：obj switch 句柄；cb 回调函数；user_data 用户透传指针。
-
-.. rst-class:: api-entry
-
-void het_switch_set_visible(void \*obj, const bool visible)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置可见性。
-
-参数：obj switch 句柄；visible 是否显示。
-
-.. rst-class:: api-entry
-
-bool het_switch_get_checked(const void \*obj)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-获取当前选中状态，true 表示 ON。
-
-参数：obj switch 句柄。
-
-返回：bool 当前开关状态。
-
-使用示例
---------
+het_switch_create
+^^^^^^^^^^^^^^^^^
 
 .. code-block:: c
 
-   static void on_switch_changed(const het_event_t * const e)
-   {
-       bool on = het_switch_get_checked(e->original);
-       (void)on;
-   }
-   
-   void *sw = het_switch_create(frm);
-   het_switch_set_geometry(sw, HET_GEOMETRY(160, 120, 64, 34));
-   het_switch_set_color(sw,
-       HET_BG_COLOR(44, 188, 110),
-       HET_BG_COLOR(95, 104, 122),
-       COLOR_WHITE);
-   het_switch_set_checked(sw, true);
-   het_switch_set_slot(sw, on_switch_changed, NULL);
+   void * het_switch_create(void * pool, widget_page_t *page);
+
+创建一个 switch（拨动开关）组件
+
+* ``pool`` 对象池
+* ``page`` 所属页面
+* **返回值** 成功时为组件对象，失败时为 NULL。
+
+.. index:: single: het_switch_set_geometry
+
+.. rst-class:: api-entry
+
+het_switch_set_geometry
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_switch_set_geometry(void *obj, const rect_t rect);
+
+设置 switch 的几何属性（位置和大小）
+
+* ``obj`` switch 对象指针
+* ``rect`` 几何属性（x/y 为中心坐标，wid/hei 为宽高）
+
+.. index:: single: het_switch_set_checked
+
+.. rst-class:: api-entry
+
+het_switch_set_checked
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_switch_set_checked(void *obj, const bool checked);
+
+设置 switch 选中状态（带滑动动画，不触发事件回调）
+
+* ``obj`` switch 对象指针
+* ``checked`` true = ON，false = OFF
+
+.. index:: single: het_switch_set_checked_notify
+
+.. rst-class:: api-entry
+
+het_switch_set_checked_notify
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_switch_set_checked_notify(void *obj, const bool checked, const void *param);
+
+设置 switch 选中状态并触发事件回调
+
+* ``obj`` switch 对象指针
+* ``checked`` true = ON，false = OFF
+* ``param`` 传递给回调的额外参数（可为 NULL）
+
+.. index:: single: het_switch_set_padding
+
+.. rst-class:: api-entry
+
+het_switch_set_padding
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_switch_set_padding(void *obj, const uint32_t padding);
+
+设置 switch 内边距
+
+* ``obj`` switch 对象指针
+* ``padding`` 内边距大小
+
+.. index:: single: het_switch_set_orientation
+
+.. rst-class:: api-entry
+
+het_switch_set_orientation
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_switch_set_orientation(void *obj, const het_bar_orientation orient);
+
+设置 switch 方向
+
+* ``obj`` switch 对象指针
+* ``orient`` 方向，参考 het_bar_orientation 枚举
+
+.. index:: single: het_switch_set_color
+
+.. rst-class:: api-entry
+
+het_switch_set_color
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_switch_set_color(
+       void *obj,
+       const het_bg_res_t on_style,
+       const het_bg_res_t off_style,
+       const uint16_t knob_color);
+
+设置 switch 配色
+
+* ``obj`` switch 对象指针
+* ``on_style`` ON 状态轨道颜色，推荐用 HET_BG_COLOR(r,g,b)
+* ``off_style`` OFF 状态轨道颜色，推荐用   HET_BG_COLOR(r,g,b)
+* ``knob_color`` 旋钮颜色（RGB565 格式），通常为白色 COLOR_WHITE
+
+.. index:: single: het_switch_set_slot
+
+.. rst-class:: api-entry
+
+het_switch_set_slot
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_switch_set_slot(void *obj, event_cb cb, void *user_data);
+
+设置事件回调及用户数据
+
+* ``obj`` switch 对象指针
+* ``cb`` 回调函数，事件码为 HET_EVENT_VALUE_CHANGED
+* ``user_data`` 回调时通过 het_event_t.user_data 透传的用户指针
+
+.. index:: single: het_switch_set_visible
+
+.. rst-class:: api-entry
+
+het_switch_set_visible
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_switch_set_visible(void *obj, const bool visible);
+
+设置 switch 可见性
+
+* ``obj`` switch 对象指针
+* ``visible`` true 可见，false 隐藏
+
+.. index:: single: het_switch_get_checked
+
+.. rst-class:: api-entry
+
+het_switch_get_checked
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   bool het_switch_get_checked(const void *obj);
+
+获取 switch 当前选中状态
+
+* ``obj`` switch 对象指针（const）
+* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。

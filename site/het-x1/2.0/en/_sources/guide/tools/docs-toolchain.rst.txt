@@ -1,13 +1,6 @@
-文档工具链
-==========
+Documentation tools
+===================
 
-本项目使用 Doxygen 提取代码 API，使用 Sphinx 编排手册和发布 HTML。RST 页面均在
-``docs/sphinx/source`` 手工维护，构建过程不会覆盖源文件。
+The manual is organized by chip, version and language. ``site/index.html`` points to the default entry. ``site/het-x1/2.0/zh/`` and ``site/het-x1/2.0/en/`` contain pages, search indexes and ``_sources/`` texts.
 
-.. code-block:: powershell
-
-   python -m pip install -r docs\requirements.txt
-   python docs\build.py --language zh --version 2.0
-
-输出入口为 ``docs/_build/site/index.html``。API 注释应包含清晰的 ``@brief``、参数、返回值和
-线程上下文；文档源修改后先构建单一中文版本，再执行完整发布构建。
+Check the pinned headers and target implementations before revising signatures, parameters, limitations and examples. Build with Sphinx and test navigation, search and language/version selection. For firmware builds see :doc:`build-download`.

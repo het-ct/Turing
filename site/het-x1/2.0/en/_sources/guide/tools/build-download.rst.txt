@@ -1,26 +1,67 @@
-编译、下载与调试
-================
+Build, flash and debug
+======================
 
-编译
-----
+Open the HET-X1 project in HET-IDE and choose **Build**. Run build, flash and monitor separately on the first pass to isolate failures.
+
+Build in PowerShell
+-------------------
+
+A standalone terminal needs Make and the RV32 tools on ``PATH``. From the root containing ``makefile``, check the tools and build the complete package.
 
 .. code-block:: powershell
 
-   cd .\projects\watch320
-   python gen-srclist.py
-   make
+   make --version
+   Get-Command riscv32-elf-gcc, riscv32-elf-ld, riscv32-elf-objcopy, riscv32-elf-xmaker
+   make PROJECT=application
 
-固件位于 ``Output/bin/app.dcf``。编译前检查 ``config.h``，编译后保存工具链版本、Git 提交、
-构建日志和固件校验值。
+Plain ``make`` builds the same application. ``make PROJECT=application link`` only links the ELF and leaves any existing DCF stale. Archive debugging files before using ``make PROJECT=application rebuild`` to clean and rebuild.
 
-下载
-----
+Verify artifacts
+----------------
 
-当前工程输出目录包含 Downloader 工具。选择与目标板匹配的 ``app.dcf``，关闭串口占用后下载，
-复位并核对启动日志。串口下载参数、加密烧录和强制恢复手册 **待开发**。
+* ``dist/application/app.dcf`` — complete package with ``dist/application/Settings/HeT_X1.setting``. Use the designated setting for custom boards.
+* ``dist/application/app.rv32`` — ELF with symbols. Use ``build/application/map.txt`` to inspect memory placement.
+* ``dist/application/app.bin`` — raw binary. Use only with verified offsets, erase ranges and resource layout.
 
-调试
-----
+Flash and monitor
+-----------------
 
-串口日志至少输出固件版本、板型、复位原因和关键初始化错误。BLE 无线终端、性能监控、一键日志
-解析和自动化测试软件在说明书中属于规划能力，**待开发**。
+1. Check the board, power and cable. Enter download mode as specified for the board. Select the detected COM port and close any monitor using it.
+2. Choose **Flash** in HET-IDE. In a standalone downloader select the DCF and setting from the same build. Keep power stable until the tool reports success for that port.
+3. Reset, select the log port and configured baud rate, then start **Monitor**. Check the boot version, home screen, touch and peripherals. Offline USB/SD updates are disabled by default (``USB_SD_UPDATE_EN=0``).
+
+The extension can detect a single serial port. With several ports, click the port selector in the HET-IDE panel and match the name and number in Device Manager. COM3 is an example.
+
+.. figure:: /_static/img/het-flash-port.png
+   :alt: Flash from the toolbox or the bottom toolbar.
+   :align: center
+   :class: manual-figure
+
+   Flash from the toolbox or the bottom toolbar.
+
+In the serial monitor check baud rate, data bits, parity and stop bits. Click **Start** and reset the board. Save the complete boot log for issue reports. Stop monitoring before flashing over the same port.
+
+One-click deployment and Map analysis
+-------------------------------------
+
+* With the board attached and the port verified, choose **One-click deployment** to build and flash in sequence. Check the build log if compilation fails.
+* After linking, open **Map analysis** in the toolbox and check ``build/application/map.txt``. Inspect Flash/ROM, SRAM and the largest section. Compare section sizes to locate growth. Reanalyze after rebuilding.
+
+.. figure:: /_static/img/het-map-analysis.png
+   :alt: Section sizes for an example build. Values vary by project.
+   :align: center
+   :class: manual-figure
+
+   Section sizes for an example build. Values vary by project.
+
+Resolve a crash address
+-----------------------
+
+Keep the original log and matching ELF. Replace the example addresses with those from the log. A later build cannot reliably resolve addresses from an earlier image.
+
+.. code-block:: powershell
+
+   Get-FileHash dist/application/app.dcf -Algorithm SHA256
+   riscv32-elf-addr2line -e dist/application/app.rv32 -a -f 10016236 10016db6
+
+See :doc:`../reference/faq` for troubleshooting.

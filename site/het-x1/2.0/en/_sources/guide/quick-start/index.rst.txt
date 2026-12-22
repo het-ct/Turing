@@ -1,8 +1,7 @@
-快速开始
-========
+Quick start
+===========
 
-本章按开发套件组织上手路径。首次使用建议从六合一开发套件开始，完成资料获取、环境安装、
-固件下载和基础功能检查，再进入开发者指南。
+This chapter organizes the getting started path by development kit. For first-time use, it is recommended to start with the 6-in-1 development kit, complete data acquisition, environment installation, firmware download and basic function check, and then enter the developer guide.
 
 .. toctree::
    :maxdepth: 2

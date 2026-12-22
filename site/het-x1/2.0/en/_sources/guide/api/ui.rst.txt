@@ -1,14 +1,21 @@
 UI API
 ======
 
-UI API 分为基础控件、布局/物理参数和产品表单三层：
+The shared scope prioritizes core operations of 15 UI Designer widgets. Effects and rendering vary by platform. Verify animations, layout and events separately.
 
-* 基础控件：``platform/middlewares/gui/components/include``。
-* GUI 运行时、屏幕和触摸：``platform/middlewares/gui``。
-* 页面、菜单和业务表单：``platform/services/UI/form``。
+Include ``sdk/include/ui_api/het_api_ui.h``. Constructors differ by widget. A label needs a pool, page and character limit. Check the handle before setting its text.
 
-控件清单与示例见 :doc:`../widgets/index`。控件创建后由父对象或页面管理生命周期；事件回调应
-快速返回，动画和页面退出时必须停止异步来源。组件和表单公开头文件已纳入 Doxygen。
+.. code-block:: c
 
-表单聚合 API 见 :doc:`services`；各 ``het`` 控件头文件的概述、用法和示例见
-:doc:`../widgets/index`。
+   #include "ui_api/het_label.h"
+
+   void *create_status(void *pool, widget_page_t *page)
+   {
+       void *label = het_label_create(pool, page, 32);
+       if (label) het_label_set_text(label, "Ready");
+       return label;
+   }
+
+``het_ui_types.h`` defines the default rectangle fields ``x/y/wid/hei``. Where native types already exist, configure ``HET_UI_PLATFORM_TYPES_HEADER`` for the platform bridge. Avoid mixing same-named private and public widget headers.
+
+See :doc:`../widgets/index` for signatures and :doc:`../tools/gui-tools` for design, generation and simulation.

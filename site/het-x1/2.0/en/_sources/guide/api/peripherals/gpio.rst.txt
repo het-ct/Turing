@@ -1,47 +1,101 @@
-GPIO 通用输入输出（het_gpio.h）
-===============================
+GPIO general input and output (het_gpio.h)
+==========================================
 
-源文件：``platform/hal/api/het_gpio.h``
+``sdk/include/hal_api/het_gpio.h``
 
-概述
-----
+Set ``pin``, ``mode`` and the initial level before initialization. Configure interrupts using ``irq_trigger`` and ``callback``. See :doc:`../../examples/hal-gpio`.
 
-Het-X1 提供 PA、PB、PE、PF、PG 多组 GPIO，支持输入输出、上下拉、驱动能力、数字/模拟切换、复用映射以及边沿中断和唤醒。
-
-用法
-----
-
-GPIO 引脚和模式由板级配置提供。应用获取默认句柄并初始化后，可读写电平或注册中断回调；释放前先关闭中断并注销回调。
-
-典型流程
---------
-
-#. 获取默认配置或准备板级配置。
-#. 初始化外设并检查返回值。
-#. 执行读写、控制或回调注册操作。
-#. 停止异步来源并反初始化外设。
-
-示例
-----
+X1 status calls return ``HET_OK`` (0) on success. Configuration factories return a structure.
 
 .. code-block:: c
 
+   #include "het_err.h"
    #include "het_gpio.h"
 
-   int gpio_prepare(void)
+   int drive_high(het_gpio_id_t pin)
    {
-       het_gpio_handle_t gpio = het_gpio_def_cfg();
-       return het_gpio_init(&gpio);
-   }
-   
-   int gpio_set_level(het_gpio_id_t pin, uint8_t level)
-   {
-       return het_gpio_write(pin, level);
+       het_gpio_config_t cfg = het_gpio_def_cfg();
+       cfg.pin = pin;
+       cfg.mode = HET_GPIO_MODE_OUTPUT;
+       cfg.default_level = 0;
+       int rc = het_gpio_init(&cfg);
+       if (rc != HET_OK) return rc;
+       rc = het_gpio_write(pin, 1);
+       if (rc != HET_OK) het_gpio_deinit(pin);
+       return rc;
    }
 
-API 介绍
---------
+Configuration
+-------------
 
-.. doxygenfile:: het_gpio.h
-   :project: bt8790
-   :sections: func
+
+
+.. code-block:: c
+
+   typedef struct __het_gpio_handle
+   {
+       het_gpio_id_t pin;
+       het_gpio_mode_t mode;
+       het_gpio_pull_t pull;
+       het_gpio_irq_trigger_t irq_trigger;
+       uint8_t default_level;
+       het_gpio_cb_t callback;
+   } het_gpio_config_t;
+
+Functions and parameters
+------------------------
+
+.. index:: single: het_gpio_init
+
+.. rst-class:: api-entry
+
+het_gpio_init
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_gpio_init(het_gpio_config_t *config);
+
+.. index:: single: het_gpio_deinit
+
+.. rst-class:: api-entry
+
+het_gpio_deinit
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_gpio_deinit(het_gpio_id_t pin);
+
+.. index:: single: het_gpio_write
+
+.. rst-class:: api-entry
+
+het_gpio_write
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_gpio_write(het_gpio_id_t pin, uint8_t level);
+
+.. index:: single: het_gpio_read
+
+.. rst-class:: api-entry
+
+het_gpio_read
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_gpio_read(het_gpio_id_t pin, uint8_t *level);
+
+.. index:: single: het_gpio_def_cfg
+
+.. rst-class:: api-entry
+
+het_gpio_def_cfg
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_gpio_config_t het_gpio_def_cfg(void);

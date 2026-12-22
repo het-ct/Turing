@@ -1,14 +1,18 @@
 CBB API
 =======
 
-CBB API 按能力组件组织，专题页面提供概述、流程、示例和预期接口。只有仓库中存在且经过当前工程
-验证的头文件才能作为稳定 API；其余接口保持“待开发”。
+The HET-IDE 2.0 guide describes a demo-only category CBB catalog. Online packages require read access to their GitLab repository. Washer spin and coffee mixing are design examples. Check the catalog for actual availability.
 
-音频播放已有 ``platform/services/audio/het_audio_play.h``，GUI 组件已有
-``platform/middlewares/gui/components/include`` 下的公开头文件。通信、算法、充电、安全存储等
-能力的统一 ``het_*`` API 完整度不一，使用前应核对 :doc:`../cbb/index` 和实际工程。
+Choose a component for the target platform in **HET CBB** and review the build section of its ``cbb.json``. HET-IDE maintains ``application/cbb/cbb.mk`` after installation.
 
-音频播放和 UI 组件公开头文件已纳入 Doxygen，其余组件以专题页标注的实际头文件为准。
+* ``CBB_SOURCES`` — C files to compile.
+* ``CBB_INCLUDE_DIRS`` — header search paths.
 
-当前具有稳定 ``het`` 公共头文件的 CBB 声明在 :doc:`services` 与 :doc:`ui` 中展示；仅有规划
-名称、内部函数或非 ``het`` 接口的组件不生成 API。
+Both use forward slashes relative to ``application/cbb/``. An empty or missing inventory adds nothing. The root ``makefile`` merges components after the application list. Inspect the result as in :doc:`../tools/vscode`.
+
+See :doc:`../cbb/index` for scenarios. Use each installed component's headers for its API and :doc:`services` for cross-platform services.
+
+Call a component
+----------------
+
+Locate the package under ``application/cbb/`` and verify its headers and inventory. Include the public header in application code and follow the component initialization sequence. For unresolved symbols, check the evaluated source list, dependencies and platform support.

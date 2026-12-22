@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="OTA upgrade" href="ota.html" />
-    <link rel="prev" title="OS and task model" href="os.html" /> 
+    <link rel="prev" title="OSAL threads, queues and timers" href="os.html" />
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,25 +47,25 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Document directory</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">Quick start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="architecture.html">Software architecture and layering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="security.html">System security</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board-config.html">Board level configuration config.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board-config.html">Board configuration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="memory.html">Memory and storage management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hal.html">HAL peripherals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="drivers.html">Drivers and BSP</a></li>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html">middleware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="middleware.html">Middleware</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB capability components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui-widgets.html">UI controls</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui-effects.html">UI special effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="os.html">OS and task model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="os.html">OSAL threads, queues and timers</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Low power consumption and power management</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#id2">Overview</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id3">Configuration items</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id4">Enter the low power consumption process</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id5">Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">Examples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id6">Things to note</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#api">Main API</a></li>
 </ul>
@@ -75,11 +75,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI components</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Example</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demonstration project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demo projects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">Hardware platform</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">tool</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Support and Reference</a></li>
 </ul>
 
@@ -110,7 +110,7 @@
 <h1>Low power consumption and power management<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>Overview<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>Het-X1 integrates LDO, lithium battery charging management and NVDC, and the project also provides board-level implementations such as <code class="docutils literal notranslate"><span class="pre">platform/bsp/bsp_sleep.c</span></code> and <code class="docutils literal notranslate"><span class="pre">bsp_charge.c</span></code>. Low power must jointly handle clock, display, touch, wireless, storage and wake sources.</p>
+<p>Het-X1 integrates LDO, lithium battery charging management and NVDC, and the project also provides board-level implementations such as <code class="docutils literal notranslate"><span class="pre">sdk/vendor/sdk/vendor/platform/bsp/bsp_sleep.c</span></code> and <code class="docutils literal notranslate"><span class="pre">bsp_charge.c</span></code>. Low power must jointly handle clock, display, touch, wireless, storage and wake sources.</p>
 </section>
 <section id="id3">
 <h2>Configuration items<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -127,7 +127,7 @@
 </ol>
 </section>
 <section id="id5">
-<h2>Example<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<h2>Examples<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">app_enter_sleep</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">ui_suspend</span><span class="p">();</span>
@@ -157,7 +157,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="os.html" class="btn btn-neutral float-left" title="OS and task model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="os.html" class="btn btn-neutral float-left" title="OSAL threads, queues and timers" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="ota.html" class="btn btn-neutral float-right" title="OTA upgrade" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
@@ -165,7 +165,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright .
-      <span class="lastupdated">Last updated on 2026-09-18.
+      <span class="lastupdated">Last updated on 2026-12-22.
       </span></p>
   </div>
 

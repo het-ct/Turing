@@ -1,13 +1,47 @@
-GUI 设计工具
-============
+HET-IDE UI 设计与仿真
+=====================
 
-当前 GUI 开发以代码、资源文件、``config.h`` 和 ``platform/middlewares/gui`` 为基础。可使用
-VS Code 编辑页面与控件，通过 ``projects/*/functions/demos`` 验证组件。
+在 HET-IDE 工作台打开 **UI 设计器** ，确认当前工程、画布尺寸和屏幕方向。先修改一个标签，在仿真和目标板上对照文本、位置与触摸响应。
 
-.. image:: /_static/img/manual/project-config.png
-   :alt: 工程配置界面
+示例：从首页进入设置页
+----------------------
+
+1. 在页面列表中保留 ``home``，点击加号新建 ``page2``。给两个页面设置不同标题，便于判断是否跳转成功。
+2. 从控件栏拖一个按钮到 ``home``，选中后在右侧属性面板设置位置、尺寸和文字“设置”。
+3. 在该按钮的事件面板将触发事件设为 ``Clicked``，执行动作选 **跳转页面** ，目标选 ``page2``。在 ``page2`` 增加返回按钮，用同样方法跳回 ``home``。
+
+.. figure:: /_static/img/het-ui-properties.png
+   :alt: 按钮的属性面板。
+   :align: center
    :class: manual-figure
 
-Pixso 自动切图、分辨率一键适配、可视化页面编辑、CBB 事件绑定、资源一致性检查及稳定插件发布包
-尚未在当前仓库形成完整工作流，**待开发**。在此之前，生成资源必须记录原始设计稿、像素格式、
-压缩方式、目标地址和版本。
+   选中按钮后，在属性面板修改文字和位置。
+
+.. figure:: /_static/img/het-ui-event.png
+   :alt: 给按钮绑定 Clicked 事件并选择目标页面。
+   :align: center
+   :class: manual-figure
+
+   给按钮绑定 Clicked 事件并选择目标页面。
+
+点击右上角的运行按钮生成代码并启动模拟器。依次点击“设置”和“返回”，确认只切换一次且标题正确。
+
+.. figure:: /_static/img/het-ui-simulator.png
+   :alt: 通过模拟器检查界面和交互。
+   :align: center
+   :class: manual-figure
+
+   通过模拟器检查界面和交互。
+
+从设计到固件
+------------
+
+1. 检查 ``het-project.json`` 中的 ``uiSources`` 和 ``resourceRoots``。本模板使用 ``application/generated/xml/`` 保存 UI 源文件，资源根目录为 ``application/assets/``。
+2. 保存设计并生成代码，核对 ``application/generated/ui/``。将手写逻辑放在 ``application/custom/ui/`` 或 ``application/src/``，以免再次生成时丢失。
+3. 本机仿真需要配套的 ``sim-sdk/``、``platform/simulator/`` 和环境包中的仿真工具。切换环境后检查 ``hetIde.simulator.msys2Root`` 是否仍指向旧目录。
+4. 重新 :doc:`build-download`。设备构建排除生成的 ``het_ui_runtime.c``，改用 ``application/custom/ui/het_ui_runtime_device.c``。出现重复符号时检查编译清单。
+
+验证界面
+--------
+
+仿真验证布局和页面切换。上板后还要检查色彩、触摸坐标、刷新和内存占用。控件声明见 :doc:`../api/ui`。

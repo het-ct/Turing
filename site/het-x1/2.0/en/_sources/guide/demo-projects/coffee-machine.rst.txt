@@ -1,7 +1,6 @@
-咖啡机演示工程
-==============
+Coffee machine demonstration project
+====================================
 
-当前文档已有咖啡机页面方案和素材，参见 :doc:`../examples/coffee-machine`。仓库中尚未发现以
-咖啡机套件独立命名、包含完整硬件映射和业务闭环的可交付工程。
+This SDK release does not include a complete coffee machine demo. See :doc:`../examples/coffee-machine` for the home screen, workflow and error prompts.
 
-**状态：待开发**。后续应补充工程目录、目标板、执行器/传感器映射、下载包、异常策略和验收用例。
+An updated template is in development.

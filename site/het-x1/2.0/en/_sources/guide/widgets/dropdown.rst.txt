@@ -1,0 +1,179 @@
+het_dropdown drop-down list
+===========================
+
+``sdk/include/ui_api/het_dropdown.h``
+
+Check shared types and page lifetime in :doc:`../api/ui` before creating widgets.
+
+Declarations
+------------
+
+.. index:: single: het_dropdown_create
+
+.. rst-class:: api-entry
+
+het_dropdown_create
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void *het_dropdown_create(compo_form_t *frm, uint8_t visble_cnt);
+
+.. index:: single: het_dropdown_set_geometry
+
+.. rst-class:: api-entry
+
+het_dropdown_set_geometry
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_geometry(void *obj, const rect_t rect);
+
+.. index:: single: het_dropdown_set_button_area
+
+.. rst-class:: api-entry
+
+het_dropdown_set_button_area
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_button_area(void *obj, void *button);
+
+.. index:: single: het_dropdown_set_options
+
+.. rst-class:: api-entry
+
+het_dropdown_set_options
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_options(void *obj, const char **opts, uint16_t opt_cnt);
+
+.. index:: single: het_dropdown_set_selected
+
+.. rst-class:: api-entry
+
+het_dropdown_set_selected
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_selected(void *obj, uint16_t idx);
+
+.. index:: single: het_dropdown_set_row_height
+
+.. rst-class:: api-entry
+
+het_dropdown_set_row_height
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_row_height(void *obj, int16_t row_h);
+
+.. index:: single: het_dropdown_set_color
+
+.. rst-class:: api-entry
+
+het_dropdown_set_color
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_color(
+       void *obj,
+       uint16_t bg_color,
+       uint16_t text_color,
+       uint16_t sel_bg_color,
+       uint16_t sel_text_color);
+
+.. index:: single: het_dropdown_set_font
+
+.. rst-class:: api-entry
+
+het_dropdown_set_font
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_font(void *obj, uint32_t font);
+
+.. index:: single: het_dropdown_set_radius
+
+.. rst-class:: api-entry
+
+het_dropdown_set_radius
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_radius(void *obj, uint16_t radius);
+
+.. index:: single: het_dropdown_set_inf
+
+.. rst-class:: api-entry
+
+het_dropdown_set_inf
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_inf(void *obj, bool inf);
+
+.. index:: single: het_dropdown_set_visible
+
+.. rst-class:: api-entry
+
+het_dropdown_set_visible
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_visible(void *obj, bool visible);
+
+.. index:: single: het_dropdown_set_slot
+
+.. rst-class:: api-entry
+
+het_dropdown_set_slot
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_slot(void *dropdown, event_cb slot, void *user_data);
+
+.. index:: single: het_dropdown_set_physics
+
+.. rst-class:: api-entry
+
+het_dropdown_set_physics
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_dropdown_set_physics(void *obj, const het_dropdown_physics_t *physics);
+
+.. index:: single: het_dropdown_get_selected
+
+.. rst-class:: api-entry
+
+het_dropdown_get_selected
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   uint16_t het_dropdown_get_selected(const void *obj);
+
+.. index:: single: het_dropdown_get_selected_str
+
+.. rst-class:: api-entry
+
+het_dropdown_get_selected_str
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   const char *het_dropdown_get_selected_str(const void *obj);

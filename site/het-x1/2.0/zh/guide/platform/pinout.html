@@ -23,7 +23,7 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="封装与开发板" href="packages-boards.html" />
-    <link rel="prev" title="硬件资源说明" href="resources.html" /> 
+    <link rel="prev" title="硬件资源说明" href="resources.html" />
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,7 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">硬件平台</a><ul class="current">
@@ -104,7 +104,7 @@ USB 控制和调试信号。完整表格较长且随料号和板卡版本变化�
 <ol class="arabic simple">
 <li><p>根据实物料号选择封装和对应管脚表。</p></li>
 <li><p>从原理图建立“芯片管脚—板卡网络—外设功能—软件宏”映射表。</p></li>
-<li><p>在 <code class="docutils literal notranslate"><span class="pre">projects/&lt;project&gt;/config.h</span></code> 配置 <code class="docutils literal notranslate"><span class="pre">CHIP_PACKAGE_SELECT</span></code> 和 <code class="docutils literal notranslate"><span class="pre">PORT_*</span></code>。</p></li>
+<li><p>在 <code class="docutils literal notranslate"><span class="pre">application/config/app/config.h</span></code> 配置 <code class="docutils literal notranslate"><span class="pre">CHIP_PACKAGE_SELECT</span></code> 和 <code class="docutils literal notranslate"><span class="pre">PORT_*</span></code>。</p></li>
 <li><p>检查显示、触摸、摄像头、Flash、音频和调试口是否争用同一复用组。</p></li>
 <li><p>上电后先验证默认电平，再逐个启用外设。</p></li>
 </ol>
@@ -133,7 +133,7 @@ USB 控制和调试信号。完整表格较长且随料号和板卡版本变化�
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 

@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Standard Circuits and Review Checklist" href="hardware-circuits.html" />
-    <link rel="prev" title="Pin definition and reuse" href="pinout.html" /> 
+    <link rel="prev" title="Pin definition and reuse" href="pinout.html" />
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,12 +47,12 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Document directory</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">Quick start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Example</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demonstration project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demo projects</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Hardware platform</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="overview.html">Hardware overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="electrical-characteristics.html">Electrical Characteristics and Design Boundaries</a></li>
@@ -68,7 +68,7 @@
 <li class="toctree-l2"><a class="reference internal" href="hardware-materials.html">Critical Materials and AVL</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">tool</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Support and Reference</a></li>
 </ul>
 
@@ -142,7 +142,7 @@
 <section id="id4">
 <h2>Check before boarding<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Check the board silk screen, BOM version, chip packaging and <code class="docutils literal notranslate"><span class="pre">projects/&lt;project&gt;</span></code> configuration in the project.</p></li>
+<li><p>Check the board silk screen, BOM version, chip packaging and <code class="docutils literal notranslate"><span class="pre">application/config/app</span></code> configuration in the project.</p></li>
 <li><p>Confirm that there are no conflicts in the multiplexing groups used by LCD/CTP, camera, Flash, audio, and sensors.</p></li>
 <li><p>The debugging port, startup pin and mass production test points should be reserved in the schematic stage, and verification should be completed before mass production locks the safety configuration.</p></li>
 <li><p>High-speed display, USB, crystal oscillator and RF networks follow the reference layout and are not routed across split grounds or in the antenna clearance area.</p></li>
@@ -166,7 +166,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright .
-      <span class="lastupdated">Last updated on 2026-09-18.
+      <span class="lastupdated">Last updated on 2026-12-22.
       </span></p>
   </div>
 

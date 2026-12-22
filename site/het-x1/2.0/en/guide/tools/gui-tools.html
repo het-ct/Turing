@@ -6,12 +6,12 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GUI design tools &mdash; Turing SDK Development Manual 2.0</title>
+  <title>HET-IDE UI design and simulation &mdash; Turing SDK Development Manual 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
@@ -22,17 +22,17 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="planning tools" href="planned-tools.html" />
-    <link rel="prev" title="Compile, download and debug" href="build-download.html" /> 
+    <link rel="prev" title="Build, flash and debug" href="build-download.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK Development Manual
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -45,21 +45,26 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Document directory</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">Quick start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Example</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demonstration project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demo projects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">Hardware platform</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">tool</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="vscode.html">VS Code and plug-ins</a></li>
-<li class="toctree-l2"><a class="reference internal" href="build-download.html">Compile, download and debug</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">GUI design tools</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tools</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="vscode.html">HET-IDE project management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="build-download.html">Build, flash and debug</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">HET-IDE UI design and simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#example-navigate-to-settings">Example — navigate to Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#from-design-to-firmware">From design to firmware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#verify-the-ui">Verify the UI</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="planned-tools.html">planning tools</a></li>
-<li class="toctree-l2"><a class="reference internal" href="docs-toolchain.html">Documentation tool chain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docs-toolchain.html">Documentation tools</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Support and Reference</a></li>
@@ -79,27 +84,66 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">tool</a></li>
-      <li class="breadcrumb-item active">GUI design tools</li>
+          <li class="breadcrumb-item"><a href="index.html">Tools</a></li>
+      <li class="breadcrumb-item active">HET-IDE UI design and simulation</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">Switch language</span><select aria-label="Switch language"><option value="../../../en/guide/tools/gui-tools.html" selected>English</option><option value="../../../zh/guide/tools/gui-tools.html">简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="gui">
-<h1>GUI design tools<a class="headerlink" href="#gui" title="Link to this heading"></a></h1>
-<p>Current GUI development is based on code, resource files, <code class="docutils literal notranslate"><span class="pre">config.h</span></code> and <code class="docutils literal notranslate"><span class="pre">platform/middlewares/gui</span></code>. You can use VS Code to edit pages and controls, and verify components with <code class="docutils literal notranslate"><span class="pre">projects/*/functions/demos</span></code>.</p>
-<img alt="Project configuration interface" class="manual-figure" src="../../_images/project-config.png" />
-<p>Pixso’s automatic image cutting, one-click resolution adaptation, visual page editing, CBB event binding, resource consistency check and stable plug-in release package have not yet formed a complete workflow in the current warehouse and are <strong>to be developed</strong>. Before this, the generated resources must record the original design draft, pixel format, compression method, target address and version.</p>
+
+  <section id="het-ide-ui-design-and-simulation">
+<h1>HET-IDE UI design and simulation<a class="headerlink" href="#het-ide-ui-design-and-simulation" title="Link to this heading"></a></h1>
+<p>Open the <strong>UI Designer</strong> in HET-IDE. Confirm the project, canvas size and orientation. Change one label and compare its text, position and touch response in the simulator and on the board.</p>
+<section id="example-navigate-to-settings">
+<h2>Example — navigate to Settings<a class="headerlink" href="#example-navigate-to-settings" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Keep <code class="docutils literal notranslate"><span class="pre">home</span></code> in the page list. Use the plus button to create <code class="docutils literal notranslate"><span class="pre">page2</span></code>. Give each page a distinct title.</p></li>
+<li><p>Drag a button onto <code class="docutils literal notranslate"><span class="pre">home</span></code>. Select it and set its position, dimensions and text to “Settings” in the property panel.</p></li>
+<li><p>In the button event panel set the trigger to <code class="docutils literal notranslate"><span class="pre">Clicked</span></code>, choose <strong>跳转页面</strong> and select <code class="docutils literal notranslate"><span class="pre">page2</span></code>. Add a return button on <code class="docutils literal notranslate"><span class="pre">page2</span></code> targeting <code class="docutils literal notranslate"><span class="pre">home</span></code>.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../_static/img/het-ui-properties.png"><img alt="Button properties." class="manual-figure" src="../../_static/img/het-ui-properties.png" /></a>
+<figcaption>
+<p><span class="caption-text">Select the button to edit its text and position.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../_static/img/het-ui-event.png"><img alt="Bind the Clicked event to the destination page." class="manual-figure" src="../../_static/img/het-ui-event.png" /></a>
+<figcaption>
+<p><span class="caption-text">Bind the Clicked event to the destination page.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Click Run in the upper right to generate code and start the simulator. Select Settings, then Back. Check that each click changes the screen once and that the title matches.</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../../_static/img/het-ui-simulator.png"><img alt="Check the layout and interactions in the simulator." class="manual-figure" src="../../_static/img/het-ui-simulator.png" /></a>
+<figcaption>
+<p><span class="caption-text">Check the layout and interactions in the simulator.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="from-design-to-firmware">
+<h2>From design to firmware<a class="headerlink" href="#from-design-to-firmware" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Check <code class="docutils literal notranslate"><span class="pre">uiSources</span></code> and <code class="docutils literal notranslate"><span class="pre">resourceRoots</span></code> in <code class="docutils literal notranslate"><span class="pre">het-project.json</span></code>. This template uses <code class="docutils literal notranslate"><span class="pre">application/generated/xml/</span></code> for UI sources and <code class="docutils literal notranslate"><span class="pre">application/assets/</span></code> for resources.</p></li>
+<li><p>Save and generate code. Inspect <code class="docutils literal notranslate"><span class="pre">application/generated/ui/</span></code>. Keep handwritten logic in <code class="docutils literal notranslate"><span class="pre">application/custom/ui/</span></code> or <code class="docutils literal notranslate"><span class="pre">application/src/</span></code> so regeneration preserves it.</p></li>
+<li><p>Host simulation requires the matching <code class="docutils literal notranslate"><span class="pre">sim-sdk/</span></code>, <code class="docutils literal notranslate"><span class="pre">platform/simulator/</span></code> and simulator tools. Check <code class="docutils literal notranslate"><span class="pre">hetIde.simulator.msys2Root</span></code> for a stale override after switching environments.</p></li>
+<li><p>Follow <a class="reference internal" href="build-download.html"><span class="doc">Build, flash and debug</span></a>. The device build excludes generated <code class="docutils literal notranslate"><span class="pre">het_ui_runtime.c</span></code> and uses <code class="docutils literal notranslate"><span class="pre">application/custom/ui/het_ui_runtime_device.c</span></code>. Check the source list for duplicate definitions.</p></li>
+</ol>
+</section>
+<section id="verify-the-ui">
+<h2>Verify the UI<a class="headerlink" href="#verify-the-ui" title="Link to this heading"></a></h2>
+<p>Use simulation for layout and navigation. On hardware, also check colors, touch coordinates, refresh and memory use. See <a class="reference internal" href="../api/ui.html"><span class="doc">UI API</span></a> for widget declarations.</p>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="build-download.html" class="btn btn-neutral float-left" title="Compile, download and debug" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="build-download.html" class="btn btn-neutral float-left" title="Build, flash and debug" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="planned-tools.html" class="btn btn-neutral float-right" title="planning tools" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
@@ -107,14 +151,14 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright .
-      <span class="lastupdated">Last updated on 2026-09-18.
+      <span class="lastupdated">Last updated on 2026-12-22.
       </span></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -125,7 +169,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
@@ -21,18 +21,18 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Service API" href="services.html" />
-    <link rel="prev" title="CBB API" href="cbb.html" /> 
+    <link rel="next" title="Unified service API" href="services.html" />
+    <link rel="prev" title="CBB API" href="cbb.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK Development Manual
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -45,26 +45,23 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Document directory</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">Quick start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">Developer Guide</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">API reference</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="index.html#id1">Table of contents</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="peripherals/index.html">Peripheral HAL (on-chip and on-chip peripherals)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="middleware.html">Middleware API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="cbb.html">CBB API</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">UI API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="services.html">Service API</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">Peripheral HAL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="middleware.html">Middleware API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB API</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">UI API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html">Unified service API</a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Example</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demonstration project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demo projects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">Hardware platform</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">tool</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Support and Reference</a></li>
 </ul>
 
@@ -82,25 +79,32 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">API reference</a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
       <li class="breadcrumb-item active">UI API</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">Switch language</span><select aria-label="Switch language"><option value="../../../en/guide/api/ui.html" selected>English</option><option value="../../../zh/guide/api/ui.html">简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="ui-api">
 <h1>UI API<a class="headerlink" href="#ui-api" title="Link to this heading"></a></h1>
-<p>The UI API is divided into three layers: basic controls, layout/physical parameters and product forms:</p>
-<ul class="simple">
-<li><p>Basic control: <code class="docutils literal notranslate"><span class="pre">platform/middlewares/gui/components/include</span></code>.</p></li>
-<li><p>GUI runtime, screen and touch: <code class="docutils literal notranslate"><span class="pre">platform/middlewares/gui</span></code>.</p></li>
-<li><p>Pages, menus and business forms: <code class="docutils literal notranslate"><span class="pre">platform/services/UI/form</span></code>.</p></li>
-</ul>
-<p>For a list of controls and examples, see <a class="reference internal" href="../widgets/index.html"><span class="doc">UI components</span></a>。After the control is created, the life cycle is managed by the parent object or page.；Event callbacks should return quickly, animations and asynchronous sources must stop when the page exits。Component and form public headers have been included in Doxygen。</p>
-<p>Form aggregation API see <a class="reference internal" href="services.html"><span class="doc">Service API</span></a>；For an overview, usage and examples of each <code class="docutils literal notranslate"><span class="pre">het</span></code> control header file, see <a class="reference internal" href="../widgets/index.html"><span class="doc">UI components</span></a>。</p>
+<p>The shared scope prioritizes core operations of 15 UI Designer widgets. Effects and rendering vary by platform. Verify animations, layout and events separately.</p>
+<p>Include <code class="docutils literal notranslate"><span class="pre">sdk/include/ui_api/het_api_ui.h</span></code>. Constructors differ by widget. A label needs a pool, page and character limit. Check the handle before setting its text.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ui_api/het_label.h"</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">create_status</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">pool</span><span class="p">,</span><span class="w"> </span><span class="n">widget_page_t</span><span class="w"> </span><span class="o">*</span><span class="n">page</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_label_create</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">label</span><span class="p">)</span><span class="w"> </span><span class="n">het_label_set_text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="s">"Ready"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">label</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">het_ui_types.h</span></code> defines the default rectangle fields <code class="docutils literal notranslate"><span class="pre">x/y/wid/hei</span></code>. Where native types already exist, configure <code class="docutils literal notranslate"><span class="pre">HET_UI_PLATFORM_TYPES_HEADER</span></code> for the platform bridge. Avoid mixing same-named private and public widget headers.</p>
+<p>See <a class="reference internal" href="../widgets/index.html"><span class="doc">UI components</span></a> for signatures and <a class="reference internal" href="../tools/gui-tools.html"><span class="doc">HET-IDE UI design and simulation</span></a> for design, generation and simulation.</p>
 </section>
 
 
@@ -108,21 +112,21 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="cbb.html" class="btn btn-neutral float-left" title="CBB API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="services.html" class="btn btn-neutral float-right" title="Service API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="services.html" class="btn btn-neutral float-right" title="Unified service API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
     <p>&#169; Copyright .
-      <span class="lastupdated">Last updated on 2026-09-18.
+      <span class="lastupdated">Last updated on 2026-12-22.
       </span></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -133,7 +137,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

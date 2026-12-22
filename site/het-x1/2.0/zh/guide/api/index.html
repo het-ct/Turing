@@ -6,12 +6,12 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>API 参考 &mdash; Turing SDK开发手册 2.0</title>
+  <title>API接口 &mdash; Turing SDK开发手册 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -22,18 +22,18 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="外设 HAL（片内外设）" href="peripherals/index.html" />
-    <link rel="prev" title="het_textarea 文本输入框组件" href="../widgets/textarea.html" /> 
+    <link rel="next" title="片内外设 HAL" href="peripherals/index.html" />
+    <link rel="prev" title="het_textarea 文本输入框组件" href="../widgets/textarea.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -51,15 +51,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">API 参考</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#id1">目录</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="peripherals/index.html">外设 HAL（片内外设）</a></li>
-<li class="toctree-l3"><a class="reference internal" href="middleware.html">中间件 API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="cbb.html">CBB API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ui.html">UI API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="services.html">服务 API</a></li>
-</ul>
-</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API接口</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">片内外设 HAL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="middleware.html">中间件 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui.html">UI API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html">统一服务 API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
@@ -83,44 +80,74 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">API 参考</li>
+      <li class="breadcrumb-item active">API接口</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../en/guide/api/index.html">English</option><option value="../../../zh/guide/api/index.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="api">
-<h1>API 参考<a class="headerlink" href="#api" title="Link to this heading"></a></h1>
-<p>本章仅给出 <code class="docutils literal notranslate"><span class="pre">het</span></code> 前缀公开接口的函数签名、参数、返回值、事件和调用约束，不重复开发者指南的
-架构、业务流程和场景化示例。<code class="docutils literal notranslate"><span class="pre">bsp_*</span></code>、第三方库、芯片内部实现和无 <code class="docutils literal notranslate"><span class="pre">het</span></code> 前缀的兼容接口不在
-本 API 手册范围内。</p>
-<section id="id1">
-<h2>目录<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<h1>API接口<a class="headerlink" href="#api" title="Link to this heading"></a></h1>
+<p>图灵、智灵共用同一套 C 接口声明。下列路径相对 <code class="docutils literal notranslate"><span class="pre">sdk/include/</span></code>。本页按图灵 X1 的实现说明可用范围，移植到智灵时需核对对应平台库和设备映射。</p>
+<p>跨平台 HAL 统一范围为 <strong>ADC、UART、IIC、SPI、GPIO、PWM</strong> 六类。DAC、LCD、QDEC 和 Timer 在本手册中按 X1 扩展说明。跨平台复用时还要核对配置结构、板级实例、超时和返回值。</p>
+<ul class="simple">
+<li><p><strong>Common</strong> — <code class="docutils literal notranslate"><span class="pre">common_api/het_types.h</span></code>、<code class="docutils literal notranslate"><span class="pre">common_api/het_err.h</span></code>。状态和 <a class="reference internal" href="../reference/errror.html"><span class="doc">统一错误码</span></a>。</p></li>
+<li><p><strong>HAL</strong> — <code class="docutils literal notranslate"><span class="pre">hal_api/het_api_hal.h</span></code>。按实例控制外设，DAC 与 QDEC 需单独包含对应头文件。</p></li>
+<li><p><strong>OSAL</strong> — <code class="docutils literal notranslate"><span class="pre">osal_api/het_api_osal.h</span></code>。管理线程、同步、时间和内存，见 <a class="reference internal" href="../developer-guide/os.html"><span class="doc">OSAL 线程、队列与定时器</span></a>。</p></li>
+<li><p><strong>Service</strong> — <code class="docutils literal notranslate"><span class="pre">service_api/het_api_service.h</span></code>。使用逻辑目标、快照和请求句柄，见 <a class="reference internal" href="services.html"><span class="doc">统一服务 API</span></a>。</p></li>
+<li><p><strong>UI</strong> — <code class="docutils literal notranslate"><span class="pre">ui_api/het_api_ui.h</span></code>。定义组件、布局和事件，见 <a class="reference internal" href="ui.html"><span class="doc">UI API</span></a>。</p></li>
+</ul>
+<p>本文对应 SDK <code class="docutils literal notranslate"><span class="pre">2c74758</span></code> 与接口子模块 <code class="docutils literal notranslate"><span class="pre">a1cc124</span></code>。头文件提供声明，链接时还需要所选平台实现。检查 <code class="docutils literal notranslate"><span class="pre">sdk/sdk.mk</span></code>、产品开关和板级资源后再启用功能。</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="peripherals/index.html">外设 HAL（片内外设）</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html#id1">HAL 分层</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html#id2">片内外设</a></li>
+<li class="toctree-l1"><a class="reference internal" href="peripherals/index.html">片内外设 HAL</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/adc.html">ADC 模数转换（het_adc.h）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/dac.html">DAC 数模转换（het_dac.h）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/gpio.html">GPIO 通用输入输出（het_gpio.h）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/iic.html">IIC 总线（het_iic.h）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/lcd.html">LCD 显示控制器（het_lcd.h）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/pwm.html">PWM 脉宽调制（het_pwm.h）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/qdec.html">QDEC 正交解码器（het_qdec.h）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/spi.html">SPI 串行外设接口（het_spi.h）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/timer.html">Timer 定时器（het_timer.h）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/uart.html">UART 异步串口（het_uart.h）</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="middleware.html">中间件 API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html#id1">文件系统声明</a></li>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html#id2">摄像头声明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="middleware.html#sdk-middlewares-fs-het-fs-h">sdk/middlewares/fs/het_fs.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="middleware.html#sdk-middlewares-sensor-include-het-camera-h">sdk/middlewares/sensor/include/het_camera.h</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="cbb.html">CBB API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cbb.html">CBB API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cbb.html#id1">调用组件</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="ui.html">UI API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="services.html">服务 API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="services.html#id1">音频播放声明</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#ui">UI 表单声明</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#ota">OTA 声明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="services.html">统一服务 API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="services.html#id1">选择调用方式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#id2">读取显示亮度</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#id3">观察请求与释放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#x1">X1 接口范围</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-display-h">het_svc_display.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-device-h">het_svc_device.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-settings-h">het_svc_settings.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-input-h">het_svc_input.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-sensor-h">het_svc_sensor.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-actuator-h">het_svc_actuator.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-runtime-h">het_svc_runtime.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-light-h">het_svc_light.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-log-h">het_svc_log.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-store-h">het_svc_store.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-power-h">het_svc_power.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-usb-h">het_svc_usb.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html#id4">其他平台服务的声明</a></li>
 </ul>
 </li>
 </ul>
 </div>
-</section>
 </section>
 
 
@@ -128,21 +155,21 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
         <a href="../widgets/textarea.html" class="btn btn-neutral float-left" title="het_textarea 文本输入框组件" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="peripherals/index.html" class="btn btn-neutral float-right" title="外设 HAL（片内外设）" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="peripherals/index.html" class="btn btn-neutral float-right" title="片内外设 HAL" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -153,7 +180,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

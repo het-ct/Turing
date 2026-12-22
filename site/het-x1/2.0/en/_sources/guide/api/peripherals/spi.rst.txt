@@ -1,49 +1,77 @@
-SPI 串行外设接口（het_spi.h）
-=============================
+SPI serial peripheral interface (het_spi.h)
+===========================================
 
-源文件：``platform/hal/api/het_spi.h``
+``sdk/include/hal_api/het_spi.h``
 
-概述
-----
+Initialize the instance first. ``het_spi_transfer`` requires nonzero length and at least one buffer. Check the node provides the required signal lines.
 
-Het-X1 提供 SPI0/1/2，支持主机/从机模式、GPIO 复用和独立时钟控制；SPI2 还可服务于显示和图像传感器数据传输。
+X1 status calls return ``HET_OK`` (0) on success. Configuration factories return a structure.
 
-用法
-----
+Configuration
+-------------
 
-配置频率、时钟极性/相位、位序、片选和引脚后初始化。根据设备协议选择写、读或全双工传输，异步模式需注册回调。
-
-典型流程
---------
-
-#. 获取默认配置或准备板级配置。
-#. 初始化外设并检查返回值。
-#. 执行读写、控制或回调注册操作。
-#. 停止异步来源并反初始化外设。
-
-示例
-----
+Check clock, mode, bit order, frame size and chip-select behavior. This revision specifies MSB first and 8-bit frames.
 
 .. code-block:: c
 
-   #include "het_spi.h"
-
-   int spi_exchange(het_spi_id_t id, const uint8_t *tx,
-                    uint8_t *rx, uint16_t len)
+   typedef struct
    {
-       het_spi_config_t cfg = het_spi_def_cfg();
-       int ret = het_spi_init(id, &cfg);
-       if (ret != HET_OK) return ret;
-       het_spi_cs_enable(id, 1);
-       ret = het_spi_transfer(id, tx, rx, len);
-       het_spi_cs_enable(id, 0);
-       het_spi_deinit(id);
-       return ret;
-   }
+       uint8_t id;
+       uint32_t frequency;
+       uint8_t mode;
+       het_spi_firstbit_t firstbit;
+       het_spi_datalength_t length;
+       bool hold_on_cs;
+       het_spi_lines_t lines;
+   } het_spi_config_t;
 
-API 介绍
---------
+Functions and parameters
+------------------------
 
-.. doxygenfile:: het_spi.h
-   :project: bt8790
-   :sections: func
+.. index:: single: het_spi_def_cfg
+
+.. rst-class:: api-entry
+
+het_spi_def_cfg
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_spi_config_t het_spi_def_cfg(void);
+
+.. index:: single: het_spi_init
+
+.. rst-class:: api-entry
+
+het_spi_init
+^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_spi_init(const het_spi_config_t *config);
+
+.. index:: single: het_spi_deinit
+
+.. rst-class:: api-entry
+
+het_spi_deinit
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_spi_deinit(het_spi_id_t id);
+
+.. index:: single: het_spi_transfer
+
+.. rst-class:: api-entry
+
+het_spi_transfer
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_spi_transfer(
+       het_spi_id_t id,
+       const uint8_t *tx_data,
+       uint8_t *rx_data,
+       uint16_t len);

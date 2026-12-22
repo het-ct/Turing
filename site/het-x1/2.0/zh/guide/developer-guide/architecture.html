@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -23,17 +23,17 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="系统安全" href="security.html" />
-    <link rel="prev" title="开发者指南" href="index.html" /> 
+    <link rel="prev" title="开发者指南" href="index.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -52,10 +52,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">开发者指南</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">软件架构与分层</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id2">概述</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id3">分层职责</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id4">职责边界与原则</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#osal">OSAL 边界</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">六层职责</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">旧工程迁移</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">接口与实现</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="security.html">系统安全</a></li>
@@ -67,14 +66,14 @@
 <li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB 能力组件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui-widgets.html">UI 控件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui-effects.html">UI 特效</a></li>
-<li class="toctree-l2"><a class="reference internal" href="os.html">OS 与任务模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="os.html">OSAL 线程、队列与定时器</a></li>
 <li class="toctree-l2"><a class="reference internal" href="power-management.html">低功耗与电源管理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ota.html">OTA 升级</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB 能力组件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI 组件</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">硬件平台</a></li>
@@ -101,42 +100,43 @@
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../en/guide/developer-guide/architecture.html">English</option><option value="../../../zh/guide/developer-guide/architecture.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="id1">
 <h1>软件架构与分层<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>图灵和智灵共用 <code class="docutils literal notranslate"><span class="pre">sdk/include</span></code> 中的声明。应用选择逻辑设备或服务，平台提供实现，板级配置决定可用资源。移植时先锁定接口版本，再逐项验证目标板能力。</p>
 <section id="id2">
-<h2>概述<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>Het-X1 采用自底向上的分层设计。每一层只依赖下一层提供的稳定能力，上层通过接口和回调使用下层，
-避免业务代码直接访问寄存器、芯片启动代码或具体器件驱动。这样可以在更换封装、显示器件或 RTOS 时，
-只调整适配层，不重写产品业务。</p>
-<img alt="Het-X1 软件分层架构" class="manual-figure align-center" src="../../_images/%E8%BD%AF%E4%BB%B6%E5%88%86%E5%B1%82%E6%9E%B6%E6%9E%84.png" />
+<h2>六层职责<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>L6 应用与 L5 业务</strong>　应用提供界面和交互入口，品类 CBB 组织产品流程、状态机与策略。</p></li>
+<li><p><strong>L4 通用组件</strong>　能力服务提供查询、动作与事件，基础组件提供存储、日志等可复用功能。简单读写可以直接调用函数。</p></li>
+<li><p><strong>L3 硬件适配</strong>　HAL、BSP 和平台适配器负责引脚、总线、驱动与设备映射。</p></li>
+<li><p><strong>L2 系统适配与 L1 硬件</strong>　OSAL 统一必要的并发、计时和内存语义。底层硬件包括芯片、模组和外设。</p></li>
+</ul>
+<p>分层描述职责，不规定启动顺序。应用可以直接使用基础组件，服务可以直接调用适配器。</p>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../../_static/img/het-software-layers.png"><img alt="图灵与智灵的通用软件分层和典型依赖关系。" class="manual-figure" src="../../_static/img/het-software-layers.png" /></a>
+<figcaption>
+<p><span class="caption-text">图灵与智灵的通用软件分层和典型依赖关系。</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id3">
-<h2>分层职责<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<h2>旧工程迁移<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><strong>L1 芯片与 SoC</strong>：提供 CPU、存储、时钟、中断和片上控制器等硬件资源。</p></li>
-<li><p><strong>L2 外设 HAL/BSP</strong>：将 GPIO、UART、IIC、SPI、LCD、定时器等硬件抽象为统一接口，并完成板级管脚、
-电源和时钟适配。</p></li>
-<li><p><strong>L3 OS/OSAL</strong>：提供线程管理、任务通信、软件定时器、内存和临界区等系统服务，隔离具体操作系统。</p></li>
-<li><p><strong>L4 中间件</strong>：提供 GUI、文件系统、数据库、协议栈和传感器框架等通用能力。</p></li>
-<li><p><strong>L5 CBB 能力组件</strong>：把音频、蓝牙、算法、日志、安全存储等能力封装为可组合模块。</p></li>
-<li><p><strong>L6 产品应用</strong>：完成页面、业务状态机、设备策略和产品配置，不直接操作底层寄存器。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">projects/&lt;name&gt;/</span></code> → <code class="docutils literal notranslate"><span class="pre">application/</span></code>。入口为 <code class="docutils literal notranslate"><span class="pre">application/src/main.c</span></code>，产品功能放在 <code class="docutils literal notranslate"><span class="pre">src/features/</span></code>，应用服务放在 <code class="docutils literal notranslate"><span class="pre">src/services/</span></code> （均相对应用目录）。</p></li>
+<li><p>将板级宏迁入 <code class="docutils literal notranslate"><span class="pre">application/config/app/config.h</span></code>，固定接线迁入 <code class="docutils literal notranslate"><span class="pre">application/config/app/board/het_board_devices.c</span></code>。参见 <a class="reference internal" href="board-config.html"><span class="doc">板级配置 config.h</span></a>。</p></li>
+<li><p>将旧源码清单中的业务文件加入 <code class="docutils literal notranslate"><span class="pre">application/application.mk</span></code>，由根 <code class="docutils literal notranslate"><span class="pre">makefile</span></code> 合并 <code class="docutils literal notranslate"><span class="pre">sdk/sdk.mk</span></code> 和可选的 IDE 配置。用 <a class="reference internal" href="../tools/vscode.html"><span class="doc">HET-IDE 工程管理</span></a> 检查最终输入。</p></li>
+<li><p>将 UI 源文件、生成代码和手写事件分开管理，见 <a class="reference internal" href="../tools/gui-tools.html"><span class="doc">HET-IDE UI 设计与仿真</span></a>。整包和调试 ELF 从 <code class="docutils literal notranslate"><span class="pre">dist/application/</span></code> 取用。</p></li>
 </ul>
 </section>
 <section id="id4">
-<h2>职责边界与原则<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>依赖方向始终为 L6 → L5 → L4 → L3 → L2 → L1。跨层访问应通过公共头文件、配置项或注册回调完成；
-同层模块保持独立，资源所有权和生命周期由创建者明确管理。中断只做清状态、采样和投递事件，耗时处理
-放到任务或主循环。存储分区和代码段规划见 <a class="reference internal" href="memory.html"><span class="doc">内存与存储管理</span></a>，板级选择见 <a class="reference internal" href="board-config.html"><span class="doc">板级配置 config.h</span></a>。</p>
-</section>
-<section id="osal">
-<h2>OSAL 边界<a class="headerlink" href="#osal" title="Link to this heading"></a></h2>
-<p>OSAL 对上层提供与操作系统无关的线程、队列、互斥锁、软件定时器、堆分配和临界区接口；对下层负责适配
-具体调度器、系统节拍、中断和内存实现。当前仓库尚未提供完整统一的 OSAL 移植包，缺失的线程调度器、
-队列后端和端口适配标记为 <strong>待开发</strong>，应用不得绕过 OSAL 直接依赖某个 RTOS 原生类型。</p>
+<h2>接口与实现<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>以亮度调节为例，产品保存用户偏好时调用 <a class="reference internal" href="../api/services.html"><span class="doc">统一服务 API</span></a> 中的显示服务。X1 服务处理持久化和策略，屏幕驱动负责具体输出。调试屏幕接线与刷新时再查 <a class="reference internal" href="../api/peripherals/lcd.html"><span class="doc">LCD 显示控制器（het_lcd.h）</span></a>。</p>
+<p>硬件适配位于 <code class="docutils literal notranslate"><span class="pre">sdk/hal/soc/het_x1/</span></code>，系统适配位于 <code class="docutils literal notranslate"><span class="pre">sdk/het_os/</span></code>，服务位于 <code class="docutils literal notranslate"><span class="pre">sdk/services/</span></code>，厂商 BSP 位于 <code class="docutils literal notranslate"><span class="pre">sdk/vendor/platform/bsp/</span></code>。应用应通过 <a class="reference internal" href="../api/index.html"><span class="doc">API接口</span></a> 中的公共头文件调用，避免依赖厂商私有结构。</p>
 </section>
 </section>
 
@@ -152,14 +152,14 @@
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -170,7 +170,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

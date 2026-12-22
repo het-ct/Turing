@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=e891653f" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=8ba3eb92"></script>
@@ -22,17 +22,17 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="索引" href="genindex.html" />
     <link rel="search" title="搜索" href="search.html" />
-    <link rel="next" title="快速开始" href="guide/quick-start/index.html" /> 
+    <link rel="next" title="快速开始" href="guide/quick-start/index.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="#" class="icon icon-home">
             Turing SDK开发手册
               <img src="_static/het_logo.png" class="logo" alt="Logo"/>
@@ -50,7 +50,7 @@
 <li class="toctree-l1"><a class="reference internal" href="guide/quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guide/getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guide/developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1"><a class="reference internal" href="guide/api/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide/api/index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guide/examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guide/demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1"><a class="reference internal" href="guide/platform/index.html">硬件平台</a></li>
@@ -76,15 +76,19 @@
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../en/index.html">English</option><option value="../zh/index.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="het-x1-sdk">
 <h1>Het-X1 SDK 开发手册<a class="headerlink" href="#het-x1-sdk" title="Link to this heading"></a></h1>
-<p>本手册面向 Het-X1 MCU 产品开发，从开发套件上手、环境安装和工程构建，逐步进入软件架构、
-板级适配、外设 API、UI/CBB、硬件设计与量产交付。内容以当前仓库代码和《图灵平台使用说明书》
-为依据；尚无稳定实现或资料的章节明确标记为“待开发”。</p>
+<p>本手册使用带 <code class="docutils literal notranslate"><span class="pre">het-project.json</span></code> 的图灵 HET-X1 工程。第一次开发时，先用 HET-IDE 构建默认应用，再换成产品的板级配置。</p>
+<ul class="simple">
+<li><p><strong>第一次上板</strong>　<a class="reference internal" href="guide/getting-started/environment.html"><span class="doc">HET-IDE 安装与环境检查</span></a> → <a class="reference internal" href="guide/tools/vscode.html"><span class="doc">HET-IDE 工程管理</span></a> → <a class="reference internal" href="guide/tools/build-download.html"><span class="doc">编译、下载与调试</span></a>。</p></li>
+<li><p><strong>迁移旧工程</strong>　从 <a class="reference internal" href="guide/developer-guide/architecture.html"><span class="doc">软件架构与分层</span></a> 找到应用、板级配置和生成文件的新位置。</p></li>
+<li><p><strong>复用图灵、智灵代码</strong>　先查 <a class="reference internal" href="guide/api/index.html"><span class="doc">API接口</span></a>，再核对 X1 后端支持的实例、操作和返回值。</p></li>
+</ul>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
 <ul>
@@ -95,7 +99,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="guide/getting-started/index.html">开始使用</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/getting-started/environment.html">环境搭建</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/getting-started/environment.html">HET-IDE 安装与环境检查</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="guide/developer-guide/index.html">开发者指南</a><ul>
@@ -109,13 +113,17 @@
 <li class="toctree-l2"><a class="reference internal" href="guide/developer-guide/cbb.html">CBB 能力组件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/developer-guide/ui-widgets.html">UI 控件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/developer-guide/ui-effects.html">UI 特效</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/developer-guide/os.html">OS 与任务模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/developer-guide/os.html">OSAL 线程、队列与定时器</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/developer-guide/power-management.html">低功耗与电源管理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/developer-guide/ota.html">OTA 升级</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="guide/api/index.html">API 参考</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/api/index.html#id1">目录</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide/api/index.html">API接口</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/api/peripherals/index.html">片内外设 HAL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/api/middleware.html">中间件 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/api/cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/api/ui.html">UI API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/api/services.html">统一服务 API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="guide/examples/index.html">示例</a><ul>
@@ -124,7 +132,7 @@
 <li class="toctree-l2"><a class="reference internal" href="guide/examples/hal-iic.html">IIC 外设示例</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/examples/hal-spi-uart.html">SPI 与 UART 示例</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/examples/timer-pwm-qdec.html">Timer、PWM 与 QDEC 示例</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/examples/lcd-audio-protocol.html">LCD、音频与协议示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/examples/lcd-audio-protocol.html">显示服务验证</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="guide/demo-projects/index.html">演示工程</a><ul>
@@ -145,9 +153,9 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="guide/tools/index.html">工具</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/tools/vscode.html">VS Code 与插件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/tools/vscode.html">HET-IDE 工程管理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/tools/build-download.html">编译、下载与调试</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/tools/gui-tools.html">GUI 设计工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/tools/gui-tools.html">HET-IDE UI 设计与仿真</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/tools/planned-tools.html">规划工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="guide/tools/docs-toolchain.html">文档工具链</a></li>
 </ul>
@@ -177,14 +185,14 @@
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -195,7 +203,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

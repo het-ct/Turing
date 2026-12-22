@@ -1,0 +1,172 @@
+het_keyboard 键盘
+=================
+
+``sdk/include/ui_api/het_keyboard.h``
+
+创建前请检查 :doc:`../api/ui` 的公共类型与页面生命周期。
+
+接口声明
+--------
+
+.. index:: single: het_keyboard_create
+
+.. rst-class:: api-entry
+
+het_keyboard_create
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void * het_keyboard_create(compo_form_t *frm, const het_keyboard_mode_t mode);
+
+创建一个键盘组件
+
+* ``frm`` 键盘所属的窗体
+* ``mode`` 键盘模式，支持数字键盘和字母键盘
+* **返回值** 成功时为组件对象，失败时为 NULL。
+
+.. index:: single: het_keyboard_set_textarea
+
+.. rst-class:: api-entry
+
+het_keyboard_set_textarea
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_textarea(void *obj, void *textarea_obj);
+
+设置键盘关联的文本区域
+
+* ``obj`` 键盘对象指针
+* ``textarea_obj`` 文本区域对象指针
+
+.. index:: single: het_keyboard_set_geometry
+
+.. rst-class:: api-entry
+
+het_keyboard_set_geometry
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_geometry(void *obj, rect_t *geometry);
+
+设置键盘的位置
+
+* ``obj`` 键盘对象指针
+* ``geometry`` 键盘的几何信息，包括位置和大小
+
+.. index:: single: het_keyboard_get_geometry
+
+.. rst-class:: api-entry
+
+het_keyboard_get_geometry
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_keyboard_get_geometry(void *obj, rect_t *geometry);
+
+获取键盘的几何信息
+
+* ``obj`` 键盘对象指针
+* ``geometry`` 输出参数，返回键盘的几何信息
+* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+
+.. index:: single: het_keyboard_set_bg_color
+
+.. rst-class:: api-entry
+
+het_keyboard_set_bg_color
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_bg_color(void *obj, uint16_t color);
+
+设置键盘按键的文本颜色
+
+* ``obj`` 键盘对象指针
+* ``color`` 按键的文本颜色
+
+.. index:: single: het_keyboard_set_bg_alpha
+
+.. rst-class:: api-entry
+
+het_keyboard_set_bg_alpha
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_bg_alpha(void *obj, uint8_t alpha);
+
+设置键盘按键的背景颜色
+
+* ``obj`` 键盘对象指针
+* ``alpha`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+
+.. index:: single: het_keyboard_set_bg_radius
+
+.. rst-class:: api-entry
+
+het_keyboard_set_bg_radius
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_bg_radius(void *obj, uint8_t radius);
+
+设置键盘按键的背景圆角
+
+* ``obj`` 键盘对象指针
+* ``radius`` 圆角半径
+
+.. index:: single: het_keyboard_set_text_color
+
+.. rst-class:: api-entry
+
+het_keyboard_set_text_color
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_text_color(void *obj, uint16_t color);
+
+设置键盘按键的文本属性
+
+* ``obj`` 键盘对象指针
+* ``color`` 按键的文本颜色
+
+.. index:: single: het_keyboard_set_font
+
+.. rst-class:: api-entry
+
+het_keyboard_set_font
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_font(void *obj, uint32_t font);
+
+设置键盘按键的字体
+
+* ``obj`` 键盘对象指针
+* ``font`` 按键的字体
+
+.. index:: single: het_keyboard_set_slot
+
+.. rst-class:: api-entry
+
+het_keyboard_set_slot
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_keyboard_set_slot(void *obj, event_cb slot, void *user_data);
+
+设置键盘按键的事件回调
+
+* ``obj`` 键盘对象指针
+* ``slot`` 键盘按键事件回调函数
+* ``user_data`` 用户数据指针

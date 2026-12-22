@@ -1,46 +1,117 @@
 UART 异步串口（het_uart.h）
 ===========================
 
-源文件：``platform/hal/api/het_uart.h``
+``sdk/include/hal_api/het_uart.h``
 
-概述
-----
+X1 的 ``het_uart_read`` 登记接收缓冲区后即返回，回调到达前必须保持缓冲区有效。当前读写实现忽略 ``timeout_ms``，业务超时应单独处理。
 
-Het-X1 的 UART0/1 支持通用异步通信、灵活 GPIO 映射和 Key Match；芯片还提供带 CTS/RTS、DMA 和循环缓冲能力的高速 HSUART。
+X1 状态接口成功返回 ``HET_OK`` （0）。默认配置函数返回配置结构。
 
-用法
-----
-
-由板级配置设置实例、引脚和波特率。初始化后调用读写接口；异步接收先注册回调，关闭串口前注销回调并反初始化。
-
-典型流程
+配置结构
 --------
 
-#. 获取默认配置或准备板级配置。
-#. 初始化外设并检查返回值。
-#. 执行读写、控制或回调注册操作。
-#. 停止异步来源并反初始化外设。
-
-示例
-----
+高速 UART 需要有效的 DMA 接收缓冲和长度。回调类型为 ``uart_call_back``，回调参数为 ``het_uart_cb_t *``。
 
 .. code-block:: c
 
-   #include "het_uart.h"
-
-   int uart_send(het_uart_id_t id, const uint8_t *data, uint16_t len)
+   typedef struct
    {
-       het_uart_handle_t uart = het_uart_def_cfg();
-       int ret = het_uart_init(&uart);
-       if (ret != HET_OK) return ret;
-       ret = het_uart_write(id, data, len);
-       het_uart_deinit(id);
-       return ret;
-   }
+       het_uart_id_t id;
+       uint32_t baud;
+       uint8_t data_bits;
+       uint8_t stop_bits;
+       uint8_t flow_ctrl;
+       uint8_t *rx_buf;
+       uint16_t rx_buf_len;
+       uart_call_back callback;
+   } het_uart_config_t;
 
-API 介绍
---------
+函数声明与参数
+--------------
 
-.. doxygenfile:: het_uart.h
-   :project: bt8790
-   :sections: func
+.. index:: single: het_uart_init
+
+.. rst-class:: api-entry
+
+het_uart_init
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_uart_init(het_uart_config_t *const config);
+
+串口配置
+
+* ``config`` 串口配置句柄
+* **返回值** HET_OK 表示成功，其他值表示失败。
+
+.. index:: single: het_uart_deinit
+
+.. rst-class:: api-entry
+
+het_uart_deinit
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_uart_deinit(het_uart_id_t id);
+
+串口复位
+
+* ``id`` 串口ID号
+* **返回值** HET_OK 表示成功，其他值表示失败。
+
+.. index:: single: het_uart_write
+
+.. rst-class:: api-entry
+
+het_uart_write
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_uart_write(
+       het_uart_id_t id,
+       const uint8_t *p_buf,
+       uint16_t len,
+       uint32_t timeout_ms);
+
+串口发送数据 中断
+
+* ``id`` 串口ID号
+* ``p_buf`` 数据指针
+* ``len`` 数据长度
+* **返回值** HET_OK 表示成功，其他值表示失败。
+
+.. index:: single: het_uart_read
+
+.. rst-class:: api-entry
+
+het_uart_read
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_uart_read(het_uart_id_t id, uint8_t *p_buf, uint16_t len, uint32_t timeout_ms);
+
+串口接收数据 中断
+
+* ``id`` 串口ID号
+* ``p_buf`` 数据指针
+* ``len`` 数据长度
+* **返回值** HET_OK 表示成功，其他值表示失败。
+
+.. index:: single: het_uart_def_cfg
+
+.. rst-class:: api-entry
+
+het_uart_def_cfg
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_uart_config_t het_uart_def_cfg(void);
+
+获取串口默认配置
+
+* **返回值** het_uart_config_t : 串口默认结构

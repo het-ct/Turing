@@ -1,153 +1,168 @@
-.. Generated from platform/docs/pages/gui\grid.js
-
 het_grid 网格布局容器
 =====================
 
-.. container:: module-summary widget-summary
+``sdk/include/ui_api/het_grid.h``
 
-   **UI 组件**
+创建前请检查 :doc:`../api/ui` 的公共类型与页面生命周期。
 
-   include/het_grid.h
-
-include/het_grid.h
-
-组件说明
+接口声明
 --------
 
-het_grid 是二维网格布局容器，通过列行模板将子项放置在指定单元，并支持跨列/跨行。
-
-* 适用于仪表盘、菜单矩阵、信息面板等规则网格场景。
-
-* 先定义模板（列数/行数），再将控件绑定到单元坐标。
-
-* 可通过跨行跨列构建不等尺寸区域。
-
-宏定义
-------
-
-参数与选项
-----------
-
-.. list-table::
-   :header-rows: 1
-
-   * - 宏
-     - 值
-     - 说明
-   * - HET_GRID_MAX_ITEMS
-     - 4（可重定义）
-     - 容器可容纳的最大子项数量。
-   * - HET_GRID_MAX_TRACKS
-     - 15
-     - 行/列轨道最大数量上限。
-
-API 介绍
---------
+.. index:: single: het_grid_create
 
 .. rst-class:: api-entry
 
-void \*het_grid_create(compo_form_t \*frm)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-创建 grid 容器对象。
-
-参数：frm 目标表单。
-
-返回：void\* 容器句柄，失败返回 NULL。
-
-.. rst-class:: api-entry
-
-void het_grid_clear(void \*obj)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-清空网格中的所有子项。
-
-参数：obj grid 容器句柄。
-
-.. rst-class:: api-entry
-
-bool het_grid_add(void \*obj, void \*child, uint8_t col, uint8_t row, uint8_t col_span, uint8_t row_span)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-将子项添加到指定单元，并设置跨列/跨行。
-
-参数：obj 容器句柄；child 子项对象；col/row 起始列行索引；col_span/row_span 跨度。
-
-返回：true 成功；false 失败。
-
-.. rst-class:: api-entry
-
-bool het_grid_add_cell(void \*obj, void \*child, uint8_t col, uint8_t row)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-将子项添加到单个网格单元（跨度固定为 1x1）。
-
-参数：obj 容器句柄；child 子项对象；col/row 目标列行索引。
-
-返回：true 成功；false 失败。
-
-.. rst-class:: api-entry
-
-void het_grid_update(void \*obj)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-触发布局更新并重新计算所有子项几何。
-
-参数：obj 容器句柄。
-
-.. rst-class:: api-entry
-
-void het_grid_set_geometry(void \*obj, const rect_t rect)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置容器几何区域。
-
-参数：obj 容器句柄；rect 几何信息。
-
-.. rst-class:: api-entry
-
-void het_grid_set_padding(void \*obj, const het_pad_t padding)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置容器内边距。
-
-参数：obj 容器句柄；padding 内边距。
-
-.. rst-class:: api-entry
-
-void het_grid_set_gap(void \*obj, int16_t col_gap, int16_t row_gap)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置列间距和行间距。
-
-参数：obj 容器句柄；col_gap 列间距；row_gap 行间距。
-
-.. rst-class:: api-entry
-
-void het_grid_set_template(void \*obj, uint8_t cols, uint8_t rows)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-设置网格模板（列数与行数）。
-
-参数：obj 容器句柄；cols 列数；rows 行数。
-
-使用示例
---------
+het_grid_create
+^^^^^^^^^^^^^^^
 
 .. code-block:: c
 
-   void *grid = het_grid_create(frm);
-   het_grid_set_geometry(grid, HET_GEOMETRY(160, 120, 220, 160));
-   het_grid_set_padding(grid, HET_PADDING(8, 8, 8, 8));
-   het_grid_set_gap(grid, 6, 6);
-   het_grid_set_template(grid, 3, 2);
-   
-   void *icon = het_image_create(frm, HET_BG_MODE_2D);
-   void *name = het_label_create(frm, NULL, 32);
-   void *value = het_label_create(frm, NULL, 16);
-   
-   het_grid_add(grid, icon, 0, 0, 1, 2);      // 左侧图标跨两行
-   het_grid_add_cell(grid, name, 1, 0);       // 标题
-   het_grid_add(grid, value, 1, 1, 2, 1);     // 数值横跨两列
-   
-   het_grid_update(grid);
+   void *het_grid_create(void * pool, widget_page_t *page);
+
+创建网格布局
+
+* ``pool`` 对象池，由平台 UI 运行时提供。
+* ``page`` 所属页面的不透明对象。
+* **返回值** 成功时为组件对象，失败时为 NULL。
+
+.. index:: single: het_grid_set_geometry
+
+.. rst-class:: api-entry
+
+het_grid_set_geometry
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_grid_set_geometry(void *obj, const rect_t rect);
+
+设置网格布局的位置和尺寸
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+* ``rect`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+
+.. index:: single: het_grid_set_padding
+
+.. rst-class:: api-entry
+
+het_grid_set_padding
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_grid_set_padding(void *obj, const het_pad_t padding);
+
+设置网格布局的内边距
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+* ``padding`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+
+.. index:: single: het_grid_set_gap
+
+.. rst-class:: api-entry
+
+het_grid_set_gap
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_grid_set_gap(void *obj, int16_t col_gap, int16_t row_gap);
+
+设置网格布局的行列间距
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+* ``col_gap`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``row_gap`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+
+.. index:: single: het_grid_set_template
+
+.. rst-class:: api-entry
+
+het_grid_set_template
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_grid_set_template(void *obj, uint8_t cols, uint8_t rows);
+
+设置网格模板
+
+* ``obj`` 网格对象
+* ``cols`` 列数
+* ``rows`` 行数
+
+.. index:: single: het_grid_clear
+
+.. rst-class:: api-entry
+
+het_grid_clear
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_grid_clear(void *obj);
+
+清空网格布局
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+
+.. index:: single: het_grid_add
+
+.. rst-class:: api-entry
+
+het_grid_add
+^^^^^^^^^^^^
+
+.. code-block:: c
+
+   bool het_grid_add(
+       void *obj,
+       void *child,
+       uint8_t col,
+       uint8_t row,
+       uint8_t col_span,
+       uint8_t row_span);
+
+向网格中添加子控件并设置其跨越的行列数
+
+* ``obj`` 网格对象
+* ``child`` 子控件对象
+* ``col`` 列索引
+* ``row`` 行索引
+* ``col_span`` 跨越的列数
+* ``row_span`` 跨越的行数
+* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+
+.. index:: single: het_grid_add_cell
+
+.. rst-class:: api-entry
+
+het_grid_add_cell
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   bool het_grid_add_cell(void *obj, void *child, uint8_t col, uint8_t row);
+
+向网格中添加子控件
+
+* ``obj`` 网格对象
+* ``child`` 子控件对象
+* ``col`` 列索引
+* ``row`` 行索引
+* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+
+.. index:: single: het_grid_update
+
+.. rst-class:: api-entry
+
+het_grid_update
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_grid_update(void *obj);
+
+更新网格布局
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。

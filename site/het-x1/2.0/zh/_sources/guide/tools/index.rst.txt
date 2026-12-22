@@ -1,7 +1,7 @@
 工具
 ====
 
-工具章节整理说明书中的开发工具使用方法，并按当前可用、交付中和规划中区分状态。
+按 :doc:`../getting-started/environment` 安装后，在 HET-IDE 中管理工程、设计界面、编译和烧录。
 
 .. toctree::
    :maxdepth: 2

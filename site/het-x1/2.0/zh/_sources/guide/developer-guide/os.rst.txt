@@ -1,63 +1,239 @@
-OS 与任务模型
-==============
+OSAL 线程、队列与定时器
+=======================
 
-概述
-----
+``sdk/include/osal_api/het_api_osal.h`` 汇总公共接口。X1 在 ``sdk/het_os/`` 中适配 RT-Thread 和协作式定时器。等待时间使用毫秒。
 
-软件分层图中的 L3 对应 OS/OSAL。它为 L4 中间件、L5 CBB 和产品应用提供统一的并发与系统资源模型，
-让业务只描述任务和消息，不感知具体 RTOS 的线程控制块、调度器和时钟实现。当前工程的完整 OSAL 端口
-仍在建设中，未实现的后端和配置项标记为 **待开发**。
+共同基础范围包括线程、时间、互斥锁、信号量、队列、软件定时器和堆内存。移植时为每个对象明确创建、使用、停止与回收顺序。文件、目录和条件变量需另外确认目标后端。
 
-线程管理
---------
+线程和定时器
+------------
 
-一个任务对应一个职责清晰的循环：初始化资源、等待事件、处理有限工作量、释放或休眠。线程优先级、栈大小、
-栈检查和看门狗策略由产品统一配置；禁止在高优先级任务中执行无界循环或大块 Flash/网络操作。
+动态线程逻辑优先级为 −7 至 7，数值越大优先级越高，默认 0。普通及递归互斥量、计数信号量、固定长度 FIFO 和动态内存可用。软件定时器共享 4 个槽，回调由 GUI 主循环处理，避免长时间阻塞。
 
-任务通信
---------
+消息队列示例
+------------
 
-任务之间使用队列、事件标志或消息邮箱传递数据，明确消息所有权、长度和超时。中断只投递短消息或索引，
-由任务完成解析、绘制和存储。队列后端、事件组和邮箱的统一 API **待开发**。
-
-软件定时器
-----------
-
-软件定时器适合周期采样、超时重试和 UI 刷新等轻量工作；回调不应阻塞，也不应直接执行大块计算。复杂工作
-应在定时器回调中投递消息，再由专用任务处理。定时器创建、启动、停止和删除接口 **待开发**。
-
-内存管理
---------
-
-任务栈、消息队列和动态对象应在配置阶段估算并保留余量。长期对象使用明确的创建/销毁配对，DMA 缓冲区
-遵循对齐和缓存一致性要求；中断上下文禁止动态分配。片上 SRAM、PSRAM 与代码段规划见 :doc:`memory`。
-
-使用示例
---------
-
-下面示例表示推荐的“中断投递、任务处理”模型；具体函数名随 OSAL 移植包发布后确定。
+下面的单线程自检创建队列、复制一条消息、在 50 ms 内接收并销毁队列。实际多线程使用时，先停止收发并结束所有等待者，再销毁。
 
 .. code-block:: c
 
-   static void uart_isr(void)
+   #include "osal_api/het_os_queue.h"
+
+   het_status_t check_queue(uint32_t *received)
    {
-       uint8_t event = UART_RX_EVENT;
-       osal_queue_send_from_isr(uart_queue, &event, sizeof(event));
+       if (!received) return HET_ERR_COMMON_NULL_PTR;
+       het_os_queue_t q = NULL;
+       uint32_t value = 42;
+       het_status_t rc = het_os_queue_create(sizeof value, 4, &q);
+       if (rc != HET_OK) return rc;
+       rc = het_os_queue_send(q, &value, sizeof value);
+       if (rc == HET_OK)
+           rc = het_os_queue_recv(q, received, sizeof *received, 50);
+       het_status_t end = het_os_queue_destroy(&q);
+       return rc == HET_OK ? end : rc;
    }
 
-   static void uart_task(void *arg)
-   {
-       uint8_t event;
-       for (;;) {
-           if (osal_queue_receive(uart_queue, &event, sizeof(event), OSAL_WAIT_FOREVER))
-               app_handle_uart_event(event);
-       }
-   }
+``het_os_queue_send`` 立即发送，大小必须等于建队时的字节数。指针指向的数据不会被深拷贝。接收等待值为 0（立即）、1 到 ``INT32_MAX`` （有限）或 ``UINT32_MAX`` （永久）。
 
-注意事项
---------
+X1 限制
+-------
 
-* ISR 与普通任务使用不同的发送接口，不能在 ISR 中等待资源。
-* 任务删除前先停止定时器、释放队列和注销回调。
-* 共享数据使用互斥锁或原子操作保护，禁止依赖任务切换时序。
-* OSAL 端口移植、线程 API、队列 API、软件定时器 API 和内存 API：**待开发**。
+下列声明中，静态线程与 IPC 对象、线程 detach 和 yield、定时器 overrun、条件变量、OSAL 文件与目录、实时时钟和阻塞式队列发送等返回 ``HET_ERR_COMMON_NOT_SUPPORTED``。``het_os_queue_send_wait`` 仅支持零等待。板测用例位于 ``sdk/het_os/test/``。
+
+het_os_thread.h
+---------------
+
+.. index:: single: het_os_thread_create
+.. index:: single: het_os_thread_self
+.. index:: single: het_os_thread_exit
+.. index:: single: het_os_thread_join
+.. index:: single: het_os_thread_init
+.. index:: single: het_os_thread_startup
+.. index:: single: het_os_thread_suspend
+.. index:: single: het_os_thread_resume
+.. index:: single: het_os_thread_detach
+.. index:: single: het_os_thread_equal
+.. index:: single: het_os_thread_config_init
+.. index:: single: het_os_thread_config_deinit
+.. index:: single: het_os_thread_config_set_sched
+.. index:: single: het_os_thread_yield
+.. index:: single: het_os_thread_get_stack_free
+.. index:: single: het_os_thread_get_stack_used
+.. index:: single: het_os_thread_get_stack_max_used
+
+.. code-block:: c
+
+   het_status_t het_os_thread_create(
+       const het_os_thread_config_t *config,
+       het_os_thread_entry_t entry,
+       void *arg,
+       het_os_thread_t *out_thread);
+   het_status_t het_os_thread_self(het_os_thread_t *out_thread);
+   void het_os_thread_exit(void);
+   het_status_t het_os_thread_join(het_os_thread_t *thread);
+   het_status_t het_os_thread_init(
+       het_os_thread_storage_t *storage,
+       const het_os_thread_config_t *config,
+       het_os_thread_entry_t entry,
+       void *arg,
+       void *stack_start,
+       size_t stack_bytes,
+       het_os_thread_t *out_thread);
+   het_status_t het_os_thread_startup(het_os_thread_t thread);
+   het_status_t het_os_thread_suspend(het_os_thread_t thread);
+   het_status_t het_os_thread_resume(het_os_thread_t thread);
+   het_status_t het_os_thread_detach(het_os_thread_t *thread);
+   het_status_t het_os_thread_equal(
+       het_os_thread_t lhs,
+       het_os_thread_t rhs,
+       bool *out_equal);
+   het_status_t het_os_thread_config_init(het_os_thread_config_t *config);
+   het_status_t het_os_thread_config_deinit(het_os_thread_config_t *config);
+   het_status_t het_os_thread_config_set_sched(
+       het_os_thread_config_t *config,
+       het_os_sched_policy_t policy,
+       int32_t priority);
+   het_status_t het_os_thread_yield(void);
+   het_status_t het_os_thread_get_stack_free(het_os_thread_t thread, size_t *out_bytes);
+   het_status_t het_os_thread_get_stack_used(het_os_thread_t thread, size_t *out_bytes);
+   het_status_t het_os_thread_get_stack_max_used(
+       het_os_thread_t thread,
+       size_t *out_bytes);
+
+het_os_mutex.h
+--------------
+
+.. index:: single: het_os_mutex_create
+.. index:: single: het_os_mutex_lock
+.. index:: single: het_os_mutex_unlock
+.. index:: single: het_os_mutex_destroy
+.. index:: single: het_os_mutex_init
+.. index:: single: het_os_mutex_create_ex
+
+.. code-block:: c
+
+   het_status_t het_os_mutex_create(het_os_mutex_t *out_mutex);
+   het_status_t het_os_mutex_lock(het_os_mutex_t mutex, uint32_t timeout_ms);
+   het_status_t het_os_mutex_unlock(het_os_mutex_t mutex);
+   het_status_t het_os_mutex_destroy(het_os_mutex_t *mutex);
+   het_status_t het_os_mutex_init(
+       het_os_mutex_storage_t *storage,
+       het_os_mutex_t *out_mutex);
+   het_status_t het_os_mutex_create_ex(
+       const het_os_mutex_config_t *config,
+       het_os_mutex_t *out_mutex);
+
+het_os_sem.h
+------------
+
+.. index:: single: het_os_sem_create
+.. index:: single: het_os_sem_wait
+.. index:: single: het_os_sem_post
+.. index:: single: het_os_sem_destroy
+.. index:: single: het_os_sem_init
+.. index:: single: het_os_sem_get_count
+
+.. code-block:: c
+
+   het_status_t het_os_sem_create(uint32_t initial_count, het_os_sem_t *out_sem);
+   het_status_t het_os_sem_wait(het_os_sem_t sem, uint32_t timeout_ms);
+   het_status_t het_os_sem_post(het_os_sem_t sem);
+   het_status_t het_os_sem_destroy(het_os_sem_t *sem);
+   het_status_t het_os_sem_init(
+       het_os_sem_storage_t *storage,
+       uint32_t initial_count,
+       het_os_sem_t *out_sem);
+   het_status_t het_os_sem_get_count(het_os_sem_t sem, uint32_t *out_count);
+
+het_os_queue.h
+--------------
+
+.. index:: single: het_os_queue_create
+.. index:: single: het_os_queue_send
+.. index:: single: het_os_queue_recv
+.. index:: single: het_os_queue_destroy
+.. index:: single: het_os_queue_init
+.. index:: single: het_os_queue_send_wait
+.. index:: single: het_os_queue_get_info
+
+.. code-block:: c
+
+   het_status_t het_os_queue_create(
+       size_t message_size,
+       uint32_t capacity,
+       het_os_queue_t *out_queue);
+   het_status_t het_os_queue_send(het_os_queue_t queue, const void *message, size_t size);
+   het_status_t het_os_queue_recv(
+       het_os_queue_t queue,
+       void *message,
+       size_t buffer_capacity,
+       uint32_t timeout_ms);
+   het_status_t het_os_queue_destroy(het_os_queue_t *queue);
+   het_status_t het_os_queue_init(
+       het_os_queue_storage_t *storage,
+       void *pool,
+       size_t pool_bytes,
+       size_t message_size,
+       uint32_t capacity,
+       het_os_queue_t *out_queue);
+   het_status_t het_os_queue_send_wait(
+       het_os_queue_t queue,
+       const void *message,
+       size_t size,
+       uint32_t timeout_ms);
+   het_status_t het_os_queue_get_info(het_os_queue_t queue, het_os_queue_info_t *out_info);
+
+het_os_time.h
+-------------
+
+.. index:: single: het_os_sleep_ms
+.. index:: single: het_os_now_ms
+.. index:: single: het_os_clock_get_resolution
+
+.. code-block:: c
+
+   het_status_t het_os_sleep_ms(uint32_t delay_ms);
+   het_status_t het_os_now_ms(uint64_t *out_ms);
+   het_status_t het_os_clock_get_resolution(
+       het_os_clock_t clock,
+       uint64_t *out_resolution_ns);
+
+het_os_timer.h
+--------------
+
+.. index:: single: het_os_timer_create
+.. index:: single: het_os_timer_start
+.. index:: single: het_os_timer_stop
+.. index:: single: het_os_timer_destroy
+.. index:: single: het_os_timer_get_info
+.. index:: single: het_os_timer_get_overrun
+
+.. code-block:: c
+
+   het_status_t het_os_timer_create(
+       het_os_timer_cb_t callback,
+       void *user,
+       het_os_timer_t *out_timer);
+   het_status_t het_os_timer_start(
+       het_os_timer_t timer,
+       uint32_t first_ms,
+       uint32_t period_ms);
+   het_status_t het_os_timer_stop(het_os_timer_t timer);
+   het_status_t het_os_timer_destroy(het_os_timer_t *timer);
+   het_status_t het_os_timer_get_info(het_os_timer_t timer, het_os_timer_info_t *out_info);
+   het_status_t het_os_timer_get_overrun(het_os_timer_t timer, uint32_t *out_overrun);
+
+het_os_memory.h
+---------------
+
+.. index:: single: het_os_malloc
+.. index:: single: het_os_free
+.. index:: single: het_os_calloc
+.. index:: single: het_os_realloc
+
+.. code-block:: c
+
+   void *het_os_malloc(size_t size);
+   void het_os_free(void *ptr);
+   void *het_os_calloc(size_t count, size_t size);
+   void *het_os_realloc(void *ptr, size_t size);

@@ -1,54 +1,12 @@
 OTA 升级
 ========
 
-概述
-----
+日常开发使用 :doc:`../tools/build-download`。远程升级需先确认产品支持的传输方式、分区策略和镜像格式。统一声明见 ``sdk/include/service_api/het_svc_update.h``，X1 蓝牙升级相关实现位于 ``sdk/services/BT/ble/het_ota.c``，两套入口不能直接互换。
 
-说明书定义的 OTA 流程为：无线连接、读取版本、发起升级请求、发送固件包、校验并重启。当前
-接口命名为 ``het_ota_*``，支持固件和资源写入 Flash/SD 卡，并按 A/B 分区或 MCUBOOT SWAP 策略
-完成试运行确认。
+1. 核对板卡、运行分区、固件版本、资源布局和可用空间。
+2. 按产品升级协议传输并校验镜像，保留原可启动分区。
+3. 验证试运行、自检、确认与失败恢复。分别测试中断传输、断电和损坏包，记录日志。
 
-使用流程
---------
+默认模板关闭 ``USB_SD_UPDATE_EN``。具体签名、防回滚、恢复模式和量产流程以产品发布说明为准。
 
-1. 读取当前执行分区和设备版本。
-2. 下载到非活动分区，传输过程中记录偏移、长度和校验状态。
-3. 完成镜像摘要/签名校验，拒绝版本、板型或资源不匹配的包。
-4. 设置临时执行分区并重启试运行。
-5. 新固件启动自检通过后确认分区；失败则保持旧分区可启动。
-
-.. image:: /_static/img/manual/ota-flow.png
-   :alt: Het-X1 OTA 升级流程
-   :class: manual-figure
-   :align: center
-
-示例
-----
-
-.. code-block:: c
-
-   int ota_finish(void)
-   {
-       int part = het_ota_get_current_partition();
-       if (part < 0) return part;
-       if (het_ota_double_check_for_execution() < 0) return HET_FAIL;
-       return het_ota_accept_image();
-   }
-
-注意事项
---------
-
-* 下载中断、断电、空间不足、校验失败和低电量必须可恢复。
-* 当前资料标注不支持版本回滚保护，不能把 A/B 分区确认误认为硬件防回滚。
-* 升级包应绑定芯片/板卡、固件、UI 资源和配置版本。
-* 量产升级器、分区表、签名工具和强制恢复流程 **待开发**。
-
-主要 API
---------
-
-``het_ota_get_current_partition``、``het_ota_register_temp_partition_callback``、
-``het_ota_confirm_update_partition``、``het_ota_accept_image``、
-``het_ota_start_download``、``het_ota_double_check_for_execution``、
-``het_ota_write_flash`` 和 ``het_ota_temp_execute_partition``。
-
-接口签名、参数和返回值见 :doc:`../api/services`。
+图灵 OTA 接收受编译开关控制，成功路径可能自动复位。若后端无法延迟重启，升级前应告知用户并确认允许自动重启。重启后以新版本和启动结果验证升级，不能只依赖复位前的回调。

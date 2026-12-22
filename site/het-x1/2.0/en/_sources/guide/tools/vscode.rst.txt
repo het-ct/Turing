@@ -1,16 +1,54 @@
-VS Code 与插件
-==============
+HET-IDE project management
+==========================
 
-VS Code 用于项目浏览、源码编辑、Git、终端和插件集成。安装流程见
-:doc:`../getting-started/environment`。
+Open HET-IDE from the VS Code Activity Bar or search for HET-IDE in the Command Palette. For installation, see :doc:`../getting-started/environment`.
 
-建议插件
---------
+Choose the template source
+--------------------------
 
-* C/C++：代码导航和基础诊断。
-* PlatformIO IDE：串口终端等辅助能力，不替代工程自身的 Make 构建。
-* PlantUML：维护架构图和流程图。
-* HeT Plugin：项目配置、代码模板和 API 帮助；当前离线安装包与稳定功能范围以交付版本为准。
+In Explorer open **HET开发套件 → 项目管理 → 新建工程**. Use letters, digits and underscores for the project name, for example ``hetX1_blank``. Choose the parent directory and **图灵X1**. Skip this section for an existing project.
 
-说明书中规划的新建 Task、定时器、HAL、CBB、GUI 页面、自动切图、性能监控和自动测试等能力
-尚未全部在仓库形成可验证插件功能，未验证部分均为 **待开发**。
+* **GitLab online**　Fetch the template from the repository. Network connectivity and repository access are required.
+* **Local offline**　Use the snapshot bundled with the installed environment. It may differ from the online revision. Record its origin and version.
+
+Select ``blank`` and keep the template display settings for this example. Available templates depend on the release and permissions.
+
+.. figure:: /_static/img/het-new-project.png
+   :alt: Select the platform, template source and project.
+   :align: center
+   :class: manual-figure
+
+   Select the platform, template source and project.
+
+Open or create a project
+------------------------
+
+1. Choose **Open project** in the workbench and select the root or ``het-project.json``. For a new project, choose **New project**, HET-X1 and the available blank template, then select a fresh directory.
+2. Confirm ``platform`` is ``het-x1``. The supplied ``blank`` template uses 480 × 272, 24-bit color and 0° rotation. Review :doc:`../developer-guide/board-config` when changing panels.
+3. Build the current project. Check the log for the first error or ``BUILD SUCCESS: application``. Verify ``dist/application/app.dcf`` and continue to :doc:`build-download`.
+
+Include a new source file
+-------------------------
+
+The default lists are ``APP_SOURCES`` and ``APP_INCLUDE_DIRS`` in ``application/application.mk``. For a new file at ``application/src/features/func_example.c``, add this line.
+
+.. code-block:: make
+
+   APP_SOURCES += $(APP_DIR)/src/features/func_example.c
+
+If using the extension, configure the source list and include directories there. Review additions, exclusions and include overrides in ``application/config/build/user.mk``. Inspect the evaluated list without generating resources.
+
+.. code-block:: powershell
+
+   make PROJECT=application het-ide-build-inputs | Select-String "HET_SOURCE=|HET_INCLUDE="
+
+Look for the file in ``HET_SOURCE`` and its include paths in ``HET_INCLUDE``. See :doc:`gui-tools` for generated UI files and :doc:`../api/cbb` for component lists.
+
+If a file is missing, rescan before selecting it. Restoring defaults resets the template list, so record custom selections first. Change selections in the extension to regenerate ``user.mk``.
+
+.. figure:: /_static/img/het-build-inputs.png
+   :alt: X1 source selection, include directories and generated user.mk.
+   :align: center
+   :class: manual-figure
+
+   X1 source selection, include directories and generated user.mk.

@@ -4,7 +4,7 @@
 概述
 ----
 
-Het-X1 集成 LDO、锂电充电管理和 NVDC，工程还提供 ``platform/bsp/bsp_sleep.c``、
+Het-X1 集成 LDO、锂电充电管理和 NVDC，工程还提供 ``sdk/vendor/sdk/vendor/platform/bsp/bsp_sleep.c``、
 ``bsp_charge.c`` 等板级实现。低功耗必须联合处理时钟、显示、触摸、无线、存储和唤醒源。
 
 配置项

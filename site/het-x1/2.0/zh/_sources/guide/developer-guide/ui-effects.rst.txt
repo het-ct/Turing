@@ -51,4 +51,4 @@ ListView、DiskView、RotaryView、HoneycombView 的主要事件接口分别为
 主要 API
 --------
 
-物理、旋转和组件特效头文件位于 ``platform/middlewares/gui``；完整稳定 API 清单 **待开发**。
+物理、旋转和组件特效头文件位于 ``sdk/middlewares/het_gui``；完整稳定 API 清单 **待开发**。

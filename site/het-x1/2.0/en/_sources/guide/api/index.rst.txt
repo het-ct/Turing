@@ -1,12 +1,17 @@
-API 参考
-========
+API Reference
+=============
 
-本章仅给出 ``het`` 前缀公开接口的函数签名、参数、返回值、事件和调用约束，不重复开发者指南的
-架构、业务流程和场景化示例。``bsp_*``、第三方库、芯片内部实现和无 ``het`` 前缀的兼容接口不在
-本 API 手册范围内。
+图灵 and 智灵 share C declarations under ``sdk/include/``. The implementation notes here apply to X1. Verify platform libraries and device mappings when porting to 智灵.
 
-目录
-----
+The shared HAL scope covers **ADC, UART, IIC, SPI, GPIO and PWM**. This guide documents DAC, LCD, QDEC and timers as X1 extensions. Check configuration structures, board instances, timeouts and return values on each platform.
+
+* **Common** — ``common_api/het_types.h`` and ``common_api/het_err.h`` define status types and :doc:`../reference/errror`.
+* **HAL** — ``hal_api/het_api_hal.h`` controls peripherals by instance. Include the DAC and QDEC headers separately.
+* **OSAL** — ``osal_api/het_api_osal.h`` covers threads, synchronization, time and memory. See :doc:`../developer-guide/os`.
+* **Service** — ``service_api/het_api_service.h`` uses logical targets, snapshots and request handles. See :doc:`services`.
+* **UI** — ``ui_api/het_api_ui.h`` defines widgets, layouts and events. See :doc:`ui`.
+
+This reference uses SDK ``2c74758`` and API revision ``a1cc124``. A declaration requires a matching implementation at link time. Review ``sdk/sdk.mk``, feature switches and board resources before enabling a capability.
 
 .. toctree::
    :maxdepth: 2

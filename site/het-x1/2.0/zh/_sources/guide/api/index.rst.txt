@@ -1,12 +1,17 @@
-API 参考
+API接口
 ========
 
-本章仅给出 ``het`` 前缀公开接口的函数签名、参数、返回值、事件和调用约束，不重复开发者指南的
-架构、业务流程和场景化示例。``bsp_*``、第三方库、芯片内部实现和无 ``het`` 前缀的兼容接口不在
-本 API 手册范围内。
+图灵、智灵共用同一套 C 接口声明。下列路径相对 ``sdk/include/``。本页按图灵 X1 的实现说明可用范围，移植到智灵时需核对对应平台库和设备映射。
 
-目录
-----
+跨平台 HAL 统一范围为 **ADC、UART、IIC、SPI、GPIO、PWM** 六类。DAC、LCD、QDEC 和 Timer 在本手册中按 X1 扩展说明。跨平台复用时还要核对配置结构、板级实例、超时和返回值。
+
+* **Common** — ``common_api/het_types.h``、``common_api/het_err.h``。状态和 :doc:`../reference/errror`。
+* **HAL** — ``hal_api/het_api_hal.h``。按实例控制外设，DAC 与 QDEC 需单独包含对应头文件。
+* **OSAL** — ``osal_api/het_api_osal.h``。管理线程、同步、时间和内存，见 :doc:`../developer-guide/os`。
+* **Service** — ``service_api/het_api_service.h``。使用逻辑目标、快照和请求句柄，见 :doc:`services`。
+* **UI** — ``ui_api/het_api_ui.h``。定义组件、布局和事件，见 :doc:`ui`。
+
+本文对应 SDK ``2c74758`` 与接口子模块 ``a1cc124``。头文件提供声明，链接时还需要所选平台实现。检查 ``sdk/sdk.mk``、产品开关和板级资源后再启用功能。
 
 .. toctree::
    :maxdepth: 2

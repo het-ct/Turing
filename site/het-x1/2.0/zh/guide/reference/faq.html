@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -23,17 +23,17 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="版本、下载与交付物" href="release-delivery.html" />
-    <link rel="prev" title="演示案例" href="cases.html" /> 
+    <link rel="prev" title="演示案例" href="cases.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -51,7 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">硬件平台</a></li>
@@ -59,11 +59,11 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">支持与参考</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="cases.html">演示案例</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">FAQ</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#make">编译器或 make 找不到</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#app-dcf">编译成功但没有 app.dcf</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id1">下载器找不到串口</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id2">外设初始化失败</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id3">显示正常但触摸无响应</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#het-ide">HET-IDE 找不到工具链</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1">找不到头文件或链接符号</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dcf">构建后没有新的 DCF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">无法烧录或运行旧固件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">外设初始化或触摸失败</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id4">升级后无法启动</a></li>
 </ul>
 </li>
@@ -95,42 +95,36 @@
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../en/guide/reference/faq.html">English</option><option value="../../../zh/guide/reference/faq.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="faq">
 <h1>FAQ<a class="headerlink" href="#faq" title="Link to this heading"></a></h1>
-<section id="make">
-<h2>编译器或 make 找不到<a class="headerlink" href="#make" title="Link to this heading"></a></h2>
-<p>在新终端运行工具链版本命令、<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">--version</span></code> 和 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">--version</span></code>。检查 <code class="docutils literal notranslate"><span class="pre">PATH</span></code> 后重新
-打开终端，详细步骤见 <a class="reference internal" href="../getting-started/environment.html"><span class="doc">环境搭建</span></a>。</p>
-</section>
-<section id="app-dcf">
-<h2>编译成功但没有 app.dcf<a class="headerlink" href="#app-dcf" title="Link to this heading"></a></h2>
-<p>确认位于目标工程目录并检查第一条编译错误。正常输出为
-<code class="docutils literal notranslate"><span class="pre">projects/&lt;project&gt;/Output/bin/app.dcf</span></code>。重新执行 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">gen-srclist.py</span></code>，核对功能开关和
-<code class="docutils literal notranslate"><span class="pre">inclist.mk</span></code>。</p>
+<section id="het-ide">
+<h2>HET-IDE 找不到工具链<a class="headerlink" href="#het-ide" title="Link to this heading"></a></h2>
+<p>运行本地环境检查。核对 <code class="docutils literal notranslate"><span class="pre">hetIde.environmentPath</span></code> 指向安装根目录，修改后重启 VS Code。独立终端还需检查 <code class="docutils literal notranslate"><span class="pre">PATH</span></code>，见 <a class="reference internal" href="../getting-started/environment.html"><span class="doc">HET-IDE 安装与环境检查</span></a>。</p>
 </section>
 <section id="id1">
-<h2>下载器找不到串口<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>关闭串口助手，重新插拔开发板，在设备管理器确认驱动和 COM 口。具体驱动型号和下载参数
-<strong>待开发</strong>。</p>
+<h2>找不到头文件或链接符号<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>先检查 <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">submodule</span> <span class="pre">status</span></code> 和 <code class="docutils literal notranslate"><span class="pre">sdk/include</span></code>。若能编译但链接失败，核对 <code class="docutils literal notranslate"><span class="pre">sdk/sdk.mk</span></code> 中的平台实现和产品开关。新增文件通过 <a class="reference internal" href="../tools/vscode.html"><span class="doc">HET-IDE 工程管理</span></a> 检查最终清单。</p>
+</section>
+<section id="dcf">
+<h2>构建后没有新的 DCF<a class="headerlink" href="#dcf" title="Link to this heading"></a></h2>
+<p>确认在根目录执行完整构建，检查第一条打包错误、<code class="docutils literal notranslate"><span class="pre">riscv32-elf-xmaker</span></code> 和 <code class="docutils literal notranslate"><span class="pre">dist/application/app.dcf</span></code> 的时间戳。仅执行 <code class="docutils literal notranslate"><span class="pre">link</span></code> 不更新 DCF。</p>
 </section>
 <section id="id2">
-<h2>外设初始化失败<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>记录返回值、外设实例、管脚复用、时钟、电源、地址和初始化顺序。先运行 <a class="reference internal" href="../examples/index.html"><span class="doc">示例</span></a>
-中的最小示例，再接入 BSP 和业务。</p>
+<h2>无法烧录或运行旧固件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>关闭串口监视器后重新选择端口，检查下载模式、板型和配套 Settings。按 <a class="reference internal" href="../tools/build-download.html"><span class="doc">编译、下载与调试</span></a> 记录 DCF 校验值和启动日志。</p>
 </section>
 <section id="id3">
-<h2>显示正常但触摸无响应<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>分别验证触摸电源、复位、中断、IIC 地址和原始坐标，确认显示与触摸没有复用冲突；屏幕旋转后
-同步检查坐标转换。</p>
+<h2>外设初始化或触摸失败<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>记录 <a class="reference internal" href="errror.html"><span class="doc">统一错误码</span></a>、实例编号和节点状态，对照 <a class="reference internal" href="../developer-guide/board-config.html"><span class="doc">板级配置 config.h</span></a> 检查复用。触摸异常时检查电源、复位、中断、IIC 地址和坐标旋转。</p>
 </section>
 <section id="id4">
 <h2>升级后无法启动<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>保留升级日志，核对目标分区、固件完整性、签名、板卡版本和镜像确认状态。停止重复覆盖可启动
-分区，按 <a class="reference internal" href="../developer-guide/ota.html"><span class="doc">OTA 升级</span></a> 的异常路径恢复。量产强制恢复流程 <strong>待开发</strong>。</p>
+<p>保留升级日志，核对板卡、分区和镜像校验，停止覆盖可启动分区。按 <a class="reference internal" href="../developer-guide/ota.html"><span class="doc">OTA 升级</span></a> 和产品恢复说明处理。</p>
 </section>
 </section>
 
@@ -146,14 +140,14 @@
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -164,7 +158,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

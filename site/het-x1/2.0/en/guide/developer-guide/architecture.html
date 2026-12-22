@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
@@ -22,17 +22,17 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="System security" href="security.html" />
-    <link rel="prev" title="Developer Guide" href="index.html" /> 
+    <link rel="prev" title="Developer Guide" href="index.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK Development Manual
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -45,39 +45,38 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Document directory</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">Quick start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Guide</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Software architecture and layering</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id2">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id3">Hierarchical responsibilities</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id4">Boundaries and principles of responsibilities</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#osal">OSAL boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#six-layers-and-their-responsibilities">Six layers and their responsibilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#migrate-an-existing-application">Migrate an existing application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#declarations-and-implementations">Declarations and implementations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="security.html">System security</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board-config.html">Board level configuration config.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board-config.html">Board configuration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="memory.html">Memory and storage management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hal.html">HAL peripherals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="drivers.html">Drivers and BSP</a></li>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html">middleware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="middleware.html">Middleware</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB capability components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui-widgets.html">UI controls</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui-effects.html">UI special effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="os.html">OS and task model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="os.html">OSAL threads, queues and timers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="power-management.html">Low power consumption and power management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ota.html">OTA upgrade</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB capability components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI components</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Example</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demonstration project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demo projects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">Hardware platform</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">tool</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Support and Reference</a></li>
 </ul>
 
@@ -100,35 +99,43 @@
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">Switch language</span><select aria-label="Switch language"><option value="../../../en/guide/developer-guide/architecture.html" selected>English</option><option value="../../../zh/guide/developer-guide/architecture.html">简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="id1">
-<h1>Software architecture and layering<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<section id="id2">
-<h2>Overview<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>Het-X1 uses a bottom-up layered design. Each layer only relies on the stable capabilities provided by the next layer. The upper layer uses the lower layer through interfaces and callbacks to prevent business code from directly accessing registers, chip startup code or specific device drivers. In this way, when the package, display device or RTOS is replaced, only the adaptation layer can be adjusted without rewriting the product business.</p>
-<img alt="Het-X1 software layered architecture" class="manual-figure align-center" src="../../_images/%E8%BD%AF%E4%BB%B6%E5%88%86%E5%B1%82%E6%9E%B6%E6%9E%84.png" />
-</section>
-<section id="id3">
-<h2>Hierarchical responsibilities<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+
+  <section id="software-architecture-and-layering">
+<h1>Software architecture and layering<a class="headerlink" href="#software-architecture-and-layering" title="Link to this heading"></a></h1>
+<p>图灵 and 智灵 share the declarations in <code class="docutils literal notranslate"><span class="pre">sdk/include</span></code>. Applications select a logical device or service. The platform supplies the implementation and the board defines available resources. Pin the API revision before validating each target.</p>
+<section id="six-layers-and-their-responsibilities">
+<h2>Six layers and their responsibilities<a class="headerlink" href="#six-layers-and-their-responsibilities" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><strong>L1 Chip and SoC</strong>: Provides hardware resources such as CPU, storage, clock, interrupts and on-chip controller.</p></li>
-<li><p><strong>L2 peripheral HAL/BSP</strong>: Abstract GPIO, UART, IIC, SPI, LCD, timer and other hardware into a unified interface, and complete board-level pin, power and clock adaptation.</p></li>
-<li><p><strong>L3 OS/OSAL</strong>: Provides system services such as thread management, task communication, software timers, memory and critical sections, and isolates specific operating systems.</p></li>
-<li><p><strong>L4 middleware</strong>: Provides general capabilities such as GUI, file system, database, protocol stack, and sensor framework.</p></li>
-<li><p><strong>L5 CBB capability component</strong>: Encapsulates audio, Bluetooth, algorithms, logs, secure storage and other capabilities into composable modules.</p></li>
-<li><p><strong>L6 product application</strong>: complete the page, business state machine, device strategy and product configuration, without directly operating the underlying registers.</p></li>
+<li><p><strong>L6 application and L5 business logic</strong>　The application handles interaction. Category components own product workflows, state machines and policies.</p></li>
+<li><p><strong>L4 shared components</strong>　Capability services expose queries, actions and events. Basic components provide storage or logging. Simple reads and writes can use direct calls.</p></li>
+<li><p><strong>L3 hardware adaptation</strong>　HAL, BSP and adapters map pins, buses, drivers and devices.</p></li>
+<li><p><strong>L2 system adaptation and L1 hardware</strong>　OSAL defines common concurrency, time and memory behavior. Hardware includes the chip, modules and peripherals.</p></li>
+</ul>
+<p>The layers describe responsibilities. Startup order depends on actual dependencies. Applications may use basic components directly and services may call adapters directly.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../_static/img/het-software-layers.png"><img alt="Shared software layers and typical dependencies across platforms." class="manual-figure" src="../../_static/img/het-software-layers.png" /></a>
+<figcaption>
+<p><span class="caption-text">Shared software layers and typical dependencies across platforms.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="migrate-an-existing-application">
+<h2>Migrate an existing application<a class="headerlink" href="#migrate-an-existing-application" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">projects/&lt;name&gt;/</span></code> → <code class="docutils literal notranslate"><span class="pre">application/</span></code>. Start at <code class="docutils literal notranslate"><span class="pre">application/src/main.c</span></code>. Under the application directory, put features in <code class="docutils literal notranslate"><span class="pre">src/features/</span></code> and application services in <code class="docutils literal notranslate"><span class="pre">src/services/</span></code>.</p></li>
+<li><p>Move board macros to <code class="docutils literal notranslate"><span class="pre">application/config/app/config.h</span></code> and fixed wiring to <code class="docutils literal notranslate"><span class="pre">application/config/app/board/het_board_devices.c</span></code>. See <a class="reference internal" href="board-config.html"><span class="doc">Board configuration</span></a>.</p></li>
+<li><p>List business sources in <code class="docutils literal notranslate"><span class="pre">application/application.mk</span></code>. The root <code class="docutils literal notranslate"><span class="pre">makefile</span></code> combines them with <code class="docutils literal notranslate"><span class="pre">sdk/sdk.mk</span></code> and optional IDE settings. Verify the result in <a class="reference internal" href="../tools/vscode.html"><span class="doc">HET-IDE project management</span></a>.</p></li>
+<li><p>Keep design sources, generated code and event handlers separate as shown in <a class="reference internal" href="../tools/gui-tools.html"><span class="doc">HET-IDE UI design and simulation</span></a>. Collect the package and debug ELF from <code class="docutils literal notranslate"><span class="pre">dist/application/</span></code>.</p></li>
 </ul>
 </section>
-<section id="id4">
-<h2>Boundaries and principles of responsibilities<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>The dependency direction is always L6 → L5 → L4 → L3 → L2 → L1. Cross-layer access should be completed through public header files, configuration items, or registered callbacks. Modules at the same level remain independent, and the creator explicitly manages resource ownership and lifecycles. Interrupt handlers only clear status and deliver sampling events; time-consuming processing belongs in tasks or main loops. For storage partition and code segment planning, see <a class="reference internal" href="memory.html"><span class="doc">Memory and storage management</span></a>; for board selection, see <a class="reference internal" href="board-config.html"><span class="doc">Board level configuration config.h</span></a>.</p>
-</section>
-<section id="osal">
-<h2>OSAL boundaries<a class="headerlink" href="#osal" title="Link to this heading"></a></h2>
-<p>OSAL provides the upper layer with threads, queues, mutexes, software timers, heap allocation and critical section interfaces that are independent of the operating system; the lower layer is responsible for adapting specific schedulers, system beats, interrupts and memory implementations. The current repository does not yet provide a complete and unified OSAL porting package. The missing thread scheduler, queue backend and port adaptation are marked as <strong>to be developed</strong>. Applications must not bypass OSAL and directly rely on a certain RTOS native type.</p>
+<section id="declarations-and-implementations">
+<h2>Declarations and implementations<a class="headerlink" href="#declarations-and-implementations" title="Link to this heading"></a></h2>
+<p>For brightness preferences, use the display service in <a class="reference internal" href="../api/services.html"><span class="doc">Unified service API</span></a>. The X1 service manages persistence and policy. The panel driver controls output. For wiring and refresh diagnostics, see <a class="reference internal" href="../api/peripherals/lcd.html"><span class="doc">LCD display controller (het_lcd.h)</span></a>.</p>
+<p>Hardware adapters live in <code class="docutils literal notranslate"><span class="pre">sdk/hal/soc/het_x1/</span></code>, OS adapters in <code class="docutils literal notranslate"><span class="pre">sdk/het_os/</span></code>, services in <code class="docutils literal notranslate"><span class="pre">sdk/services/</span></code> and the vendor BSP in <code class="docutils literal notranslate"><span class="pre">sdk/vendor/platform/bsp/</span></code>. Use the public headers listed in <a class="reference internal" href="../api/index.html"><span class="doc">API Reference</span></a> to keep vendor types out of application code.</p>
 </section>
 </section>
 
@@ -144,14 +151,14 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright .
-      <span class="lastupdated">Last updated on 2026-09-18.
+      <span class="lastupdated">Last updated on 2026-12-22.
       </span></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -162,7 +169,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

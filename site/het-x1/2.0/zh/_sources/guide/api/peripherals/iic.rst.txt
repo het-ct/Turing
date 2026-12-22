@@ -1,47 +1,138 @@
 IIC 总线（het_iic.h）
 =====================
 
-源文件：``platform/hal/api/het_iic.h``
+``sdk/include/hal_api/het_iic.h``
 
-概述
-----
+``het_iic_config_t`` 以 ``id`` 选择板级节点。寄存器地址宽度为 1 或 2 字节。示例见 :doc:`../../examples/hal-iic`。
 
-Het-X1 提供 3 组 IIC 控制器，支持主机/从机模式，SCL/SDA 可映射到多组 GPIO，适合连接传感器、EEPROM 和触摸控制器。
-
-用法
-----
-
-通过板级配置确定控制器、引脚和速率。初始化后按设备地址、寄存器地址和地址宽度执行读写，结束时反初始化。
-
-典型流程
---------
-
-#. 获取默认配置或准备板级配置。
-#. 初始化外设并检查返回值。
-#. 执行读写、控制或回调注册操作。
-#. 停止异步来源并反初始化外设。
-
-示例
-----
+X1 状态接口成功返回 ``HET_OK`` （0）。默认配置函数返回配置结构。
 
 .. code-block:: c
 
+   #include "het_err.h"
    #include "het_iic.h"
 
-   int iic_read_register(het_iic_id_t id, uint8_t addr,
-                         uint16_t reg, uint8_t *data, uint16_t len)
+   int read_product_id(uint8_t id[4])
    {
-       het_iic_handle_t iic = het_iic_def_cfg();
-       int ret = het_iic_init(&iic);
-       if (ret != HET_OK) return ret;
-       ret = het_iic_read(id, addr, reg, 1, data, len);
-       het_iic_deinit(id);
-       return ret;
+       het_iic_config_t cfg = het_iic_def_cfg();
+       cfg.id = HET_IIC_ID_1;
+       int rc = het_iic_init(&cfg);
+       if (rc != HET_OK) return rc;
+       rc = het_iic_read(cfg.id, 0x14, 0x8140, 2, id, 4);
+       int end = het_iic_deinit(cfg.id);
+       return rc == HET_OK ? end : rc;
    }
 
-API 介绍
+配置结构
 --------
 
-.. doxygenfile:: het_iic.h
-   :project: bt8790
-   :sections: func
+
+
+.. code-block:: c
+
+   typedef struct __het_iic_handle
+   {
+       het_iic_id_t id;
+   } het_iic_config_t;
+
+函数声明与参数
+--------------
+
+.. index:: single: het_iic_init
+
+.. rst-class:: api-entry
+
+het_iic_init
+^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_iic_init(het_iic_config_t *p_iic);
+
+iic 配置
+
+* ``p_iic`` iic 配置句柄
+* **返回值** HET_OK : 操作成功
+
+.. index:: single: het_iic_deinit
+
+.. rst-class:: api-entry
+
+het_iic_deinit
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_iic_deinit(het_iic_id_t iic_id);
+
+iic 复位
+
+* ``iic_id`` iic ID号
+* **返回值** HET_OK : 操作成功
+
+.. index:: single: het_iic_write
+
+.. rst-class:: api-entry
+
+het_iic_write
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_iic_write(
+       het_iic_id_t id,
+       uint8_t dev_addr,
+       uint16_t reg,
+       uint8_t reg_size,
+       uint8_t *p_data,
+       uint16_t len);
+
+iic 写数据
+
+* ``id`` iic ID号
+* ``dev_addr`` 设备地址
+* ``reg`` 寄存器地址
+* ``reg_size`` 寄存器地址大小，1字节或2字节
+* ``p_data`` 数据指针
+* ``len`` 数据长度
+* **返回值** HET_OK 表示成功，其他值表示失败。
+
+.. index:: single: het_iic_read
+
+.. rst-class:: api-entry
+
+het_iic_read
+^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_iic_read(
+       het_iic_id_t id,
+       uint8_t dev_addr,
+       uint16_t reg,
+       uint8_t reg_size,
+       uint8_t *p_data,
+       uint16_t len);
+
+iic 读取数据
+
+* ``id`` iic ID号
+* ``dev_addr`` 设备地址
+* ``reg`` 寄存器地址
+* ``reg_size`` 寄存器地址大小，1字节或2字节
+* ``p_data`` 数据指针
+* ``len`` 数据长度
+* **返回值** HET_OK : 操作成功
+
+.. index:: single: het_iic_def_cfg
+
+.. rst-class:: api-entry
+
+het_iic_def_cfg
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_iic_config_t het_iic_def_cfg(void);
+
+获取 I2C 默认配置

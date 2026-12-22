@@ -1,16 +1,54 @@
-VS Code 与插件
-==============
+HET-IDE 工程管理
+================
 
-VS Code 用于项目浏览、源码编辑、Git、终端和插件集成。安装流程见
-:doc:`../getting-started/environment`。
+在 VS Code 活动栏打开 HET-IDE，也可以从命令面板搜索 HET-IDE 命令。首次使用见 :doc:`../getting-started/environment`。
 
-建议插件
---------
+选择模板来源
+------------
 
-* C/C++：代码导航和基础诊断。
-* PlatformIO IDE：串口终端等辅助能力，不替代工程自身的 Make 构建。
-* PlantUML：维护架构图和流程图。
-* HeT Plugin：项目配置、代码模板和 API 帮助；当前离线安装包与稳定功能范围以交付版本为准。
+展开资源管理器中的 **HET开发套件 → 项目管理 → 新建工程** 。工程名只使用字母、数字和下划线，例如 ``hetX1_blank``。选择保存目录和 **图灵X1** ，再选择模板来源。已有工程可直接跳至下一节。
 
-说明书中规划的新建 Task、定时器、HAL、CBB、GUI 页面、自动切图、性能监控和自动测试等能力
-尚未全部在仓库形成可验证插件功能，未验证部分均为 **待开发**。
+* **GitLab 在线**　从代码仓库拉取模板，需要网络连接和相应仓库的读取权限。
+* **本地离线**　使用安装环境随附的模板快照。它可能与在线模板的提交不同，排查问题时记录来源和版本。
+
+本例选择 ``blank`` 空白工程，显示配置先沿用模板。可用模板以实际交付版本和访问权限为准。
+
+.. figure:: /_static/img/het-new-project.png
+   :alt: 新建应用工程时依次选择平台、模板来源和工程。
+   :align: center
+   :class: manual-figure
+
+   新建应用工程时依次选择平台、模板来源和工程。
+
+打开或新建工程
+--------------
+
+1. 在工作台选择 **打开工程** ，定位到仓库根目录或 ``het-project.json``。若从模板开始，选择 **新建工程** ，选择 HET-X1 和可用的空白模板，指定新的工程目录。
+2. 确认 ``platform`` 为 ``het-x1``。随 SDK 提供的 ``blank`` 模板配置为 480 × 272、24 位色深、旋转 0°。更换屏幕时同步核对 :doc:`../developer-guide/board-config`。
+3. 执行 **构建当前工程** ，在日志中查看第一条错误或 ``BUILD SUCCESS: application``。确认生成 ``dist/application/app.dcf``，然后按 :doc:`build-download` 烧录。
+
+把新文件加入编译
+----------------
+
+应用默认使用 ``application/application.mk`` 的 ``APP_SOURCES`` 和 ``APP_INCLUDE_DIRS``。例如新增 ``application/src/features/func_example.c`` 时，在清单中加入下行。
+
+.. code-block:: make
+
+   APP_SOURCES += $(APP_DIR)/src/features/func_example.c
+
+使用插件管理时，在 **配置编译清单** 勾选文件，在 **配置包含目录** 核对头文件搜索顺序。检查 ``application/config/build/user.mk`` 的增删项和目录覆盖。使用下面的只读命令检查最终清单，无需执行资源生成。
+
+.. code-block:: powershell
+
+   make PROJECT=application het-ide-build-inputs | Select-String "HET_SOURCE=|HET_INCLUDE="
+
+新文件应出现在 ``HET_SOURCE`` 行，所需头文件目录应出现在 ``HET_INCLUDE`` 行。UI 生成文件见 :doc:`gui-tools`，组件清单见 :doc:`../api/cbb`。
+
+新增文件未显示时，先选择 **重新扫描** ，再勾选文件。**恢复默认** 会恢复模板清单，执行前先记录已有自定义项。``user.mk`` 由扩展生成，请在界面中修改选择。
+
+.. figure:: /_static/img/het-build-inputs.png
+   :alt: 图灵工程中的编译清单、包含目录和自动生成的 user.mk。
+   :align: center
+   :class: manual-figure
+
+   图灵工程中的编译清单、包含目录和自动生成的 user.mk。

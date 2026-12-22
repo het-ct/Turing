@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -23,17 +23,17 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="中间件" href="middleware.html" />
-    <link rel="prev" title="HAL 外设" href="hal.html" /> 
+    <link rel="prev" title="HAL 外设" href="hal.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -57,26 +57,21 @@
 <li class="toctree-l2"><a class="reference internal" href="memory.html">内存与存储管理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hal.html">HAL 外设</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">驱动与 BSP</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id1">概述</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id2">接入流程</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id3">现有驱动</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id4">驱动使用要点</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id5">示例</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#api">主要 API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1">验证步骤</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="middleware.html">中间件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB 能力组件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui-widgets.html">UI 控件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui-effects.html">UI 特效</a></li>
-<li class="toctree-l2"><a class="reference internal" href="os.html">OS 与任务模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="os.html">OSAL 线程、队列与定时器</a></li>
 <li class="toctree-l2"><a class="reference internal" href="power-management.html">低功耗与电源管理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ota.html">OTA 升级</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB 能力组件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI 组件</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">硬件平台</a></li>
@@ -103,60 +98,22 @@
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../en/guide/developer-guide/drivers.html">English</option><option value="../../../zh/guide/developer-guide/drivers.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="bsp">
 <h1>驱动与 BSP<a class="headerlink" href="#bsp" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">application/config/app/board/het_board_devices.c</span></code> 保存接线与设备属性。<code class="docutils literal notranslate"><span class="pre">application/src/main.c</span></code> 调用 <code class="docutils literal notranslate"><span class="pre">het_board_init()</span></code> 注册节点。<code class="docutils literal notranslate"><span class="pre">sdk/vendor/platform/bsp/</span></code> 提供厂商板级实现。</p>
 <section id="id1">
-<h2>概述<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">platform/bsp</span></code> 把 HAL 映射为可直接使用的板载器件能力，包括显示、触摸、摄像头、音频、
-传感器、Flash、按键、充电、USB 和网络。驱动必须隔离器件差异，不把产品业务写入总线层。</p>
-</section>
-<section id="id2">
-<h2>接入流程<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<h2>验证步骤<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <ol class="arabic simple">
-<li><p>确认器件电源、复位、总线、地址和中断连接。</p></li>
-<li><p>先用 HAL 验证总线读写，再接入器件初始化表。</p></li>
-<li><p>在 BSP 中实现 <code class="docutils literal notranslate"><span class="pre">init/read/write/deinit</span></code> 或现有模块约定的接口。</p></li>
-<li><p>将器件型号和管脚选择放入 <code class="docutils literal notranslate"><span class="pre">config.h</span></code>。</p></li>
-<li><p>验证冷启动、热复位、总线异常、低功耗恢复和长时间运行。</p></li>
+<li><p>核对电源、复位、总线、地址和中断，按 <a class="reference internal" href="board-config.html"><span class="doc">板级配置 config.h</span></a> 注册实例后先验证基本读写。</p></li>
+<li><p>显示与触摸分别检查 <code class="docutils literal notranslate"><span class="pre">sdk/middlewares/het_gui/tft/</span></code>、<code class="docutils literal notranslate"><span class="pre">sdk/middlewares/het_gui/ctp/</span></code>。先验证屏幕时序，再验证触摸方向。</p></li>
+<li><p>摄像头和传感器分别核对 BSP 下的 <code class="docutils literal notranslate"><span class="pre">bsp_image_sensor/</span></code> 与 <code class="docutils literal notranslate"><span class="pre">bsp_sensor/</span></code>。读取器件 ID 后再采样，按时归还 DMA 缓冲区。</p></li>
+<li><p>验证冷启动、热复位、断连和唤醒。向业务层暴露 <a class="reference internal" href="../api/index.html"><span class="doc">API接口</span></a> 中的公开类型。</p></li>
 </ol>
-</section>
-<section id="id3">
-<h2>现有驱动<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>显示和触摸驱动位于 <code class="docutils literal notranslate"><span class="pre">platform/middlewares/gui/tft</span></code> 与 <code class="docutils literal notranslate"><span class="pre">platform/middlewares/gui/ctp</span></code>；摄像头
-适配位于 <code class="docutils literal notranslate"><span class="pre">platform/bsp/bsp_image_sensor</span></code>；传感器驱动位于 <code class="docutils literal notranslate"><span class="pre">platform/bsp/bsp_sensor</span></code>。</p>
-</section>
-<section id="id4">
-<h2>驱动使用要点<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>显示：先上电/复位，再配置总线和窗口，最后开启背光与刷新。</p></li>
-<li><p>触摸：先确认 IIC 地址、INT/RST，再处理坐标方向和屏幕旋转。</p></li>
-<li><p>摄像头：配置时钟、帧格式和缓冲区，帧处理完成后及时归还 DMA 缓冲。</p></li>
-<li><p>音频：设置采样率、增益和输入输出通道，播放循环中调用处理函数。</p></li>
-<li><p>传感器：先探测设备 ID，再执行校准和周期读取，异常时释放总线。</p></li>
-</ul>
-<p>公共 <code class="docutils literal notranslate"><span class="pre">het</span></code> API 见 <a class="reference internal" href="../api/index.html"><span class="doc">API 参考</span></a>；BSP 的器件专用 <code class="docutils literal notranslate"><span class="pre">bsp_*</span></code> 接口只作为实现细节参考，
-不在 API 参考范围内。</p>
-</section>
-<section id="id5">
-<h2>示例<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">sensor_probe</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="cm">/* 先验证总线，再进入器件初始化，避免吞掉 NACK。 */</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bsp_i2c_init</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">bsp_sensor_init</span><span class="p">();</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</section>
-<section id="api">
-<h2>主要 API<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
-<p>BSP 尚未形成统一公开 API 清单，当前以各 <code class="docutils literal notranslate"><span class="pre">bsp_*.h</span></code> 为准；稳定的公共头文件、错误模型和
-线程安全说明 <strong>待开发</strong>。</p>
 </section>
 </section>
 
@@ -172,14 +129,14 @@
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -190,7 +147,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

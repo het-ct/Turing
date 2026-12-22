@@ -23,7 +23,7 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="OTA 升级" href="ota.html" />
-    <link rel="prev" title="OS 与任务模型" href="os.html" /> 
+    <link rel="prev" title="OSAL 线程、队列与定时器" href="os.html" />
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -61,7 +61,7 @@
 <li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB 能力组件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui-widgets.html">UI 控件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui-effects.html">UI 特效</a></li>
-<li class="toctree-l2"><a class="reference internal" href="os.html">OS 与任务模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="os.html">OSAL 线程、队列与定时器</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">低功耗与电源管理</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#id2">概述</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id3">配置项</a></li>
@@ -76,7 +76,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI 组件</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">硬件平台</a></li>
@@ -111,7 +111,7 @@
 <h1>低功耗与电源管理<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>概述<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>Het-X1 集成 LDO、锂电充电管理和 NVDC，工程还提供 <code class="docutils literal notranslate"><span class="pre">platform/bsp/bsp_sleep.c</span></code>、
+<p>Het-X1 集成 LDO、锂电充电管理和 NVDC，工程还提供 <code class="docutils literal notranslate"><span class="pre">sdk/vendor/sdk/vendor/platform/bsp/bsp_sleep.c</span></code>、
 <code class="docutils literal notranslate"><span class="pre">bsp_charge.c</span></code> 等板级实现。低功耗必须联合处理时钟、显示、触摸、无线、存储和唤醒源。</p>
 </section>
 <section id="id3">
@@ -161,7 +161,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="os.html" class="btn btn-neutral float-left" title="OS 与任务模型" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="os.html" class="btn btn-neutral float-left" title="OSAL 线程、队列与定时器" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
         <a href="ota.html" class="btn btn-neutral float-right" title="OTA 升级" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
@@ -169,7 +169,7 @@
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 

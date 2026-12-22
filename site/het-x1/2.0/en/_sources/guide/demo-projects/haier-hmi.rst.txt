@@ -1,7 +1,8 @@
-haier_hmi 演示工程
-==================
+haier_hmi demo project
+======================
 
-``projects/haier_hmi`` 是 HMI 方向的完整工程，同样包含独立 ``config.h`` 和 GUI 演示。构建方式
-与 ``watch320`` 相同：先运行 ``gen-srclist.py``，再运行 ``make``。
+``haier_hmi`` is a legacy standalone project and is absent from the current blank template. Use the 1.0 manual and its matching tools and resources for maintenance.
 
-该工程的目标板型号、产品功能范围、固件下载参数和验收用例尚未形成公开说明，**待开发**。
+For migration, create a separate HET-X1 project and verify wiring, panel and flash layout before moving features and UI. See :doc:`../developer-guide/architecture`.
+
+An updated template is in development.

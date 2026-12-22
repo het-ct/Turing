@@ -1,10 +1,7 @@
 UI 组件
 =======
 
-创建 GUI 组件，配置布局、样式和事件回调。
-
-目录
-----
+以下 15 个组件按 ``ui_api/het_api_ui.h`` 组织。先阅读 :doc:`../api/ui` 中的对象池、页面和类型说明。
 
 .. toctree::
    :maxdepth: 2
@@ -13,9 +10,11 @@ UI 组件
    bar
    button
    checkbox
+   dropdown
    flex
    grid
    image
+   keyboard
    label
    led
    roller

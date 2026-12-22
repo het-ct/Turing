@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -23,17 +23,17 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="UI API" href="ui.html" />
-    <link rel="prev" title="中间件 API" href="middleware.html" /> 
+    <link rel="prev" title="中间件 API" href="middleware.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -51,15 +51,15 @@
 <li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">API 参考</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="index.html#id1">目录</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="peripherals/index.html">外设 HAL（片内外设）</a></li>
-<li class="toctree-l3"><a class="reference internal" href="middleware.html">中间件 API</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">CBB API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ui.html">UI API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="services.html">服务 API</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API接口</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">片内外设 HAL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="middleware.html">中间件 API</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">CBB API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">调用组件</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="ui.html">UI API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html">统一服务 API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
@@ -83,25 +83,30 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">API 参考</a></li>
+          <li class="breadcrumb-item"><a href="index.html">API接口</a></li>
       <li class="breadcrumb-item active">CBB API</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../en/guide/api/cbb.html">English</option><option value="../../../zh/guide/api/cbb.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="cbb-api">
 <h1>CBB API<a class="headerlink" href="#cbb-api" title="Link to this heading"></a></h1>
-<p>CBB API 按能力组件组织，专题页面提供概述、流程、示例和预期接口。只有仓库中存在且经过当前工程
-验证的头文件才能作为稳定 API；其余接口保持“待开发”。</p>
-<p>音频播放已有 <code class="docutils literal notranslate"><span class="pre">platform/services/audio/het_audio_play.h</span></code>，GUI 组件已有
-<code class="docutils literal notranslate"><span class="pre">platform/middlewares/gui/components/include</span></code> 下的公开头文件。通信、算法、充电、安全存储等
-能力的统一 <code class="docutils literal notranslate"><span class="pre">het_*</span></code> API 完整度不一，使用前应核对 <a class="reference internal" href="../cbb/index.html"><span class="doc">CBB 能力组件</span></a> 和实际工程。</p>
-<p>音频播放和 UI 组件公开头文件已纳入 Doxygen，其余组件以专题页标注的实际头文件为准。</p>
-<p>当前具有稳定 <code class="docutils literal notranslate"><span class="pre">het</span></code> 公共头文件的 CBB 声明在 <a class="reference internal" href="services.html"><span class="doc">服务 API</span></a> 与 <a class="reference internal" href="ui.html"><span class="doc">UI API</span></a> 中展示；仅有规划
-名称、内部函数或非 <code class="docutils literal notranslate"><span class="pre">het</span></code> 接口的组件不生成 API。</p>
+<p>《HET-IDE 使用指南 2.0》中的品类 CBB 目录只提供测试 Demo。使用在线组件前需要对应 GitLab 仓库的读取权限。洗衣机脱水、咖啡机搅拌等是组件设计示例，实际可下载项以组件列表为准。</p>
+<p>在 HET-IDE 的 <strong>HET CBB 组件</strong> 中选择与目标平台匹配的组件，核对其 <code class="docutils literal notranslate"><span class="pre">cbb.json</span></code> 中的构建配置。安装后由插件维护 <code class="docutils literal notranslate"><span class="pre">application/cbb/cbb.mk</span></code>。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CBB_SOURCES</span></code> — 参与编译的 C 文件。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CBB_INCLUDE_DIRS</span></code> — 头文件搜索目录。</p></li>
+</ul>
+<p>两者都相对 <code class="docutils literal notranslate"><span class="pre">application/cbb/</span></code>，使用正斜杠。清单为空或不存在时不会增加文件。根 <code class="docutils literal notranslate"><span class="pre">makefile</span></code> 在应用清单之后合并组件，再使用 <a class="reference internal" href="../tools/vscode.html"><span class="doc">HET-IDE 工程管理</span></a> 中的命令核对实际输入。</p>
+<p><a class="reference internal" href="../cbb/index.html"><span class="doc">CBB 能力组件</span></a> 介绍应用场景。已安装组件的 API 以组件自带头文件为准，跨平台服务见 <a class="reference internal" href="services.html"><span class="doc">统一服务 API</span></a>。</p>
+<section id="id1">
+<h2>调用组件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>下载完成后在 <code class="docutils literal notranslate"><span class="pre">application/cbb/</span></code> 找到组件目录，核对头文件和清单。业务文件包含组件公开头，按组件说明完成初始化并调用 API。若出现未定义符号，先检查组件源文件是否进入最终清单，再确认依赖和平台支持。</p>
+</section>
 </section>
 
 
@@ -116,14 +121,14 @@
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -134,7 +139,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -23,17 +23,17 @@
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="QDEC 正交解码器（het_qdec.h）" href="qdec.html" />
-    <link rel="prev" title="LCD 显示控制器（het_lcd.h）" href="lcd.html" /> 
+    <link rel="prev" title="LCD 显示控制器（het_lcd.h）" href="lcd.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -51,19 +51,28 @@
 <li class="toctree-l1"><a class="reference internal" href="../../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API 参考</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../index.html#id1">目录</a><ul class="current">
-<li class="toctree-l3 current"><a class="reference internal" href="index.html">外设 HAL（片内外设）</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="index.html#id1">HAL 分层</a></li>
-<li class="toctree-l4 current"><a class="reference internal" href="index.html#id2">片内外设</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API接口</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">片内外设 HAL</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="adc.html">ADC 模数转换（het_adc.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dac.html">DAC 数模转换（het_dac.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gpio.html">GPIO 通用输入输出（het_gpio.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iic.html">IIC 总线（het_iic.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lcd.html">LCD 显示控制器（het_lcd.h）</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">PWM 脉宽调制（het_pwm.h）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">配置结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">函数声明与参数</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../middleware.html">中间件 API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../cbb.html">CBB API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../ui.html">UI API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../services.html">服务 API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qdec.html">QDEC 正交解码器（het_qdec.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="spi.html">SPI 串行外设接口（het_spi.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html">Timer 定时器（het_timer.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uart.html">UART 异步串口（het_uart.h）</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../middleware.html">中间件 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">统一服务 API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">示例</a></li>
@@ -87,219 +96,134 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../index.html">API 参考</a></li>
-          <li class="breadcrumb-item"><a href="index.html">外设 HAL（片内外设）</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API接口</a></li>
+          <li class="breadcrumb-item"><a href="index.html">片内外设 HAL</a></li>
       <li class="breadcrumb-item active">PWM 脉宽调制（het_pwm.h）</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../../en/guide/api/peripherals/pwm.html">English</option><option value="../../../../zh/guide/api/peripherals/pwm.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="pwm-het-pwm-h">
 <h1>PWM 脉宽调制（het_pwm.h）<a class="headerlink" href="#pwm-het-pwm-h" title="Link to this heading"></a></h1>
-<p>源文件：<code class="docutils literal notranslate"><span class="pre">platform/hal/api/het_pwm.h</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">sdk/include/hal_api/het_pwm.h</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">duty_permile</span></code> 在本版按百分比处理，范围为 0–100。50 代表 50%，传入 500 会报错。频率单位为 Hz，修改前检查共享定时器的其他通道。</p>
+<p>X1 状态接口成功返回 <code class="docutils literal notranslate"><span class="pre">HET_OK</span></code> （0）。默认配置函数返回配置结构。</p>
 <section id="id1">
-<h2>概述<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>Het-X1 的 Timer3/4 支持双通道 PWM，Timer5 最多支持 6 路 PWM，可用于背光、蜂鸣器、电机和灯效控制。</p>
-</section>
-<section id="id2">
-<h2>用法<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>由板级配置选择定时器通道和引脚。初始化后设置频率与千分比占空比，再启动输出；修改参数时检查返回值。</p>
-</section>
-<section id="id3">
-<h2>典型流程<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<ol class="arabic simple">
-<li><p>获取默认配置或准备板级配置。</p></li>
-<li><p>初始化外设并检查返回值。</p></li>
-<li><p>执行读写、控制或回调注册操作。</p></li>
-<li><p>停止异步来源并反初始化外设。</p></li>
-</ol>
-</section>
-<section id="id4">
-<h2>示例<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"het_pwm.h"</span>
-
-<span class="kt">int</span><span class="w"> </span><span class="nf">pwm_start_output</span><span class="p">(</span><span class="n">het_pwm_id_t</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">hz</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">duty_permile</span><span class="p">)</span>
+<h2>配置结构<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">het_pwm_handle_t</span><span class="w"> </span><span class="n">pwm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_pwm_def_cfg</span><span class="p">();</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_pwm_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">pwm</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HET_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_pwm_set_frequency</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">hz</span><span class="p">))</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HET_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_pwm_set_duty</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">duty_permile</span><span class="p">))</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HET_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">het_pwm_start</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
-<span class="p">}</span>
+<span class="w">    </span><span class="n">het_pwm_id_t</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">ch</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">freq_hz</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">duty</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">polarity</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">het_pwm_config_t</span><span class="p">;</span>
 </pre></div>
 </div>
 </section>
-<section id="api">
-<h2>API 介绍<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_pwm_init">
-<span class="target" id="het__pwm_8h_1a2f1fab3ed15014c4ab53136dd4a4913f"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_pwm_init</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_pwm_handle_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">p_pwm</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_pwm_init" title="Link to this definition"></a><br /></dt>
-<dd><p>pwm 配置 </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>p_pwm</strong> -- <strong>[in]</strong> : pwm 配置句柄 </p></li>
-</ul>
-</dd>
-<dt class="field-even">返回值<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>HET_OK</strong> -- : 操作成功 </p></li>
-<li><p><strong>其他</strong> -- : 操作失败 </p></li>
-</ul>
-</dd>
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>int : 状态码 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_pwm_deinit">
-<span class="target" id="het__pwm_8h_1ab0b2f5c170bf7dbd57cf13a21f494504"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_pwm_deinit</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_pwm_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">pwm_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_pwm_deinit" title="Link to this definition"></a><br /></dt>
-<dd><p>pwm 复位 </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>pwm_id</strong> -- <strong>[in]</strong> : pwm ID号 </p></li>
-</ul>
-</dd>
-<dt class="field-even">返回值<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>HET_OK</strong> -- : 操作成功 </p></li>
-<li><p><strong>其他</strong> -- : 操作失败 </p></li>
-</ul>
-</dd>
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>int : 状态码 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_pwm_start">
-<span class="target" id="het__pwm_8h_1a484adda0760be6eca70eeebbe9b0856b"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_pwm_start</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_pwm_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">pwm_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_pwm_start" title="Link to this definition"></a><br /></dt>
-<dd><p>pwm 通道控制 (通道号由 pwm_id 内部编码) </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>pwm_id</strong> -- <strong>[in]</strong> : pwm 引脚 ID (含定时器+通道号) </p></li>
-</ul>
-</dd>
-<dt class="field-even">返回值<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>HET_OK</strong> -- : 操作成功 </p></li>
-<li><p><strong>其他</strong> -- : 操作失败 </p></li>
-</ul>
-</dd>
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>int : 状态码 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_pwm_stop">
-<span class="target" id="het__pwm_8h_1afc7861f16d672198f8f20c13dd8bd4f4"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_pwm_stop</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_pwm_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">pwm_id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_pwm_stop" title="Link to this definition"></a><br /></dt>
-<dd><p>pwm 停止 </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>pwm_id</strong></p></li>
-</ul>
-</dd>
-<dt class="field-even">返回值<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>HET_OK</strong> -- : 操作成功 </p></li>
-<li><p><strong>其他</strong> -- : 操作失败 </p></li>
-</ul>
-</dd>
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>int : 状态码 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_pwm_set_duty">
-<span class="target" id="het__pwm_8h_1a303ab4c6e655e96960d6257ee84fd448"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_pwm_set_duty</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_pwm_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">pwm_id</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">duty_permile</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_pwm_set_duty" title="Link to this definition"></a><br /></dt>
-<dd><p>设置 pwm 占空比 (通道号由 pwm_id 内部编码) </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>pwm_id</strong> -- <strong>[in]</strong> : pwm 引脚 ID (含定时器+通道号) </p></li>
-<li><p><strong>duty_permile</strong> -- <strong>[in]</strong> : 占空比值 (千分比, 0~1000) </p></li>
-</ul>
-</dd>
-<dt class="field-even">返回值<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>HET_OK</strong> -- : 操作成功 </p></li>
-<li><p><strong>其他</strong> -- : 操作失败 </p></li>
-</ul>
-</dd>
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>int : 状态码 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_pwm_get_duty">
-<span class="target" id="het__pwm_8h_1aedc99a2b888d94151d2a7dafbd6ecd21"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_pwm_get_duty</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_pwm_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">pwm_id</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">p_duty_permile</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_pwm_get_duty" title="Link to this definition"></a><br /></dt>
-<dd><p>获取 pwm 占空比 </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>pwm_id</strong> -- pwm 引脚 ID </p></li>
-<li><p><strong>p_duty_permile</strong> -- 指向占空比的指针 (千分比, 0~1000) </p></li>
-</ul>
-</dd>
-<dt class="field-even">返回<span class="colon">:</span></dt>
-<dd class="field-even"><p>int </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_pwm_set_frequency">
-<span class="target" id="het__pwm_8h_1ae48bc09a055dff89a37ea25ed85ac057"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_pwm_set_frequency</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_pwm_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">pwm_id</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">freq_hz</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_pwm_set_frequency" title="Link to this definition"></a><br /></dt>
-<dd><p>设置 pwm 频率 </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>pwm_id</strong> -- <strong>[in]</strong> : pwm ID号 </p></li>
-<li><p><strong>freq_hz</strong> -- <strong>[in]</strong> : 频率值 (Hz) </p></li>
-</ul>
-</dd>
-<dt class="field-even">返回值<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>HET_OK</strong> -- : 操作成功 </p></li>
-<li><p><strong>其他</strong> -- : 操作失败 </p></li>
-</ul>
-</dd>
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>int : 状态码 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_pwm_def_cfg">
-<span class="target" id="het__pwm_8h_1a33537a27f0783a08e9af3b44ff0ea3ae"></span><span class="n"><span class="pre">het_pwm_handle_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_pwm_def_cfg</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_pwm_def_cfg" title="Link to this definition"></a><br /></dt>
-<dd><p>获取 pwm 默认配置 </p>
-<dl class="field-list simple">
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>het_pwm_handle_t : pwm 默认配置结构 </p>
-</dd>
-</dl>
-</dd></dl>
-
+<section id="id2">
+<h2>函数声明与参数<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-pwm-init">
+<span id="index-0"></span><span id="c.het_pwm_init"></span><h3>het_pwm_init<a class="headerlink" href="#het-pwm-init" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_pwm_init</span><span class="p">(</span><span class="n">het_pwm_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_pwm</span><span class="p">);</span>
+</pre></div>
 </div>
+<p>pwm 配置</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">p_pwm</span></code> pwm 配置句柄</p></li>
+<li><p><strong>返回值</strong> HET_OK : 操作成功</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-pwm-deinit">
+<span id="index-1"></span><span id="c.het_pwm_deinit"></span><h3>het_pwm_deinit<a class="headerlink" href="#het-pwm-deinit" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_pwm_deinit</span><span class="p">(</span><span class="n">het_pwm_id_t</span><span class="w"> </span><span class="n">pwm_id</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>pwm 复位</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pwm_id</span></code> pwm ID号</p></li>
+<li><p><strong>返回值</strong> HET_OK : 操作成功</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-pwm-enable">
+<span id="index-2"></span><span id="c.het_pwm_enable"></span><h3>het_pwm_enable<a class="headerlink" href="#het-pwm-enable" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_pwm_enable</span><span class="p">(</span><span class="n">het_pwm_id_t</span><span class="w"> </span><span class="n">pwm_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">ch</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">en</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>pwm 通道使能/禁用</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pwm_id</span></code> pwm 引脚 ID</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ch</span></code> pwm 通道号</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">en</span></code> 使能标志</p></li>
+<li><p><strong>返回值</strong> HET_OK : 操作成功</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-pwm-set-duty">
+<span id="index-3"></span><span id="c.het_pwm_set_duty"></span><h3>het_pwm_set_duty<a class="headerlink" href="#het-pwm-set-duty" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_pwm_set_duty</span><span class="p">(</span><span class="n">het_pwm_id_t</span><span class="w"> </span><span class="n">pwm_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">ch</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">duty_permile</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>设置 pwm 占空比</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pwm_id</span></code> pwm ID</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ch</span></code> pwm 通道号</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">duty_permile</span></code> 占空比值 (百分比, 0~100)</p></li>
+<li><p><strong>返回值</strong> HET_OK : 操作成功</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-pwm-get-duty">
+<span id="index-4"></span><span id="c.het_pwm_get_duty"></span><h3>het_pwm_get_duty<a class="headerlink" href="#het-pwm-get-duty" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_pwm_get_duty</span><span class="p">(</span><span class="n">het_pwm_id_t</span><span class="w"> </span><span class="n">pwm_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">ch</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_duty_permile</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>获取 pwm 占空比</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pwm_id</span></code> pwm 引脚 ID</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ch</span></code> pwm 通道号</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p_duty_permile</span></code> 指向占空比的指针 (百分比, 0~100)</p></li>
+<li><p><strong>返回值</strong> HET_OK : 操作成功</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-pwm-set-frequency">
+<span id="index-5"></span><span id="c.het_pwm_set_frequency"></span><h3>het_pwm_set_frequency<a class="headerlink" href="#het-pwm-set-frequency" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_pwm_set_frequency</span><span class="p">(</span><span class="n">het_pwm_id_t</span><span class="w"> </span><span class="n">pwm_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">ch</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">freq_hz</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>设置 pwm 频率</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pwm_id</span></code> pwm ID号</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ch</span></code> pwm 通道号</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">freq_hz</span></code> 频率值 (Hz)</p></li>
+<li><p><strong>返回值</strong> HET_OK : 操作成功</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-pwm-get-frequency">
+<span id="index-6"></span><span id="c.het_pwm_get_frequency"></span><h3>het_pwm_get_frequency<a class="headerlink" href="#het-pwm-get-frequency" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_pwm_get_frequency</span><span class="p">(</span><span class="n">het_pwm_id_t</span><span class="w"> </span><span class="n">pwm_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">ch</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="o">*</span><span class="n">freq_hz</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>获取 pwm 频率</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pwm_id</span></code> pwm ID号</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ch</span></code> pwm 通道号</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">freq_hz</span></code> 指向频率值的指针 (Hz)</p></li>
+<li><p><strong>返回值</strong> HET_OK : 操作成功</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-pwm-def-cfg">
+<span id="index-7"></span><span id="c.het_pwm_def_cfg"></span><h3>het_pwm_def_cfg<a class="headerlink" href="#het-pwm-def-cfg" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_pwm_config_t</span><span class="w"> </span><span class="nf">het_pwm_def_cfg</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>获取 pwm 默认配置</p>
+<ul class="simple">
+<li><p><strong>返回值</strong> het_pwm_config_t : pwm 默认配置结构</p></li>
+</ul>
+</section>
 </section>
 </section>
 
@@ -315,14 +239,14 @@
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -333,7 +257,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

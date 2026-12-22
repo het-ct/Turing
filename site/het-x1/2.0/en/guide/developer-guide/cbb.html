@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="UI controls" href="ui-widgets.html" />
-    <link rel="prev" title="middleware" href="middleware.html" /> 
+    <link rel="prev" title="Middleware" href="middleware.html" />
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,38 +47,38 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Document directory</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">Quick start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Guide</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="architecture.html">Software architecture and layering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="security.html">System security</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board-config.html">Board level configuration config.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board-config.html">Board configuration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="memory.html">Memory and storage management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hal.html">HAL peripherals</a></li>
 <li class="toctree-l2"><a class="reference internal" href="drivers.html">Drivers and BSP</a></li>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html">middleware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="middleware.html">Middleware</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">CBB capability components</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#id1">Overview</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id2">Component Catalog</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id3">How to use</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id4">Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">Examples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#api">Main API</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="ui-widgets.html">UI controls</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui-effects.html">UI special effects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="os.html">OS and task model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="os.html">OSAL threads, queues and timers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="power-management.html">Low power consumption and power management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ota.html">OTA upgrade</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB capability components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI components</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Example</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demonstration project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demo projects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">Hardware platform</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">tool</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">Tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Support and Reference</a></li>
 </ul>
 
@@ -126,7 +126,7 @@
 </ol>
 </section>
 <section id="id4">
-<h2>Example<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<h2>Examples<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">app_component_start</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">cbb_config_t</span><span class="w"> </span><span class="n">cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cbb_default_config</span><span class="p">();</span>
@@ -146,7 +146,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="middleware.html" class="btn btn-neutral float-left" title="middleware" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="middleware.html" class="btn btn-neutral float-left" title="Middleware" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="ui-widgets.html" class="btn btn-neutral float-right" title="UI controls" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

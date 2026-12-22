@@ -1,19 +1,22 @@
-IIC 外设示例
-============
+IIC Peripheral Example
+======================
 
-源文件：``platform/examples/hal/example_iic.c``。示例初始化 IIC1，选择 PA8/PA9 复用组，并访问
-地址 ``0x14`` 的设备寄存器。该地址和寄存器来自原测试器件，不能直接用于其他传感器。
+``application/tests/demo_hal/het_iic_test.c`` uses IIC1, address ``0x14`` and two-byte register ``0x8140``. This read-only example requires matching hardware and an unclaimed bus. Use the existing driver if touch already owns it.
 
 .. code-block:: c
 
-   het_iic_handle_t iic = het_iic_def_cfg();
-   iic.id = HET_IIC_ID_1;
-   iic.port_map = HET_IIC1_G2_PA8_PA9;
-   int ret = het_iic_init(&iic);
-   if (ret < 0) return ret;
+   #include "het_err.h"
+   #include "het_iic.h"
 
-   uint8_t value = 0;
-   return het_iic_read(HET_IIC_ID_1, 0x14, 0x814E, 2, &value, 1);
+   int read_product_id(uint8_t id[4])
+   {
+       het_iic_config_t cfg = het_iic_def_cfg();
+       cfg.id = HET_IIC_ID_1;
+       int rc = het_iic_init(&cfg);
+       if (rc != HET_OK) return rc;
+       rc = het_iic_read(cfg.id, 0x14, 0x8140, 2, id, 4);
+       int end = het_iic_deinit(cfg.id);
+       return rc == HET_OK ? end : rc;
+   }
 
-验证时确认 7 位/8 位地址约定、寄存器宽度、上拉电阻和供电。API 见
-:doc:`../api/peripherals/iic`。
+Check the four product ID bytes after success. For ``HET_ERR_COMMON_NOT_FOUND`` on initialization check node registration. On read failure check address, pull-ups and register width. See :doc:`../api/peripherals/iic`.

@@ -1,39 +1,32 @@
 FAQ
 ===
 
-编译器或 make 找不到
+HET-IDE 找不到工具链
 --------------------
 
-在新终端运行工具链版本命令、``make --version`` 和 ``python --version``。检查 ``PATH`` 后重新
-打开终端，详细步骤见 :doc:`../getting-started/environment`。
+运行本地环境检查。核对 ``hetIde.environmentPath`` 指向安装根目录，修改后重启 VS Code。独立终端还需检查 ``PATH``，见 :doc:`../getting-started/environment`。
 
-编译成功但没有 app.dcf
+找不到头文件或链接符号
 ----------------------
 
-确认位于目标工程目录并检查第一条编译错误。正常输出为
-``projects/<project>/Output/bin/app.dcf``。重新执行 ``python gen-srclist.py``，核对功能开关和
-``inclist.mk``。
+先检查 ``git submodule status`` 和 ``sdk/include``。若能编译但链接失败，核对 ``sdk/sdk.mk`` 中的平台实现和产品开关。新增文件通过 :doc:`../tools/vscode` 检查最终清单。
 
-下载器找不到串口
-----------------
+构建后没有新的 DCF
+------------------
 
-关闭串口助手，重新插拔开发板，在设备管理器确认驱动和 COM 口。具体驱动型号和下载参数
-**待开发**。
+确认在根目录执行完整构建，检查第一条打包错误、``riscv32-elf-xmaker`` 和 ``dist/application/app.dcf`` 的时间戳。仅执行 ``link`` 不更新 DCF。
 
-外设初始化失败
---------------
-
-记录返回值、外设实例、管脚复用、时钟、电源、地址和初始化顺序。先运行 :doc:`../examples/index`
-中的最小示例，再接入 BSP 和业务。
-
-显示正常但触摸无响应
+无法烧录或运行旧固件
 --------------------
 
-分别验证触摸电源、复位、中断、IIC 地址和原始坐标，确认显示与触摸没有复用冲突；屏幕旋转后
-同步检查坐标转换。
+关闭串口监视器后重新选择端口，检查下载模式、板型和配套 Settings。按 :doc:`../tools/build-download` 记录 DCF 校验值和启动日志。
+
+外设初始化或触摸失败
+--------------------
+
+记录 :doc:`errror`、实例编号和节点状态，对照 :doc:`../developer-guide/board-config` 检查复用。触摸异常时检查电源、复位、中断、IIC 地址和坐标旋转。
 
 升级后无法启动
 --------------
 
-保留升级日志，核对目标分区、固件完整性、签名、板卡版本和镜像确认状态。停止重复覆盖可启动
-分区，按 :doc:`../developer-guide/ota` 的异常路径恢复。量产强制恢复流程 **待开发**。
+保留升级日志，核对板卡、分区和镜像校验，停止覆盖可启动分区。按 :doc:`../developer-guide/ota` 和产品恢复说明处理。

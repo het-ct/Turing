@@ -1,46 +1,89 @@
-UART 异步串口（het_uart.h）
-===========================
+UART asynchronous serial port (het_uart.h)
+==========================================
 
-源文件：``platform/hal/api/het_uart.h``
+``sdk/include/hal_api/het_uart.h``
 
-概述
-----
+X1 ``het_uart_read`` registers a receive buffer and returns immediately. Keep the buffer valid through reception. Both operations ignore ``timeout_ms`` on this backend. Handle deadlines at application level.
 
-Het-X1 的 UART0/1 支持通用异步通信、灵活 GPIO 映射和 Key Match；芯片还提供带 CTS/RTS、DMA 和循环缓冲能力的高速 HSUART。
+X1 status calls return ``HET_OK`` (0) on success. Configuration factories return a structure.
 
-用法
-----
+Configuration
+-------------
 
-由板级配置设置实例、引脚和波特率。初始化后调用读写接口；异步接收先注册回调，关闭串口前注销回调并反初始化。
-
-典型流程
---------
-
-#. 获取默认配置或准备板级配置。
-#. 初始化外设并检查返回值。
-#. 执行读写、控制或回调注册操作。
-#. 停止异步来源并反初始化外设。
-
-示例
-----
+High-speed UART requires a valid DMA receive buffer and length. ``uart_call_back`` takes a ``het_uart_cb_t *`` argument.
 
 .. code-block:: c
 
-   #include "het_uart.h"
-
-   int uart_send(het_uart_id_t id, const uint8_t *data, uint16_t len)
+   typedef struct
    {
-       het_uart_handle_t uart = het_uart_def_cfg();
-       int ret = het_uart_init(&uart);
-       if (ret != HET_OK) return ret;
-       ret = het_uart_write(id, data, len);
-       het_uart_deinit(id);
-       return ret;
-   }
+       het_uart_id_t id;
+       uint32_t baud;
+       uint8_t data_bits;
+       uint8_t stop_bits;
+       uint8_t flow_ctrl;
+       uint8_t *rx_buf;
+       uint16_t rx_buf_len;
+       uart_call_back callback;
+   } het_uart_config_t;
 
-API 介绍
---------
+Functions and parameters
+------------------------
 
-.. doxygenfile:: het_uart.h
-   :project: bt8790
-   :sections: func
+.. index:: single: het_uart_init
+
+.. rst-class:: api-entry
+
+het_uart_init
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_uart_init(het_uart_config_t *const config);
+
+.. index:: single: het_uart_deinit
+
+.. rst-class:: api-entry
+
+het_uart_deinit
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_uart_deinit(het_uart_id_t id);
+
+.. index:: single: het_uart_write
+
+.. rst-class:: api-entry
+
+het_uart_write
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_uart_write(
+       het_uart_id_t id,
+       const uint8_t *p_buf,
+       uint16_t len,
+       uint32_t timeout_ms);
+
+.. index:: single: het_uart_read
+
+.. rst-class:: api-entry
+
+het_uart_read
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_uart_read(het_uart_id_t id, uint8_t *p_buf, uint16_t len, uint32_t timeout_ms);
+
+.. index:: single: het_uart_def_cfg
+
+.. rst-class:: api-entry
+
+het_uart_def_cfg
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_uart_config_t het_uart_def_cfg(void);

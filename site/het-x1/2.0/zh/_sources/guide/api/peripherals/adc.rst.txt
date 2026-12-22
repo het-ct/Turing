@@ -1,48 +1,139 @@
 ADC 模数转换（het_adc.h）
 =========================
 
-源文件：``platform/hal/api/het_adc.h``
+``sdk/include/hal_api/het_adc.h``
 
-概述
-----
+X1 使用 ``HET_ADC_ID_0``。初始化并使能后启动转换，按同一通道读取。数据未就绪返回 ``HET_ERR_COMMON_BUSY``，读取成功后就绪标志会清除。
 
-Het-X1 集成 10 位、16 通道 SAR ADC，可用于电池电压、按键和温度等模拟量采集，并支持 DMA 数据传输。
-
-用法
-----
-
-使用默认句柄打开 ADC，按需使能通道并读取采样值；退出前关闭通道。通道和引脚由板级配置确定。
-
-典型流程
---------
-
-#. 获取默认配置或准备板级配置。
-#. 初始化外设并检查返回值。
-#. 执行读写、控制或回调注册操作。
-#. 停止异步来源并反初始化外设。
-
-示例
-----
+X1 状态接口成功返回 ``HET_OK`` （0）。默认配置函数返回配置结构。
 
 .. code-block:: c
 
+   #include "het_err.h"
    #include "het_adc.h"
 
-   int adc_read_once(uint16_t *sample)
+   int start_sample(het_adc_ch_t channel)
    {
-       het_adc_handle_t adc = het_adc_def_cfg();
-       int ret = het_adc_open(&adc);
-       if (ret != HET_OK) return ret;
-       ret = het_adc_enable(&adc, 1);
-       if (ret == HET_OK) ret = het_adc_read(&adc, sample);
-       het_adc_enable(&adc, 0);
-       het_adc_close(&adc);
-       return ret;
+       het_adc_config_t cfg = het_adc_def_cfg();
+       cfg.id = HET_ADC_ID_0;
+       cfg.ch = channel;
+       int rc = het_adc_init(&cfg);
+       if (rc != HET_OK) return rc;
+       rc = het_adc_enable(cfg.id, 1);
+       if (rc == HET_OK) rc = het_adc_start(cfg.id, channel);
+       if (rc != HET_OK) het_adc_deinit(cfg.id);
+       return rc;
    }
 
-API 介绍
+转换完成后用 ``het_adc_read`` 读取结果。任务结束时调用 ``het_adc_enable(id, 0)`` 和 ``het_adc_deinit(id)``。
+
+配置结构
 --------
 
-.. doxygenfile:: het_adc.h
-   :project: bt8790
-   :sections: func
+
+
+.. code-block:: c
+
+   typedef struct
+   {
+       het_adc_id_t id;
+       het_adc_ch_t ch;
+       het_adc_cb_t callback;
+   } het_adc_config_t;
+
+函数声明与参数
+--------------
+
+.. index:: single: het_adc_init
+
+.. rst-class:: api-entry
+
+het_adc_init
+^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_adc_init(const het_adc_config_t *const config);
+
+初始化ADC
+
+* ``config`` ADC配置指针
+
+.. index:: single: het_adc_deinit
+
+.. rst-class:: api-entry
+
+het_adc_deinit
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_adc_deinit(het_adc_id_t id);
+
+反初始化 ADC 通道
+
+.. index:: single: het_adc_enable
+
+.. rst-class:: api-entry
+
+het_adc_enable
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_adc_enable(het_adc_id_t id, uint8_t en);
+
+adc 通道控制
+
+* ``id`` ADC 实例 ID
+* ``en`` 控制信号
+* **返回值** HET_OK : 操作成功
+
+.. index:: single: het_adc_start
+
+.. rst-class:: api-entry
+
+het_adc_start
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_adc_start(het_adc_id_t id, het_adc_ch_t ch);
+
+启动 ADC 转换
+
+* ``id`` ADC 实例 ID
+* ``ch`` ADC 通道
+
+.. index:: single: het_adc_read
+
+.. rst-class:: api-entry
+
+het_adc_read
+^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_adc_read(het_adc_id_t id, het_adc_ch_t ch, uint16_t *const p_buf);
+
+读取 ADC 转换值
+
+* ``id`` ADC 实例 ID
+* ``ch`` ADC 通道
+* ``p_buf`` 转换值存储地址
+* **返回值** HET_OK : 操作成功
+
+.. index:: single: het_adc_def_cfg
+
+.. rst-class:: api-entry
+
+het_adc_def_cfg
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_adc_config_t het_adc_def_cfg(void);
+
+获取 adc 的默认配置
+
+* **返回值** het_adc_config_t : adc 默认配置结构

@@ -1,234 +1,330 @@
-.. Generated from platform/docs/pages/gui\arc.js
-
 het_arc 圆弧组件
 ================
 
-.. container:: module-summary widget-summary
+``sdk/include/ui_api/het_arc.h``
 
-   **UI 组件**
+创建前请检查 :doc:`../api/ui` 的公共类型与页面生命周期。
 
-   include/het_arc.h · src/het_arc.c
-
-include/het_arc.h · src/het_arc.c
-
-类图
-----
-
-生命周期序列图
---------------
-
-组件说明
+接口声明
 --------
 
-het_arc 是 LVGL 风格的圆弧（仪表盘）组件，由背景轨道弧、指示弧和旋钮三层构成，支持三种增长模式和触摸拖动交互，适合音量旋钮、仪表盘、电量环等场景。
-
-增长模式
---------
-
-参数与选项
-----------
-
-.. list-table::
-   :header-rows: 1
-
-   * - 枚举值
-     - 说明
-   * - HET_ARC_MODE_NORMAL
-     - 从背景弧起点开始顺向增长（默认）
-   * - HET_ARC_MODE_REVERSE
-     - 从背景弧终点反向增长
-   * - HET_ARC_MODE_SYMMETRICAL
-     - 从背景弧中点向两侧展开
-
-API 介绍
---------
+.. index:: single: het_arc_create
 
 .. rst-class:: api-entry
 
 het_arc_create
 ^^^^^^^^^^^^^^
 
-创建一个 arc 组件。
+.. code-block:: c
 
-参数：frm 所属窗体；enable_anim 是否使能数值渐变动画
+   void *het_arc_create(void * pool, widget_page_t *page, const bool enable_anim);
 
-返回：void \* arc 对象指针，失败返回 NULL
+创建一个 arc 组件
+
+* ``pool`` 对象池
+* ``page`` 所属页面
+* ``enable_anim`` 是否使能数值渐变动画（set_value 时指示弧平滑增长）
+* **返回值** 成功时为组件对象，失败时为 NULL。
+
+.. index:: single: het_arc_set_geometry
 
 .. rst-class:: api-entry
 
 het_arc_set_geometry
 ^^^^^^^^^^^^^^^^^^^^
 
-设置 arc 的几何区域。
+.. code-block:: c
 
-参数：obj arc 对象指针；rect 区域（x/y 为中心点，建议宽高相等）
+   void het_arc_set_geometry(void *obj, const rect_t rect);
+
+设置 arc 的几何区域
+
+* ``obj`` arc 对象指针
+* ``rect`` 区域（x/y 为中心点；建议宽高相等，外径取边长）
+
+.. index:: single: het_arc_set_width
 
 .. rst-class:: api-entry
 
 het_arc_set_width
 ^^^^^^^^^^^^^^^^^
 
-设置弧宽（内外半径差）。
+.. code-block:: c
 
-参数：obj arc 对象指针；width 弧宽（像素），默认 10
+   void het_arc_set_width(void *obj, const uint8_t width);
+
+设置弧宽（内外半径差）
+
+* ``obj`` arc 对象指针
+* ``width`` 弧宽（像素），默认 10
+
+.. index:: single: het_arc_set_knob_size
 
 .. rst-class:: api-entry
 
 het_arc_set_knob_size
 ^^^^^^^^^^^^^^^^^^^^^
 
-设置旋钮直径，0 表示隐藏旋钮。
+.. code-block:: c
 
-参数：obj arc 对象指针；size 直径（像素），默认 20
+   void het_arc_set_knob_size(void *obj, const uint8_t size);
+
+设置旋钮直径
+
+* ``obj`` arc 对象指针
+* ``size`` 直径（像素），0 表示隐藏旋钮，默认 20
+
+.. index:: single: het_arc_set_bg_angles
 
 .. rst-class:: api-entry
 
 het_arc_set_bg_angles
 ^^^^^^^^^^^^^^^^^^^^^
 
-设置背景弧的起止角度，单位 0.1°，0° 在右水平方向，顺时针增长。
+.. code-block:: c
 
-参数：obj arc 对象指针；start 起始角（0.1°）；end 结束角（0.1°）
+   void het_arc_set_bg_angles(void *obj, const uint16_t start, const uint16_t end);
 
-示例：270° 表盘 → start=1350, end=450
+设置背景弧的起止角度
+
+* ``obj`` arc 对象指针
+* ``start`` 起始角（0.1°，0° 在右水平方向，顺时针增长）
+* ``end`` 结束角（0.1°）
+
+.. index:: single: het_arc_set_range
 
 .. rst-class:: api-entry
 
 het_arc_set_range
 ^^^^^^^^^^^^^^^^^
 
-设置数值范围。
+.. code-block:: c
 
-参数：obj arc 对象指针；min 下限；max 上限
+   void het_arc_set_range(void *obj, const int16_t min, const int16_t max);
+
+设置数值范围
+
+* ``obj`` arc 对象指针
+* ``min`` 下限
+* ``max`` 上限
+
+.. index:: single: het_arc_set_value
 
 .. rst-class:: api-entry
 
 het_arc_set_value
 ^^^^^^^^^^^^^^^^^
 
-设置当前值，不触发事件回调。值自动钳制到 min~max 范围。
+.. code-block:: c
 
-参数：obj arc 对象指针；value 目标值
+   void het_arc_set_value(void *obj, const int16_t value);
 
-注意：创建时使能了 enable_anim 则平滑渐变，否则瞬时刷新。
+设置当前值（不触发事件回调）
+
+* ``obj`` arc 对象指针
+* ``value`` 目标值（自动钳制到 min~max）
+
+.. index:: single: het_arc_set_value_notify
 
 .. rst-class:: api-entry
 
 het_arc_set_value_notify
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-设置当前值并触发 VALUE_CHANGED 事件回调。
+.. code-block:: c
 
-参数：obj arc 对象指针；value 目标值；param 透传给回调的事件参数
+   void het_arc_set_value_notify(void *obj, const int16_t value, void *param);
+
+设置当前值并触发 VALUE_CHANGED 事件回调
+
+* ``obj`` arc 对象指针
+* ``value`` 目标值
+* ``param`` 透传给回调的事件参数
+
+.. index:: single: het_arc_set_mode
 
 .. rst-class:: api-entry
 
 het_arc_set_mode
 ^^^^^^^^^^^^^^^^
 
-设置指示弧增长模式。
+.. code-block:: c
 
-参数：obj arc 对象指针；mode HET_ARC_MODE_NORMAL / REVERSE / SYMMETRICAL
+   void het_arc_set_mode(void *obj, const het_arc_mode mode);
+
+设置指示弧增长模式
+
+* ``obj`` arc 对象指针
+* ``mode`` HET_ARC_MODE_NORMAL / REVERSE / SYMMETRICAL
+
+.. index:: single: het_arc_set_adjustable
 
 .. rst-class:: api-entry
 
 het_arc_set_adjustable
 ^^^^^^^^^^^^^^^^^^^^^^
 
-设置是否允许触摸拖动调节数值。
+.. code-block:: c
 
-参数：obj arc 对象指针；adjustable true=可拖动（默认），false=仅显示
+   void het_arc_set_adjustable(void *obj, const bool adjustable);
+
+设置是否允许触摸拖动调节数值
+
+* ``obj`` arc 对象指针
+* ``adjustable`` true=可拖动（默认），false=仅显示
+
+.. index:: single: het_arc_set_anim_time
 
 .. rst-class:: api-entry
 
 het_arc_set_anim_time
 ^^^^^^^^^^^^^^^^^^^^^
 
-设置数值渐变动画时长，创建时未使能动画则本接口无效。
+.. code-block:: c
 
-参数：obj arc 对象指针；ms 动画时长（毫秒），默认 300
+   void het_arc_set_anim_time(void *obj, const uint16_t ms);
+
+设置数值渐变动画时长
+
+* ``obj`` arc 对象指针
+* ``ms`` 动画时长（毫秒），默认 300；创建时未使能动画则本接口无效
+
+.. index:: single: het_arc_set_color
 
 .. rst-class:: api-entry
 
 het_arc_set_color
 ^^^^^^^^^^^^^^^^^
 
-设置指示弧、背景轨道、旋钮的颜色。
+.. code-block:: c
 
-参数：obj arc 对象指针；indic_color 指示弧颜色；track_color 背景轨道颜色；knob_color 旋钮颜色
+   void het_arc_set_color(
+       void *obj,
+       const uint16_t indic_color,
+       const uint16_t track_color,
+       const uint16_t knob_color);
+
+设置配色
+
+* ``obj`` arc 对象指针
+* ``indic_color`` 指示弧颜色
+* ``track_color`` 背景轨道颜色
+* ``knob_color`` 旋钮颜色
+
+.. index:: single: het_arc_set_gradient
+
+.. rst-class:: api-entry
+
+het_arc_set_gradient
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_arc_set_gradient(
+       void * obj,
+       const het_gradient_t * const in,
+       const het_gradient_t * const bg);
+
+设置圆弧组件的渐变样式
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+* ``in`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``bg`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+
+.. index:: single: het_arc_set_edge_circle
+
+.. rst-class:: api-entry
+
+het_arc_set_edge_circle
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_arc_set_edge_circle(void *obj, const bool start_onoff, const bool end_onoff);
+
+设置指示弧两端是否使用圆角端帽
+
+* ``obj`` arc 对象指针
+* ``start_onoff`` 起始端 true=圆角，false=直角，默认 true
+* ``end_onoff`` 结束端 true=圆角，false=直角，默认 true
+
+.. index:: single: het_arc_set_slot
 
 .. rst-class:: api-entry
 
 het_arc_set_slot
 ^^^^^^^^^^^^^^^^
 
-设置事件回调，触摸拖动或 set_value_notify 时触发 VALUE_CHANGED。
+.. code-block:: c
 
-参数：obj arc 对象指针；cb 回调函数；user_data 用户数据
+   void het_arc_set_slot(void *obj, event_cb cb, void *user_data);
+
+设置 arc 的事件回调
+
+* ``obj`` arc 对象指针
+* ``cb`` 回调函数
+* ``user_data`` 用户数据
+
+.. index:: single: het_arc_set_visible
 
 .. rst-class:: api-entry
 
 het_arc_set_visible
 ^^^^^^^^^^^^^^^^^^^
 
-设置 arc 的可见性。
+.. code-block:: c
 
-参数：obj arc 对象指针；visible 是否可见
+   void het_arc_set_visible(void *obj, const bool visible);
+
+设置 arc 的可见性
+
+* ``obj`` arc 对象指针
+* ``visible`` 是否可见
+
+.. index:: single: het_arc_get_value
 
 .. rst-class:: api-entry
 
 het_arc_get_value
 ^^^^^^^^^^^^^^^^^
 
-获取当前值。
+.. code-block:: c
 
-参数：obj arc 对象指针
+   int16_t het_arc_get_value(const void *obj);
 
-返回：int16_t 当前值
+获取当前值
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+
+.. index:: single: het_arc_get_min
 
 .. rst-class:: api-entry
 
 het_arc_get_min
 ^^^^^^^^^^^^^^^
 
-获取数值下限。
+.. code-block:: c
 
-参数：obj arc 对象指针
+   int16_t het_arc_get_min(const void *obj);
 
-返回：int16_t 最小值
+获取数值下限
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+
+.. index:: single: het_arc_get_max
 
 .. rst-class:: api-entry
 
 het_arc_get_max
 ^^^^^^^^^^^^^^^
 
-获取数值上限。
-
-参数：obj arc 对象指针
-
-返回：int16_t 最大值
-
-使用示例
---------
-
 .. code-block:: c
 
-   /* 创建 270° 仪表盘，带动画 */
-   void *arc = het_arc_create(frm, true);
-   het_arc_set_geometry(arc, (rect_t){120, 120, 200, 200});
-   het_arc_set_bg_angles(arc, 1350, 450);   /* 135°~45°，单位 0.1° */
-   het_arc_set_range(arc, 0, 100);
-   het_arc_set_width(arc, 12);
-   het_arc_set_knob_size(arc, 20);
-   het_arc_set_color(arc, COLOR_BLUE, COLOR_GRAY, COLOR_WHITE);
-   het_arc_set_slot(arc, my_arc_cb, NULL);
-   
-   /* 设值并触发回调 */
-   het_arc_set_value_notify(arc, 75, NULL);
-   
-   /* 回调中读取当前值 */
-   void my_arc_cb(void *obj, het_event_t *evt) {
-       if (evt->type == HET_EVENT_VALUE_CHANGED) {
-           int16_t v = het_arc_get_value(obj);
-       }
-   }
+   int16_t het_arc_get_max(const void *obj);
+
+获取数值上限
+
+* ``obj`` 组件对象，必须是本接口对应的有效对象。
+* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。

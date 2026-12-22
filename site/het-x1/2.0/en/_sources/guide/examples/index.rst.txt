@@ -1,8 +1,7 @@
-示例
-====
+Examples
+========
 
-本章对应 ``platform/examples`` 中的可运行代码，适合验证单个 HAL 或服务。示例中的管脚、实例和
-设备型号仅适用于其原始测试环境，接入目标板前必须按 ``config.h`` 和原理图调整。
+Examples are under ``application/tests/``. Check wiring, instances and resource ownership, then review :doc:`overview` before building.
 
 .. toctree::
    :maxdepth: 2

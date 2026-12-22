@@ -1,18 +1,6 @@
 Timer、PWM 与 QDEC 示例
-========================
+=======================
 
-* ``example_hw_timer.c``：周期定时器、动态修改周期和计数值读取。
-* ``example_pwm.c``：TMR3 CH0 PE12 输出 1 kHz、50% 占空比 PWM。
-* ``example_qdec.c``：增量编码器计数和方向验证。
-
-.. code-block:: c
-
-   het_pwm_handle_t pwm = het_pwm_def_cfg();
-   pwm.id = HET_PWM_TMR3_CH0_PE12;
-   pwm.freq_hz = 1000;
-   int ret = het_pwm_init(&pwm);
-   if (ret < 0) return ret;
-   return het_pwm_set_duty(pwm.id, 500);
-
-定时器回调运行在中断上下文。API 见 :doc:`../api/peripherals/timer`、
-:doc:`../api/peripherals/pwm` 和 :doc:`../api/peripherals/qdec`。
+* :doc:`../api/peripherals/timer` — 配置实例和周期，注册回调后启动。用示波器核对周期，退出时停止计数并注销回调。
+* :doc:`../api/peripherals/pwm` — 参考 ``application/tests/demo_hal/het_pwm_test.c``。频率单位为 Hz，占空比按 0–100 设置，50 表示 50%。先断开负载并测量波形。
+* :doc:`../api/peripherals/qdec` — 核对 A/B 相接线，分别正反转并读取方向和计数。软件解码时周期调用 ``het_qdec_process()``。

@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -23,17 +23,17 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="Timer、PWM 与 QDEC 示例" href="timer-pwm-qdec.html" />
-    <link rel="prev" title="IIC 外设示例" href="hal-iic.html" /> 
+    <link rel="prev" title="IIC 外设示例" href="hal-iic.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -51,7 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API接口</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">示例</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="overview.html">示例运行方式</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hal-gpio.html">GPIO 外设示例</a></li>
@@ -62,7 +62,7 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="timer-pwm-qdec.html">Timer、PWM 与 QDEC 示例</a></li>
-<li class="toctree-l2"><a class="reference internal" href="lcd-audio-protocol.html">LCD、音频与协议示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lcd-audio-protocol.html">显示服务验证</a></li>
 <li class="toctree-l2"><a class="reference internal" href="coffee-machine.html">咖啡机平台方案</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multimodal-sensor.html">多模态传感器</a></li>
 </ul>
@@ -92,32 +92,21 @@
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../en/guide/examples/hal-spi-uart.html">English</option><option value="../../../zh/guide/examples/hal-spi-uart.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="spi-uart">
 <h1>SPI 与 UART 示例<a class="headerlink" href="#spi-uart" title="Link to this heading"></a></h1>
 <section id="spi">
 <h2>SPI<a class="headerlink" href="#spi" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">platform/examples/hal/example_spi.c</span></code> 包含同步发送、DMA 异步发送以及 W25Q 系列 Flash ID
-读取。示例默认使用 SPI1、4 MHz 和固定 PB 管脚组。切换目标板时必须同步修改 SCK、CS、MOSI、
-MISO、WP、HOLD 和片选有效电平。</p>
+<p><code class="docutils literal notranslate"><span class="pre">application/tests/demo_hal/het_spi_test.c</span></code> 对应 <a class="reference internal" href="../api/peripherals/spi.html"><span class="doc">SPI 串行外设接口（het_spi.h）</span></a>。当前 SPI1 节点只配置 MOSI。回读 Flash ID 前先核对 MISO、时钟和片选，不能直接套用全双工接线。</p>
 </section>
 <section id="uart">
 <h2>UART<a class="headerlink" href="#uart" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">platform/examples/hal/example_uart.c</span></code> 使用高速 UART、PB1/PB0、1.5 Mbps 和 DMA 接收缓冲区。</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_uart_handle_t</span><span class="w"> </span><span class="n">uart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_uart_def_cfg</span><span class="p">();</span>
-<span class="n">uart</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HET_UART_ID_H0</span><span class="p">;</span>
-<span class="n">uart</span><span class="p">.</span><span class="n">tx_pin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HET_GPIO_PIN_PB1</span><span class="p">;</span>
-<span class="n">uart</span><span class="p">.</span><span class="n">rx_pin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HET_GPIO_PIN_PB0</span><span class="p">;</span>
-<span class="n">uart</span><span class="p">.</span><span class="n">baud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1500000</span><span class="p">;</span>
-<span class="n">uart</span><span class="p">.</span><span class="n">rx_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rx_buffer</span><span class="p">;</span>
-<span class="n">uart</span><span class="p">.</span><span class="n">rx_buf_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">rx_buffer</span><span class="p">);</span>
-<span class="k">return</span><span class="w"> </span><span class="n">het_uart_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">uart</span><span class="p">);</span>
-</pre></div>
-</div>
-<p>API 见 <a class="reference internal" href="../api/peripherals/spi.html"><span class="doc">SPI 串行外设接口（het_spi.h）</span></a> 和 <a class="reference internal" href="../api/peripherals/uart.html"><span class="doc">UART 异步串口（het_uart.h）</span></a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">application/tests/demo_hal/het_uart_test.c</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">HET_UART_ID_1</span></code>、9600 波特率、64 字节静态接收缓冲和回调。这里的速率只用于示例。</p>
+<p>回环测试时确认引脚空闲，按板卡电平连接 TX、RX。在回调中按 <code class="docutils literal notranslate"><span class="pre">p_data</span></code> 和 <code class="docutils literal notranslate"><span class="pre">len</span></code> 复制收到的数据，再由任务核对内容。<code class="docutils literal notranslate"><span class="pre">het_uart_read</span></code> 返回时数据可能尚未到达，参见 <a class="reference internal" href="../api/peripherals/uart.html"><span class="doc">UART 异步串口（het_uart.h）</span></a>。</p>
 </section>
 </section>
 
@@ -133,14 +122,14 @@ MISO、WP、HOLD 和片选有效电平。</p>
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -151,7 +140,7 @@ MISO、WP、HOLD 和片选有效电平。</p>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

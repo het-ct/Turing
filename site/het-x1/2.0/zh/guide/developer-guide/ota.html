@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -23,17 +23,17 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="CBB 能力组件" href="../cbb/index.html" />
-    <link rel="prev" title="低功耗与电源管理" href="power-management.html" /> 
+    <link rel="prev" title="低功耗与电源管理" href="power-management.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -61,21 +61,14 @@
 <li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB 能力组件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui-widgets.html">UI 控件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui-effects.html">UI 特效</a></li>
-<li class="toctree-l2"><a class="reference internal" href="os.html">OS 与任务模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="os.html">OSAL 线程、队列与定时器</a></li>
 <li class="toctree-l2"><a class="reference internal" href="power-management.html">低功耗与电源管理</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">OTA 升级</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id1">概述</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id2">使用流程</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id3">示例</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id4">注意事项</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#api">主要 API</a></li>
-</ul>
-</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">OTA 升级</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB 能力组件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI 组件</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">硬件平台</a></li>
@@ -102,58 +95,21 @@
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../en/guide/developer-guide/ota.html">English</option><option value="../../../zh/guide/developer-guide/ota.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="ota">
 <h1>OTA 升级<a class="headerlink" href="#ota" title="Link to this heading"></a></h1>
-<section id="id1">
-<h2>概述<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>说明书定义的 OTA 流程为：无线连接、读取版本、发起升级请求、发送固件包、校验并重启。当前
-接口命名为 <code class="docutils literal notranslate"><span class="pre">het_ota_*</span></code>，支持固件和资源写入 Flash/SD 卡，并按 A/B 分区或 MCUBOOT SWAP 策略
-完成试运行确认。</p>
-</section>
-<section id="id2">
-<h2>使用流程<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>日常开发使用 <a class="reference internal" href="../tools/build-download.html"><span class="doc">编译、下载与调试</span></a>。远程升级需先确认产品支持的传输方式、分区策略和镜像格式。统一声明见 <code class="docutils literal notranslate"><span class="pre">sdk/include/service_api/het_svc_update.h</span></code>，X1 蓝牙升级相关实现位于 <code class="docutils literal notranslate"><span class="pre">sdk/services/BT/ble/het_ota.c</span></code>，两套入口不能直接互换。</p>
 <ol class="arabic simple">
-<li><p>读取当前执行分区和设备版本。</p></li>
-<li><p>下载到非活动分区，传输过程中记录偏移、长度和校验状态。</p></li>
-<li><p>完成镜像摘要/签名校验，拒绝版本、板型或资源不匹配的包。</p></li>
-<li><p>设置临时执行分区并重启试运行。</p></li>
-<li><p>新固件启动自检通过后确认分区；失败则保持旧分区可启动。</p></li>
+<li><p>核对板卡、运行分区、固件版本、资源布局和可用空间。</p></li>
+<li><p>按产品升级协议传输并校验镜像，保留原可启动分区。</p></li>
+<li><p>验证试运行、自检、确认与失败恢复。分别测试中断传输、断电和损坏包，记录日志。</p></li>
 </ol>
-<img alt="Het-X1 OTA 升级流程" class="manual-figure align-center" src="../../_images/ota-flow.png" />
-</section>
-<section id="id3">
-<h2>示例<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">ota_finish</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">part</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_ota_get_current_partition</span><span class="p">();</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">part</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">part</span><span class="p">;</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">het_ota_double_check_for_execution</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">HET_FAIL</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">het_ota_accept_image</span><span class="p">();</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</section>
-<section id="id4">
-<h2>注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>下载中断、断电、空间不足、校验失败和低电量必须可恢复。</p></li>
-<li><p>当前资料标注不支持版本回滚保护，不能把 A/B 分区确认误认为硬件防回滚。</p></li>
-<li><p>升级包应绑定芯片/板卡、固件、UI 资源和配置版本。</p></li>
-<li><p>量产升级器、分区表、签名工具和强制恢复流程 <strong>待开发</strong>。</p></li>
-</ul>
-</section>
-<section id="api">
-<h2>主要 API<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">het_ota_get_current_partition</span></code>、<code class="docutils literal notranslate"><span class="pre">het_ota_register_temp_partition_callback</span></code>、
-<code class="docutils literal notranslate"><span class="pre">het_ota_confirm_update_partition</span></code>、<code class="docutils literal notranslate"><span class="pre">het_ota_accept_image</span></code>、
-<code class="docutils literal notranslate"><span class="pre">het_ota_start_download</span></code>、<code class="docutils literal notranslate"><span class="pre">het_ota_double_check_for_execution</span></code>、
-<code class="docutils literal notranslate"><span class="pre">het_ota_write_flash</span></code> 和 <code class="docutils literal notranslate"><span class="pre">het_ota_temp_execute_partition</span></code>。</p>
-<p>接口签名、参数和返回值见 <a class="reference internal" href="../api/services.html"><span class="doc">服务 API</span></a>。</p>
-</section>
+<p>默认模板关闭 <code class="docutils literal notranslate"><span class="pre">USB_SD_UPDATE_EN</span></code>。具体签名、防回滚、恢复模式和量产流程以产品发布说明为准。</p>
+<p>图灵 OTA 接收受编译开关控制，成功路径可能自动复位。若后端无法延迟重启，升级前应告知用户并确认允许自动重启。重启后以新版本和启动结果验证升级，不能只依赖复位前的回调。</p>
 </section>
 
 
@@ -168,14 +124,14 @@
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -186,7 +142,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

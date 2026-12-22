@@ -1,35 +1,92 @@
 中间件 API
 ==========
 
-本节只列出中间件中的 ``het`` 前缀公开接口：
+以下为 X1 中间件入口。移植业务代码时先核对 :doc:`services`，避免把平台文件系统或摄像头驱动当作通用服务。
 
-.. list-table:: 中间件 API 入口
-   :header-rows: 1
-   :widths: 32 68
+* ``sdk/middlewares/het_list.h`` — 链表。
+* ``sdk/middlewares/het_ringbuf.h`` — 环形缓冲区。
 
-   * - 头文件
-     - 用途
-   * - ``platform/middlewares/fs/het_fs.h``
-     - Het 文件系统统一接口
-   * - ``platform/middlewares/sensor/include/het_camera.h``
-     - 摄像头配置、控制和帧处理
-   * - ``platform/middlewares/het_list.h``
-     - Het 链表容器
-   * - ``platform/middlewares/het_ringbuf.h``
-     - Het 环形缓冲区
+sdk/middlewares/fs/het_fs.h
+---------------------------
 
-FlashDB、FAL、LittleFS 原生接口以及器件厂商驱动不属于 Het 公共 API，不在此处生成。
+.. index:: single: het_fs_init
+.. index:: single: het_fs_stat
+.. index:: single: het_fs_write
+.. index:: single: het_fs_read
+.. index:: single: het_fs_exists
+.. index:: single: het_fs_remove
+.. index:: single: het_fs_size
+.. index:: single: het_fs_cfg_set
+.. index:: single: het_fs_cfg_get
+.. index:: single: het_fs_cfg_set_int
+.. index:: single: het_fs_cfg_get_int
+.. index:: single: het_fs_cfg_set_buf
+.. index:: single: het_fs_cfg_get_buf
+.. index:: single: het_fs_cfg_remove
+.. index:: single: het_fs_cfg_exists
+.. index:: single: het_fs_log_append
+.. index:: single: het_fs_log_read
+.. index:: single: het_fs_log_clear
 
-文件系统声明
-------------
+.. code-block:: c
 
-.. doxygenfile:: het_fs.h
-   :project: bt8790
-   :sections: func typedef enum struct
+   void het_fs_init(void *fs);
+   int het_fs_stat(het_fs_stat_t *stat);
+   int het_fs_write(const char *path, const void *data, uint32_t size);
+   int het_fs_read(const char *path, void *buf, uint32_t size, uint32_t *out_len);
+   bool het_fs_exists(const char *path);
+   int het_fs_remove(const char *path);
+   int32_t het_fs_size(const char *path);
+   int het_fs_cfg_set(const char *key, const char *value);
+   int het_fs_cfg_get(const char *key, char *buf, uint16_t size);
+   int het_fs_cfg_set_int(const char *key, int32_t value);
+   int het_fs_cfg_get_int(const char *key, int32_t *out, int32_t default_val);
+   int het_fs_cfg_set_buf(const char *key, const void *data, uint16_t size);
+   int het_fs_cfg_get_buf(const char *key, void *data, uint16_t size, uint16_t *out_len);
+   int het_fs_cfg_remove(const char *key);
+   bool het_fs_cfg_exists(const char *key);
+   int het_fs_log_append(const char *tag, const char *msg);
+   int het_fs_log_read(char *buf, uint16_t size);
+   int het_fs_log_clear(void);
 
-摄像头声明
-----------
+sdk/middlewares/sensor/include/het_camera.h
+-------------------------------------------
 
-.. doxygenfile:: het_camera.h
-   :project: bt8790
-   :sections: func typedef enum struct
+.. index:: single: het_camera_register
+.. index:: single: het_camera_init
+.. index:: single: het_camera_get_sensor_id
+.. index:: single: het_camera_get_counter
+.. index:: single: het_camera_get_dev
+.. index:: single: het_camera_open
+.. index:: single: het_camera_close
+.. index:: single: het_camera_set_mode
+.. index:: single: het_camera_zoom_add
+.. index:: single: het_camera_zoom_sub
+.. index:: single: het_camera_zoom_get
+.. index:: single: het_camera_frame_get
+.. index:: single: het_camera_gpu2cpu_get
+.. index:: single: het_camera_gpu2cpu_clear
+
+.. code-block:: c
+
+   const het_camera_dev_t *het_camera_register(
+       het_camera_dev_t *dev,
+       het_interface_t * const bus_if,
+       het_interface_t * const dvp_if,
+       const het_device_model model);
+   int het_camera_init(const het_camera_dev_t * const dev);
+   int het_camera_get_sensor_id(const het_camera_dev_t * const dev);
+   uint32_t het_camera_get_counter(void);
+   const het_camera_dev_t *het_camera_get_dev(const uint8_t device_id);
+   int het_camera_open(
+       const het_camera_dev_t * const dev,
+       het_camera_ctx_t *ctx,
+       const het_camera_cfg_t *cfg);
+   void het_camera_close(het_camera_ctx_t *ctx);
+   void het_camera_set_mode(het_camera_ctx_t *ctx, bool is_photo);
+   void het_camera_zoom_add(het_camera_ctx_t *ctx);
+   void het_camera_zoom_sub(het_camera_ctx_t *ctx);
+   uint8_t het_camera_zoom_get(het_camera_ctx_t *ctx);
+   uint8_t *het_camera_frame_get(het_camera_ctx_t *ctx);
+   uint32_t het_camera_gpu2cpu_get(het_camera_ctx_t *ctx);
+   void het_camera_gpu2cpu_clear(het_camera_ctx_t *ctx);

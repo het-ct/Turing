@@ -1,7 +1,7 @@
-支持与参考
-==========
+Support and Reference
+=====================
 
-本章提供演示案例、常见问题、版本和交付规则、许可及联系信息。
+This chapter provides demo cases, FAQs, version and delivery rules, licensing, and contact information.
 
 .. toctree::
    :maxdepth: 2

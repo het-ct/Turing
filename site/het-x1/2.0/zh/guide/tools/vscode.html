@@ -6,12 +6,12 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VS Code 与插件 &mdash; Turing SDK开发手册 2.0</title>
+  <title>HET-IDE 工程管理 &mdash; Turing SDK开发手册 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -23,17 +23,17 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="编译、下载与调试" href="build-download.html" />
-    <link rel="prev" title="工具" href="index.html" /> 
+    <link rel="prev" title="工具" href="index.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -51,17 +51,19 @@
 <li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">硬件平台</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">工具</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">VS Code 与插件</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id1">建议插件</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">HET-IDE 工程管理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">选择模板来源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">打开或新建工程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">把新文件加入编译</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="build-download.html">编译、下载与调试</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gui-tools.html">GUI 设计工具</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui-tools.html">HET-IDE UI 设计与仿真</a></li>
 <li class="toctree-l2"><a class="reference internal" href="planned-tools.html">规划工具</a></li>
 <li class="toctree-l2"><a class="reference internal" href="docs-toolchain.html">文档工具链</a></li>
 </ul>
@@ -84,28 +86,59 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">工具</a></li>
-      <li class="breadcrumb-item active">VS Code 与插件</li>
+      <li class="breadcrumb-item active">HET-IDE 工程管理</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../en/guide/tools/vscode.html">English</option><option value="../../../zh/guide/tools/vscode.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="vs-code">
-<h1>VS Code 与插件<a class="headerlink" href="#vs-code" title="Link to this heading"></a></h1>
-<p>VS Code 用于项目浏览、源码编辑、Git、终端和插件集成。安装流程见
-<a class="reference internal" href="../getting-started/environment.html"><span class="doc">环境搭建</span></a>。</p>
+
+  <section id="het-ide">
+<h1>HET-IDE 工程管理<a class="headerlink" href="#het-ide" title="Link to this heading"></a></h1>
+<p>在 VS Code 活动栏打开 HET-IDE，也可以从命令面板搜索 HET-IDE 命令。首次使用见 <a class="reference internal" href="../getting-started/environment.html"><span class="doc">HET-IDE 安装与环境检查</span></a>。</p>
 <section id="id1">
-<h2>建议插件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<h2>选择模板来源<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>展开资源管理器中的 <strong>HET开发套件 → 项目管理 → 新建工程</strong> 。工程名只使用字母、数字和下划线，例如 <code class="docutils literal notranslate"><span class="pre">hetX1_blank</span></code>。选择保存目录和 <strong>图灵X1</strong> ，再选择模板来源。已有工程可直接跳至下一节。</p>
 <ul class="simple">
-<li><p>C/C++：代码导航和基础诊断。</p></li>
-<li><p>PlatformIO IDE：串口终端等辅助能力，不替代工程自身的 Make 构建。</p></li>
-<li><p>PlantUML：维护架构图和流程图。</p></li>
-<li><p>HeT Plugin：项目配置、代码模板和 API 帮助；当前离线安装包与稳定功能范围以交付版本为准。</p></li>
+<li><p><strong>GitLab 在线</strong>　从代码仓库拉取模板，需要网络连接和相应仓库的读取权限。</p></li>
+<li><p><strong>本地离线</strong>　使用安装环境随附的模板快照。它可能与在线模板的提交不同，排查问题时记录来源和版本。</p></li>
 </ul>
-<p>说明书中规划的新建 Task、定时器、HAL、CBB、GUI 页面、自动切图、性能监控和自动测试等能力
-尚未全部在仓库形成可验证插件功能，未验证部分均为 <strong>待开发</strong>。</p>
+<p>本例选择 <code class="docutils literal notranslate"><span class="pre">blank</span></code> 空白工程，显示配置先沿用模板。可用模板以实际交付版本和访问权限为准。</p>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../../_static/img/het-new-project.png"><img alt="新建应用工程时依次选择平台、模板来源和工程。" class="manual-figure" src="../../_static/img/het-new-project.png" /></a>
+<figcaption>
+<p><span class="caption-text">新建应用工程时依次选择平台、模板来源和工程。</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id2">
+<h2>打开或新建工程<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>在工作台选择 <strong>打开工程</strong> ，定位到仓库根目录或 <code class="docutils literal notranslate"><span class="pre">het-project.json</span></code>。若从模板开始，选择 <strong>新建工程</strong> ，选择 HET-X1 和可用的空白模板，指定新的工程目录。</p></li>
+<li><p>确认 <code class="docutils literal notranslate"><span class="pre">platform</span></code> 为 <code class="docutils literal notranslate"><span class="pre">het-x1</span></code>。随 SDK 提供的 <code class="docutils literal notranslate"><span class="pre">blank</span></code> 模板配置为 480 × 272、24 位色深、旋转 0°。更换屏幕时同步核对 <a class="reference internal" href="../developer-guide/board-config.html"><span class="doc">板级配置 config.h</span></a>。</p></li>
+<li><p>执行 <strong>构建当前工程</strong> ，在日志中查看第一条错误或 <code class="docutils literal notranslate"><span class="pre">BUILD</span> <span class="pre">SUCCESS:</span> <span class="pre">application</span></code>。确认生成 <code class="docutils literal notranslate"><span class="pre">dist/application/app.dcf</span></code>，然后按 <a class="reference internal" href="build-download.html"><span class="doc">编译、下载与调试</span></a> 烧录。</p></li>
+</ol>
+</section>
+<section id="id3">
+<h2>把新文件加入编译<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>应用默认使用 <code class="docutils literal notranslate"><span class="pre">application/application.mk</span></code> 的 <code class="docutils literal notranslate"><span class="pre">APP_SOURCES</span></code> 和 <code class="docutils literal notranslate"><span class="pre">APP_INCLUDE_DIRS</span></code>。例如新增 <code class="docutils literal notranslate"><span class="pre">application/src/features/func_example.c</span></code> 时，在清单中加入下行。</p>
+<div class="highlight-make notranslate"><div class="highlight"><pre><span></span><span class="nv">APP_SOURCES</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="k">$(</span>APP_DIR<span class="k">)</span>/src/features/func_example.c
+</pre></div>
+</div>
+<p>使用插件管理时，在 <strong>配置编译清单</strong> 勾选文件，在 <strong>配置包含目录</strong> 核对头文件搜索顺序。检查 <code class="docutils literal notranslate"><span class="pre">application/config/build/user.mk</span></code> 的增删项和目录覆盖。使用下面的只读命令检查最终清单，无需执行资源生成。</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">make</span> <span class="n">PROJECT</span><span class="p">=</span><span class="n">application</span> <span class="n">het-ide-build-inputs</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="s2">"HET_SOURCE=|HET_INCLUDE="</span>
+</pre></div>
+</div>
+<p>新文件应出现在 <code class="docutils literal notranslate"><span class="pre">HET_SOURCE</span></code> 行，所需头文件目录应出现在 <code class="docutils literal notranslate"><span class="pre">HET_INCLUDE</span></code> 行。UI 生成文件见 <a class="reference internal" href="gui-tools.html"><span class="doc">HET-IDE UI 设计与仿真</span></a>，组件清单见 <a class="reference internal" href="../api/cbb.html"><span class="doc">CBB API</span></a>。</p>
+<p>新增文件未显示时，先选择 <strong>重新扫描</strong> ，再勾选文件。<strong>恢复默认</strong> 会恢复模板清单，执行前先记录已有自定义项。<code class="docutils literal notranslate"><span class="pre">user.mk</span></code> 由扩展生成，请在界面中修改选择。</p>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../../_static/img/het-build-inputs.png"><img alt="图灵工程中的编译清单、包含目录和自动生成的 user.mk。" class="manual-figure" src="../../_static/img/het-build-inputs.png" /></a>
+<figcaption>
+<p><span class="caption-text">图灵工程中的编译清单、包含目录和自动生成的 user.mk。</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 </section>
 
@@ -121,14 +154,14 @@
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -139,7 +172,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

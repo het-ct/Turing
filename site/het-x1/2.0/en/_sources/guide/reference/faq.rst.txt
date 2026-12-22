@@ -1,39 +1,32 @@
 FAQ
 ===
 
-编译器或 make 找不到
---------------------
+HET-IDE cannot find the toolchain
+---------------------------------
 
-在新终端运行工具链版本命令、``make --version`` 和 ``python --version``。检查 ``PATH`` 后重新
-打开终端，详细步骤见 :doc:`../getting-started/environment`。
+Run the environment check and verify ``hetIde.environmentPath`` points to the installation root. Restart VS Code. Check ``PATH`` separately for external terminals. See :doc:`../getting-started/environment`.
 
-编译成功但没有 app.dcf
-----------------------
+Missing header or undefined symbol
+----------------------------------
 
-确认位于目标工程目录并检查第一条编译错误。正常输出为
-``projects/<project>/Output/bin/app.dcf``。重新执行 ``python gen-srclist.py``，核对功能开关和
-``inclist.mk``。
+Check ``git submodule status`` and ``sdk/include``. For link failures, inspect platform sources in ``sdk/sdk.mk`` and product switches. Verify new files as in :doc:`../tools/vscode`.
 
-下载器找不到串口
-----------------
+No new DCF
+----------
 
-关闭串口助手，重新插拔开发板，在设备管理器确认驱动和 COM 口。具体驱动型号和下载参数
-**待开发**。
+Run the full build from the root. Inspect the first packaging error, ``riscv32-elf-xmaker`` and the timestamp of ``dist/application/app.dcf``. The ``link`` target leaves the DCF unchanged.
 
-外设初始化失败
---------------
+Flash failure or stale firmware
+-------------------------------
 
-记录返回值、外设实例、管脚复用、时钟、电源、地址和初始化顺序。先运行 :doc:`../examples/index`
-中的最小示例，再接入 BSP 和业务。
+Close the monitor and reselect the port. Check download mode, board and matching Settings. Record the DCF hash and boot log as in :doc:`../tools/build-download`.
 
-显示正常但触摸无响应
---------------------
+Peripheral or touch failure
+---------------------------
 
-分别验证触摸电源、复位、中断、IIC 地址和原始坐标，确认显示与触摸没有复用冲突；屏幕旋转后
-同步检查坐标转换。
+Record the :doc:`errror`, instance and node state. Check pin mapping against :doc:`../developer-guide/board-config`. For touch failures verify power, reset, interrupts, IIC address and rotation.
 
-升级后无法启动
---------------
+Boot failure after an update
+----------------------------
 
-保留升级日志，核对目标分区、固件完整性、签名、板卡版本和镜像确认状态。停止重复覆盖可启动
-分区，按 :doc:`../developer-guide/ota` 的异常路径恢复。量产强制恢复流程 **待开发**。
+Preserve logs, check the board, partitions and image integrity, and avoid overwriting a bootable partition. See :doc:`../developer-guide/ota` and the product recovery procedure.

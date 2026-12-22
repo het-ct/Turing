@@ -1,46 +1,164 @@
 PWM 脉宽调制（het_pwm.h）
 =========================
 
-源文件：``platform/hal/api/het_pwm.h``
+``sdk/include/hal_api/het_pwm.h``
 
-概述
-----
+``duty_permile`` 在本版按百分比处理，范围为 0–100。50 代表 50%，传入 500 会报错。频率单位为 Hz，修改前检查共享定时器的其他通道。
 
-Het-X1 的 Timer3/4 支持双通道 PWM，Timer5 最多支持 6 路 PWM，可用于背光、蜂鸣器、电机和灯效控制。
+X1 状态接口成功返回 ``HET_OK`` （0）。默认配置函数返回配置结构。
 
-用法
-----
-
-由板级配置选择定时器通道和引脚。初始化后设置频率与千分比占空比，再启动输出；修改参数时检查返回值。
-
-典型流程
+配置结构
 --------
 
-#. 获取默认配置或准备板级配置。
-#. 初始化外设并检查返回值。
-#. 执行读写、控制或回调注册操作。
-#. 停止异步来源并反初始化外设。
 
-示例
-----
 
 .. code-block:: c
 
-   #include "het_pwm.h"
-
-   int pwm_start_output(het_pwm_id_t id, uint32_t hz, uint32_t duty_permile)
+   typedef struct
    {
-       het_pwm_handle_t pwm = het_pwm_def_cfg();
-       int ret = het_pwm_init(&pwm);
-       if (ret != HET_OK) return ret;
-       if ((ret = het_pwm_set_frequency(id, hz)) != HET_OK) return ret;
-       if ((ret = het_pwm_set_duty(id, duty_permile)) != HET_OK) return ret;
-       return het_pwm_start(id);
-   }
+       het_pwm_id_t id;
+       uint8_t ch;
+       uint32_t freq_hz;
+       uint8_t duty;
+       uint8_t polarity;
+   } het_pwm_config_t;
 
-API 介绍
---------
+函数声明与参数
+--------------
 
-.. doxygenfile:: het_pwm.h
-   :project: bt8790
-   :sections: func
+.. index:: single: het_pwm_init
+
+.. rst-class:: api-entry
+
+het_pwm_init
+^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_pwm_init(het_pwm_config_t *p_pwm);
+
+pwm 配置
+
+* ``p_pwm`` pwm 配置句柄
+* **返回值** HET_OK : 操作成功
+
+.. index:: single: het_pwm_deinit
+
+.. rst-class:: api-entry
+
+het_pwm_deinit
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_pwm_deinit(het_pwm_id_t pwm_id);
+
+pwm 复位
+
+* ``pwm_id`` pwm ID号
+* **返回值** HET_OK : 操作成功
+
+.. index:: single: het_pwm_enable
+
+.. rst-class:: api-entry
+
+het_pwm_enable
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_pwm_enable(het_pwm_id_t pwm_id, uint8_t ch, uint8_t en);
+
+pwm 通道使能/禁用
+
+* ``pwm_id`` pwm 引脚 ID
+* ``ch`` pwm 通道号
+* ``en`` 使能标志
+* **返回值** HET_OK : 操作成功
+
+.. index:: single: het_pwm_set_duty
+
+.. rst-class:: api-entry
+
+het_pwm_set_duty
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_pwm_set_duty(het_pwm_id_t pwm_id, uint8_t ch, uint32_t duty_permile);
+
+设置 pwm 占空比
+
+* ``pwm_id`` pwm ID
+* ``ch`` pwm 通道号
+* ``duty_permile`` 占空比值 (百分比, 0~100)
+* **返回值** HET_OK : 操作成功
+
+.. index:: single: het_pwm_get_duty
+
+.. rst-class:: api-entry
+
+het_pwm_get_duty
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_pwm_get_duty(het_pwm_id_t pwm_id, uint8_t ch, uint32_t *p_duty_permile);
+
+获取 pwm 占空比
+
+* ``pwm_id`` pwm 引脚 ID
+* ``ch`` pwm 通道号
+* ``p_duty_permile`` 指向占空比的指针 (百分比, 0~100)
+* **返回值** HET_OK : 操作成功
+
+.. index:: single: het_pwm_set_frequency
+
+.. rst-class:: api-entry
+
+het_pwm_set_frequency
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_pwm_set_frequency(het_pwm_id_t pwm_id, uint8_t ch, uint32_t freq_hz);
+
+设置 pwm 频率
+
+* ``pwm_id`` pwm ID号
+* ``ch`` pwm 通道号
+* ``freq_hz`` 频率值 (Hz)
+* **返回值** HET_OK : 操作成功
+
+.. index:: single: het_pwm_get_frequency
+
+.. rst-class:: api-entry
+
+het_pwm_get_frequency
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_pwm_get_frequency(het_pwm_id_t pwm_id, uint8_t ch, uint32_t *freq_hz);
+
+获取 pwm 频率
+
+* ``pwm_id`` pwm ID号
+* ``ch`` pwm 通道号
+* ``freq_hz`` 指向频率值的指针 (Hz)
+* **返回值** HET_OK : 操作成功
+
+.. index:: single: het_pwm_def_cfg
+
+.. rst-class:: api-entry
+
+het_pwm_def_cfg
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_pwm_config_t het_pwm_def_cfg(void);
+
+获取 pwm 默认配置
+
+* **返回值** het_pwm_config_t : pwm 默认配置结构

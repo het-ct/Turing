@@ -4,24 +4,11 @@ SPI 与 UART 示例
 SPI
 ---
 
-``platform/examples/hal/example_spi.c`` 包含同步发送、DMA 异步发送以及 W25Q 系列 Flash ID
-读取。示例默认使用 SPI1、4 MHz 和固定 PB 管脚组。切换目标板时必须同步修改 SCK、CS、MOSI、
-MISO、WP、HOLD 和片选有效电平。
+``application/tests/demo_hal/het_spi_test.c`` 对应 :doc:`../api/peripherals/spi`。当前 SPI1 节点只配置 MOSI。回读 Flash ID 前先核对 MISO、时钟和片选，不能直接套用全双工接线。
 
 UART
 ----
 
-``platform/examples/hal/example_uart.c`` 使用高速 UART、PB1/PB0、1.5 Mbps 和 DMA 接收缓冲区。
+``application/tests/demo_hal/het_uart_test.c`` 使用 ``HET_UART_ID_1``、9600 波特率、64 字节静态接收缓冲和回调。这里的速率只用于示例。
 
-.. code-block:: c
-
-   het_uart_handle_t uart = het_uart_def_cfg();
-   uart.id = HET_UART_ID_H0;
-   uart.tx_pin = HET_GPIO_PIN_PB1;
-   uart.rx_pin = HET_GPIO_PIN_PB0;
-   uart.baud = 1500000;
-   uart.rx_buf = rx_buffer;
-   uart.rx_buf_len = sizeof(rx_buffer);
-   return het_uart_init(&uart);
-
-API 见 :doc:`../api/peripherals/spi` 和 :doc:`../api/peripherals/uart`。
+回环测试时确认引脚空闲，按板卡电平连接 TX、RX。在回调中按 ``p_data`` 和 ``len`` 复制收到的数据，再由任务核对内容。``het_uart_read`` 返回时数据可能尚未到达，参见 :doc:`../api/peripherals/uart`。

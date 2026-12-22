@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -23,17 +23,17 @@
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="PWM 脉宽调制（het_pwm.h）" href="pwm.html" />
-    <link rel="prev" title="IIC 总线（het_iic.h）" href="iic.html" /> 
+    <link rel="prev" title="IIC 总线（het_iic.h）" href="iic.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -51,19 +51,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API 参考</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../index.html#id1">目录</a><ul class="current">
-<li class="toctree-l3 current"><a class="reference internal" href="index.html">外设 HAL（片内外设）</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="index.html#id1">HAL 分层</a></li>
-<li class="toctree-l4 current"><a class="reference internal" href="index.html#id2">片内外设</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API接口</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">片内外设 HAL</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="adc.html">ADC 模数转换（het_adc.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dac.html">DAC 数模转换（het_dac.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gpio.html">GPIO 通用输入输出（het_gpio.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iic.html">IIC 总线（het_iic.h）</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">LCD 显示控制器（het_lcd.h）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">函数声明与参数</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../middleware.html">中间件 API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../cbb.html">CBB API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../ui.html">UI API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../services.html">服务 API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pwm.html">PWM 脉宽调制（het_pwm.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qdec.html">QDEC 正交解码器（het_qdec.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="spi.html">SPI 串行外设接口（het_spi.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html">Timer 定时器（het_timer.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uart.html">UART 异步串口（het_uart.h）</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../middleware.html">中间件 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">统一服务 API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">示例</a></li>
@@ -87,56 +95,103 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../index.html">API 参考</a></li>
-          <li class="breadcrumb-item"><a href="index.html">外设 HAL（片内外设）</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API接口</a></li>
+          <li class="breadcrumb-item"><a href="index.html">片内外设 HAL</a></li>
       <li class="breadcrumb-item active">LCD 显示控制器（het_lcd.h）</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../../en/guide/api/peripherals/lcd.html">English</option><option value="../../../../zh/guide/api/peripherals/lcd.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="lcd-het-lcd-h">
 <h1>LCD 显示控制器（het_lcd.h）<a class="headerlink" href="#lcd-het-lcd-h" title="Link to this heading"></a></h1>
-<p>源文件：<code class="docutils literal notranslate"><span class="pre">platform/hal/api/het_lcd.h</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">sdk/include/hal_api/het_lcd.h</span></code></p>
+<p>面板驱动使用 <code class="docutils literal notranslate"><span class="pre">lcd_drv_t</span></code>，需核对屏幕型号、复位、总线和时序。产品亮度偏好请使用 <a class="reference internal" href="../services.html"><span class="doc">统一服务 API</span></a>。以下列出 LCD 控制接口，底层 TFT 总线操作由驱动管理。</p>
 <section id="id1">
-<h2>概述<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>Het-X1 LCD 控制器支持串行/并行 RGB、8080、DSPI、QSPI 和 3/4 线 SPI 等接口，并支持多种像素格式及 GPU 渲染结果输出。</p>
-</section>
-<section id="id2">
-<h2>用法<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>准备与面板匹配的驱动描述后初始化 LCD，再配置亮度、传输时序和 TE 模式。面板命令与像素传输应遵守具体屏幕的数据手册。</p>
-</section>
-<section id="id3">
-<h2>典型流程<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<ol class="arabic simple">
-<li><p>获取默认配置或准备板级配置。</p></li>
-<li><p>初始化外设并检查返回值。</p></li>
-<li><p>执行读写、控制或回调注册操作。</p></li>
-<li><p>停止异步来源并反初始化外设。</p></li>
-</ol>
-</section>
-<section id="id4">
-<h2>示例<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"het_lcd.h"</span>
-
-<span class="kt">int</span><span class="w"> </span><span class="nf">display_start</span><span class="p">(</span><span class="n">lcd_drv_t</span><span class="w"> </span><span class="o">*</span><span class="n">driver</span><span class="p">,</span><span class="w"> </span><span class="n">u8</span><span class="w"> </span><span class="n">brightness</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_lcd_init</span><span class="p">(</span><span class="n">driver</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HET_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">het_lcd_set_brightness</span><span class="p">(</span><span class="n">brightness</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="nf">display_stop</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">het_lcd_deinit</span><span class="p">();</span>
-<span class="p">}</span>
+<h2>函数声明与参数<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-lcd-init">
+<span id="index-0"></span><span id="c.het_lcd_init"></span><h3>het_lcd_init<a class="headerlink" href="#het-lcd-init" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_lcd_init</span><span class="p">(</span><span class="n">lcd_drv_t</span><span class="w"> </span><span class="o">*</span><span class="n">drv</span><span class="p">);</span>
 </pre></div>
 </div>
+<p>初始化 LCD 驱动</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">drv</span></code> LCD 驱动结构体指针</p></li>
+<li><p><strong>返回值</strong> 初始化结果，0 表示成功</p></li>
+</ul>
 </section>
-<section id="api">
-<h2>API 介绍<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-lcd-deinit">
+<span id="index-1"></span><span id="c.het_lcd_deinit"></span><h3>het_lcd_deinit<a class="headerlink" href="#het-lcd-deinit" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">het_lcd_deinit</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>反初始化 LCD 驱动</p>
+</section>
+<section class="api-entry" id="het-lcd-read-id">
+<span id="index-2"></span><span id="c.het_lcd_read_id"></span><h3>het_lcd_read_id<a class="headerlink" href="#het-lcd-read-id" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint32_t</span><span class="w"> </span><span class="nf">het_lcd_read_id</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>读取 LCD ID</p>
+<ul class="simple">
+<li><p><strong>返回值</strong> LCD ID 值</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-lcd-set-brightness">
+<span id="index-3"></span><span id="c.het_lcd_set_brightness"></span><h3>het_lcd_set_brightness<a class="headerlink" href="#het-lcd-set-brightness" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_lcd_set_brightness</span><span class="p">(</span><span class="n">u8</span><span class="w"> </span><span class="n">brightness</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>设置 LCD 亮度</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">brightness</span></code> 亮度值</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-lcd-set-temode">
+<span id="index-4"></span><span id="c.het_lcd_set_temode"></span><h3>het_lcd_set_temode<a class="headerlink" href="#het-lcd-set-temode" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">het_lcd_set_temode</span><span class="p">(</span><span class="n">u8</span><span class="w"> </span><span class="n">mode</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>设置 TE 模式</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mode</span></code> TE 模式</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-lcd-bglight-en">
+<span id="index-5"></span><span id="c.het_lcd_bglight_en"></span><h3>het_lcd_bglight_en<a class="headerlink" href="#het-lcd-bglight-en" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">het_lcd_bglight_en</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>开启背光电源门控</p>
+</section>
+<section class="api-entry" id="het-lcd-set-baud">
+<span id="index-6"></span><span id="c.het_lcd_set_baud"></span><h3>het_lcd_set_baud<a class="headerlink" href="#het-lcd-set-baud" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">het_lcd_set_baud</span><span class="p">(</span><span class="n">u8</span><span class="w"> </span><span class="n">baud1</span><span class="p">,</span><span class="w"> </span><span class="n">u8</span><span class="w"> </span><span class="n">baud2</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>设置 SPI 波特率</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">baud1</span></code> 波特率 1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">baud2</span></code> 波特率 2</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-lcd-bglight-first-set-check">
+<span id="index-7"></span><span id="c.het_lcd_bglight_first_set_check"></span><h3>het_lcd_bglight_first_set_check<a class="headerlink" href="#het-lcd-bglight-first-set-check" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">het_lcd_bglight_first_set_check</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>背光首次设置检查</p>
+</section>
+<section class="api-entry" id="het-lcd-te-isr">
+<span id="index-8"></span><span id="c.het_lcd_te_isr"></span><h3>het_lcd_te_isr<a class="headerlink" href="#het-lcd-te-isr" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">het_lcd_te_isr</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>LCD TE 中断服务函数</p>
+</section>
 </section>
 </section>
 
@@ -152,14 +207,14 @@
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -170,7 +225,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

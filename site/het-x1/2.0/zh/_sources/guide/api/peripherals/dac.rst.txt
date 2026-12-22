@@ -1,46 +1,132 @@
 DAC 数模转换（het_dac.h）
 =========================
 
-源文件：``platform/hal/api/het_dac.h``
+``sdk/include/hal_api/het_dac.h``
 
-概述
-----
+本版 X1 提供弱定义的 ``het_dac_plat_*``，默认返回 0（失败）。接入前检查目标库是否覆盖平台函数。DAC 返回正值才表示成功或已启动。初始化时显式传入实例与配置。确认通道与输出范围，使用缓冲写入时保持数据有效，停止输出后再注销回调和释放实例。
 
-DAC 用于输出可编程模拟电平或连续采样数据，可服务于音频、波形和模拟控制场景。实际通道、精度和输出范围以板级实现为准。
+函数声明与参数
+--------------
 
-用法
-----
+.. index:: single: het_dac_def_cfg
 
-取得默认配置后初始化指定 DAC 实例，通过单点写入或缓冲区写入输出数据，完成后反初始化。
+.. rst-class:: api-entry
 
-典型流程
---------
-
-#. 获取默认配置或准备板级配置。
-#. 初始化外设并检查返回值。
-#. 执行读写、控制或回调注册操作。
-#. 停止异步来源并反初始化外设。
-
-示例
-----
+het_dac_def_cfg
+^^^^^^^^^^^^^^^
 
 .. code-block:: c
 
-   #include "het_dac.h"
+   het_dac_config_t het_dac_def_cfg(void);
 
-   int dac_write_value(het_dac_id_t id, uint8_t channel, uint32_t value)
-   {
-       het_dac_config_t cfg = het_dac_def_cfg();
-       int ret = het_dac_init(id, &cfg);
-       if (ret != HET_OK) return ret;
-       ret = het_dac_write(id, channel, value);
-       het_dac_deinit(id);
-       return ret;
-   }
+获取 DAC 默认配置。
 
-API 介绍
---------
+* **返回值** 默认配置：12 位分辨率、内部参考、轮询模式。
 
-.. doxygenfile:: het_dac.h
-   :project: bt8790
-   :sections: func
+.. index:: single: het_dac_init
+
+.. rst-class:: api-entry
+
+het_dac_init
+^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_dac_init(het_dac_id_t id, const het_dac_config_t *config);
+
+初始化 DAC 实例。
+
+* ``id`` DAC 实例 ID，例如 HET_DAC_ID_0。
+* ``config`` DAC 配置参数（分辨率、参考电压、传输模式）。
+* **返回值** ret > 0 成功；ret == 0 失败；ret < 0 为 het_err_t 错误码。
+
+.. index:: single: het_dac_deinit
+
+.. rst-class:: api-entry
+
+het_dac_deinit
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_dac_deinit(het_dac_id_t id);
+
+反初始化 DAC 实例。
+
+* ``id`` DAC 实例 ID。
+* **返回值** ret > 0 成功；ret == 0 失败；ret < 0 为 het_err_t 错误码。
+
+.. index:: single: het_dac_write
+
+.. rst-class:: api-entry
+
+het_dac_write
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_dac_write(het_dac_id_t id, uint8_t channel, uint32_t value);
+
+按初始化传输模式输出单通道原始 DAC 值。
+
+* ``id`` DAC 实例 ID。
+* ``channel`` DAC 通道号。
+* ``value`` 原始输出值。
+* **返回值** ret > 0 成功或已启动；ret == 0 失败；ret < 0 为 het_err_t 错误码。
+
+.. index:: single: het_dac_write_buffer
+
+.. rst-class:: api-entry
+
+het_dac_write_buffer
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_dac_write_buffer(
+       het_dac_id_t id,
+       uint8_t channel,
+       const uint16_t *data,
+       uint16_t len);
+
+按初始化传输模式输出波形缓冲区。
+
+* ``id`` DAC 实例 ID。
+* ``channel`` DAC 通道号。
+* ``data`` 波形数据缓冲区。
+* ``len`` 数据长度。
+* **返回值** ret > 0 成功或已启动；ret == 0 失败；ret < 0 为 het_err_t 错误码。
+
+.. index:: single: het_dac_register_cb
+
+.. rst-class:: api-entry
+
+het_dac_register_cb
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_dac_register_cb(het_dac_id_t id, het_dac_cb_t cb, void *user_ctx);
+
+注册 DAC 事件回调。
+
+* ``id`` DAC 实例 ID。
+* ``cb`` 回调函数。
+* ``user_ctx`` 用户上下文。
+* **返回值** ret > 0 成功；ret == 0 失败；ret < 0 为 het_err_t 错误码。
+
+.. index:: single: het_dac_unregister_cb
+
+.. rst-class:: api-entry
+
+het_dac_unregister_cb
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   int het_dac_unregister_cb(het_dac_id_t id);
+
+注销 DAC 事件回调。
+
+* ``id`` DAC 实例 ID。
+* **返回值** ret > 0 成功；ret == 0 失败；ret < 0 为 het_err_t 错误码。

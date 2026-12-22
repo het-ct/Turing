@@ -9,7 +9,7 @@ USB 控制和调试信号。完整表格较长且随料号和板卡版本变化�
 
 1. 根据实物料号选择封装和对应管脚表。
 2. 从原理图建立“芯片管脚—板卡网络—外设功能—软件宏”映射表。
-3. 在 ``projects/<project>/config.h`` 配置 ``CHIP_PACKAGE_SELECT`` 和 ``PORT_*``。
+3. 在 ``application/config/app/config.h`` 配置 ``CHIP_PACKAGE_SELECT`` 和 ``PORT_*``。
 4. 检查显示、触摸、摄像头、Flash、音频和调试口是否争用同一复用组。
 5. 上电后先验证默认电平，再逐个启用外设。
 

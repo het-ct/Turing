@@ -1,8 +1,9 @@
-演示工程
-========
+Demo projects
+=============
 
-演示工程是可独立编译的完整应用，与单一外设示例不同。当前仓库包含 ``watch320`` 和
-``haier_hmi`` 两个工程。
+This SDK includes the ``blank`` template. Open ``het-project.json`` to build the default ``application/`` project. See :doc:`../tools/vscode` and :doc:`../tools/build-download`.
+
+The demo projects below are not included in this SDK release. Updated templates are in development.
 
 .. toctree::
    :maxdepth: 2

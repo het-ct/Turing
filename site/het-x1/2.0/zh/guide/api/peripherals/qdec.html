@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e891653f" />
 
-  
+
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../../_static/documentation_options.js?v=8ba3eb92"></script>
@@ -23,17 +23,17 @@
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="SPI 串行外设接口（het_spi.h）" href="spi.html" />
-    <link rel="prev" title="PWM 脉宽调制（het_pwm.h）" href="pwm.html" /> 
+    <link rel="prev" title="PWM 脉宽调制（het_pwm.h）" href="pwm.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../../index.html" class="icon icon-home">
             Turing SDK开发手册
               <img src="../../../_static/het_logo.png" class="logo" alt="Logo"/>
@@ -51,19 +51,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API 参考</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../index.html#id1">目录</a><ul class="current">
-<li class="toctree-l3 current"><a class="reference internal" href="index.html">外设 HAL（片内外设）</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="index.html#id1">HAL 分层</a></li>
-<li class="toctree-l4 current"><a class="reference internal" href="index.html#id2">片内外设</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API接口</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">片内外设 HAL</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="adc.html">ADC 模数转换（het_adc.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dac.html">DAC 数模转换（het_dac.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gpio.html">GPIO 通用输入输出（het_gpio.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iic.html">IIC 总线（het_iic.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lcd.html">LCD 显示控制器（het_lcd.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pwm.html">PWM 脉宽调制（het_pwm.h）</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">QDEC 正交解码器（het_qdec.h）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">函数声明与参数</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../middleware.html">中间件 API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../cbb.html">CBB API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../ui.html">UI API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../services.html">服务 API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="spi.html">SPI 串行外设接口（het_spi.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html">Timer 定时器（het_timer.h）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uart.html">UART 异步串口（het_uart.h）</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../middleware.html">中间件 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">统一服务 API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">示例</a></li>
@@ -87,233 +95,145 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../index.html">API 参考</a></li>
-          <li class="breadcrumb-item"><a href="index.html">外设 HAL（片内外设）</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API接口</a></li>
+          <li class="breadcrumb-item"><a href="index.html">片内外设 HAL</a></li>
       <li class="breadcrumb-item active">QDEC 正交解码器（het_qdec.h）</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../../en/guide/api/peripherals/qdec.html">English</option><option value="../../../../zh/guide/api/peripherals/qdec.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="qdec-het-qdec-h">
 <h1>QDEC 正交解码器（het_qdec.h）<a class="headerlink" href="#qdec-het-qdec-h" title="Link to this heading"></a></h1>
-<p>源文件：<code class="docutils literal notranslate"><span class="pre">platform/hal/api/het_qdec.h</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">sdk/include/hal_api/het_qdec.h</span></code></p>
+<p>传入实例与配置，启动后读取计数和方向。软件解码路径需周期调用 <code class="docutils literal notranslate"><span class="pre">het_qdec_process</span></code>。清零前保存计数，退出时停止并注销回调。</p>
+<p>X1 状态接口成功返回 <code class="docutils literal notranslate"><span class="pre">HET_OK</span></code> （0）。默认配置函数返回配置结构。</p>
 <section id="id1">
-<h2>概述<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>Het-X1 集成 1 路正交解码器，可读取旋转编码器的计数和方向，适用于旋钮、滚轮和位置检测。</p>
-</section>
-<section id="id2">
-<h2>用法<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>取得默认配置并初始化实例后启动计数，周期读取计数值和方向。使用回调时先注册，停止后再反初始化。</p>
-</section>
-<section id="id3">
-<h2>典型流程<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<ol class="arabic simple">
-<li><p>获取默认配置或准备板级配置。</p></li>
-<li><p>初始化外设并检查返回值。</p></li>
-<li><p>执行读写、控制或回调注册操作。</p></li>
-<li><p>停止异步来源并反初始化外设。</p></li>
-</ol>
-</section>
-<section id="id4">
-<h2>示例<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"het_qdec.h"</span>
-
-<span class="kt">int</span><span class="w"> </span><span class="nf">qdec_read_count</span><span class="p">(</span><span class="n">het_qdec_id_t</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="o">*</span><span class="n">count</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">het_qdec_config_t</span><span class="w"> </span><span class="n">cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_qdec_def_cfg</span><span class="p">();</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_qdec_init</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">cfg</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HET_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_qdec_start</span><span class="p">(</span><span class="n">id</span><span class="p">))</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HET_OK</span><span class="p">)</span>
-<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_qdec_get_count</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
-<span class="w">    </span><span class="n">het_qdec_stop</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
-<span class="w">    </span><span class="n">het_qdec_deinit</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="p">}</span>
+<h2>函数声明与参数<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-qdec-def-cfg">
+<span id="index-0"></span><span id="c.het_qdec_def_cfg"></span><h3>het_qdec_def_cfg<a class="headerlink" href="#het-qdec-def-cfg" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_qdec_config_t</span><span class="w"> </span><span class="nf">het_qdec_def_cfg</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
 </pre></div>
 </div>
+<p>获取正交编码器默认配置。</p>
+<ul class="simple">
+<li><p><strong>返回值</strong> 默认配置：软件模式、滤波长度 4、软件扫描周期 1 ms，输入为 PA0 和 PA1。</p></li>
+</ul>
 </section>
-<section id="api">
-<h2>API 介绍<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
-<div class="breathe-sectiondef docutils container">
-<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_qdec_def_cfg">
-<span class="target" id="het__qdec_8h_1a01cd359cbe01c4ec4ef3c1af42f7e325"></span><span class="n"><span class="pre">het_qdec_config_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_qdec_def_cfg</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_qdec_def_cfg" title="Link to this definition"></a><br /></dt>
-<dd><p>获取正交编码器默认配置。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">返回<span class="colon">:</span></dt>
-<dd class="field-odd"><p>默认配置：硬件模式、滤波长度 4、软件扫描周期 1 ms，输入为 PA0 和 PA1。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_qdec_init">
-<span class="target" id="het__qdec_8h_1a6da16e178ec7877546cfd7f8c2144854"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_qdec_init</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_qdec_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">het_qdec_config_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">config</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_qdec_init" title="Link to this definition"></a><br /></dt>
-<dd><p>初始化正交编码器实例。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> -- <strong>[in]</strong> 编码器实例 ID；硬件模式仅支持 HET_QDEC_ID_HW。 </p></li>
-<li><p><strong>config</strong> -- <strong>[in]</strong> 编码器配置，不可为 NULL。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">返回<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 表示成功，否则返回 HET_ERR_* 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_qdec_deinit">
-<span class="target" id="het__qdec_8h_1ae83e48e7c78ce4f3a432bd2a15e79b93"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_qdec_deinit</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_qdec_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_qdec_deinit" title="Link to this definition"></a><br /></dt>
-<dd><p>反初始化正交编码器实例并释放相关资源。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> -- <strong>[in]</strong> 编码器实例 ID。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">返回<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 表示成功，否则返回 HET_ERR_* 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_qdec_start">
-<span class="target" id="het__qdec_8h_1a3806ada6d6ae08890a2e8e5e86dc96af"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_qdec_start</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_qdec_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_qdec_start" title="Link to this definition"></a><br /></dt>
-<dd><p>启动正交编码器计数和事件检测。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> -- <strong>[in]</strong> 编码器实例 ID。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">返回<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 表示成功，否则返回 HET_ERR_* 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_qdec_stop">
-<span class="target" id="het__qdec_8h_1a1624cafb05464f3c49a21c4f9debb499"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_qdec_stop</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_qdec_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_qdec_stop" title="Link to this definition"></a><br /></dt>
-<dd><p>停止正交编码器计数和事件检测。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> -- <strong>[in]</strong> 编码器实例 ID。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">返回<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 表示成功，否则返回 HET_ERR_* 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_qdec_get_count">
-<span class="target" id="het__qdec_8h_1a84c35a6086c9eb839948896845f3671c"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_qdec_get_count</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_qdec_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">count</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_qdec_get_count" title="Link to this definition"></a><br /></dt>
-<dd><p>获取编码器累计计数值。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> -- <strong>[in]</strong> 编码器实例 ID。 </p></li>
-<li><p><strong>count</strong> -- <strong>[out]</strong> 累计计数值输出指针；正向事件加一，反向事件减一。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">返回<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 表示成功，否则返回 HET_ERR_* 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_qdec_get_direction">
-<span class="target" id="het__qdec_8h_1ade169b739e8d584f5b80358e242c736f"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_qdec_get_direction</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_qdec_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <span class="n"><span class="pre">het_qdec_direction_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">direction</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_qdec_get_direction" title="Link to this definition"></a><br /></dt>
-<dd><p>获取编码器最近一次运动方向。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> -- <strong>[in]</strong> 编码器实例 ID。 </p></li>
-<li><p><strong>direction</strong> -- <strong>[out]</strong> 运动方向输出指针。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">返回<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 表示成功，否则返回 HET_ERR_* 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_qdec_clear_count">
-<span class="target" id="het__qdec_8h_1a0ad65755bf2c59fec04bd4fd0053f219"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_qdec_clear_count</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_qdec_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_qdec_clear_count" title="Link to this definition"></a><br /></dt>
-<dd><p>清零累计计数，并将运动方向重置为静止。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> -- <strong>[in]</strong> 编码器实例 ID。 </p></li>
-</ul>
-</dd>
-<dt class="field-even">返回<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 表示成功，否则返回 HET_ERR_* 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_qdec_register_cb">
-<span class="target" id="het__qdec_8h_1a8a1da87079d4a8c71e384a38177a2539"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_qdec_register_cb</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_qdec_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <span class="n"><span class="pre">het_qdec_cb_t</span></span><span class="w"> </span><span class="n"><span class="pre">cb</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">user_ctx</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_qdec_register_cb" title="Link to this definition"></a><br /></dt>
-<dd><p>注册编码器转动事件回调。 </p>
-<div class="admonition note">
-<p class="admonition-title">备注</p>
-<p>硬件模式下回调可能在中断上下文中执行。 </p>
+<section class="api-entry" id="het-qdec-init">
+<span id="index-1"></span><span id="c.het_qdec_init"></span><h3>het_qdec_init<a class="headerlink" href="#het-qdec-init" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_qdec_init</span><span class="p">(</span><span class="n">het_qdec_id_t</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">het_qdec_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">);</span>
+</pre></div>
 </div>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> -- <strong>[in]</strong> 编码器实例 ID。 </p></li>
-<li><p><strong>cb</strong> -- <strong>[in]</strong> 事件回调函数，不可为 NULL。 </p></li>
-<li><p><strong>user_ctx</strong> -- <strong>[in]</strong> 用户上下文，触发事件时原样传给回调函数。 </p></li>
+<p>初始化正交编码器实例。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> 编码器实例 ID；硬件模式仅支持 HET_QDEC_ID_HW。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">config</span></code> 编码器配置，不可为 NULL。</p></li>
+<li><p><strong>返回值</strong> HET_OK 表示成功，否则返回 HET 错误码。</p></li>
 </ul>
-</dd>
-<dt class="field-even">返回<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 表示成功，否则返回 HET_ERR_* 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_qdec_unregister_cb">
-<span class="target" id="het__qdec_8h_1a2e8b1d9b37b7c042f6b31c198f4821ad"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_qdec_unregister_cb</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">het_qdec_id_t</span></span><span class="w"> </span><span class="n"><span class="pre">id</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_qdec_unregister_cb" title="Link to this definition"></a><br /></dt>
-<dd><p>注销编码器转动事件回调。 </p>
-<dl class="field-list simple">
-<dt class="field-odd">参数<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>id</strong> -- <strong>[in]</strong> 编码器实例 ID。 </p></li>
+</section>
+<section class="api-entry" id="het-qdec-deinit">
+<span id="index-2"></span><span id="c.het_qdec_deinit"></span><h3>het_qdec_deinit<a class="headerlink" href="#het-qdec-deinit" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_qdec_deinit</span><span class="p">(</span><span class="n">het_qdec_id_t</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>反初始化正交编码器实例并释放相关资源。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> 编码器实例 ID。</p></li>
+<li><p><strong>返回值</strong> HET_OK 表示成功，否则返回 HET 错误码。</p></li>
 </ul>
-</dd>
-<dt class="field-even">返回<span class="colon">:</span></dt>
-<dd class="field-even"><p>HET_OK 表示成功，否则返回 HET_ERR_* 错误码。 </p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="c function">
-<dt class="sig sig-object c" id="c.het_qdec_process">
-<span class="target" id="het__qdec_8h_1ab1479afbeb430fb3a741214f6a0b0e70"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_qdec_process</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.het_qdec_process" title="Link to this definition"></a><br /></dt>
-<dd><p>对编码器的两个输入引脚执行一次采样和软件解码。 </p>
-<div class="admonition note">
-<p class="admonition-title">备注</p>
-<p>仅软件模式需要调用，建议按配置项 scan_ms 指定的周期调用。 实例无效、未初始化、未启动或处于硬件模式时，本函数不执行操作。 </p>
+</section>
+<section class="api-entry" id="het-qdec-start">
+<span id="index-3"></span><span id="c.het_qdec_start"></span><h3>het_qdec_start<a class="headerlink" href="#het-qdec-start" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_qdec_start</span><span class="p">(</span><span class="n">het_qdec_id_t</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+</pre></div>
 </div>
-</dd></dl>
-
+<p>启动正交编码器计数和事件检测。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> 编码器实例 ID。</p></li>
+<li><p><strong>返回值</strong> HET_OK 表示成功，否则返回 HET 错误码。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-qdec-stop">
+<span id="index-4"></span><span id="c.het_qdec_stop"></span><h3>het_qdec_stop<a class="headerlink" href="#het-qdec-stop" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_qdec_stop</span><span class="p">(</span><span class="n">het_qdec_id_t</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+</pre></div>
 </div>
+<p>停止正交编码器计数和事件检测。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> 编码器实例 ID。</p></li>
+<li><p><strong>返回值</strong> HET_OK 表示成功，否则返回 HET 错误码。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-qdec-get-count">
+<span id="index-5"></span><span id="c.het_qdec_get_count"></span><h3>het_qdec_get_count<a class="headerlink" href="#het-qdec-get-count" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_qdec_get_count</span><span class="p">(</span><span class="n">het_qdec_id_t</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="o">*</span><span class="n">count</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>获取编码器累计计数值。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> 编码器实例 ID。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">count</span></code> 累计计数值输出指针；正向事件加一，反向事件减一。</p></li>
+<li><p><strong>返回值</strong> HET_OK 表示成功，否则返回 HET 错误码。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-qdec-get-direction">
+<span id="index-6"></span><span id="c.het_qdec_get_direction"></span><h3>het_qdec_get_direction<a class="headerlink" href="#het-qdec-get-direction" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_qdec_get_direction</span><span class="p">(</span><span class="n">het_qdec_id_t</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">het_qdec_direction_t</span><span class="w"> </span><span class="o">*</span><span class="n">direction</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>获取编码器最近一次运动方向。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> 编码器实例 ID。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">direction</span></code> 运动方向输出指针。</p></li>
+<li><p><strong>返回值</strong> HET_OK 表示成功，否则返回 HET 错误码。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-qdec-clear-count">
+<span id="index-7"></span><span id="c.het_qdec_clear_count"></span><h3>het_qdec_clear_count<a class="headerlink" href="#het-qdec-clear-count" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_qdec_clear_count</span><span class="p">(</span><span class="n">het_qdec_id_t</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>清零累计计数，并将运动方向重置为静止。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> 编码器实例 ID。</p></li>
+<li><p><strong>返回值</strong> HET_OK 表示成功，否则返回 HET 错误码。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-qdec-register-cb">
+<span id="index-8"></span><span id="c.het_qdec_register_cb"></span><h3>het_qdec_register_cb<a class="headerlink" href="#het-qdec-register-cb" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_qdec_register_cb</span><span class="p">(</span><span class="n">het_qdec_id_t</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">het_qdec_cb_t</span><span class="w"> </span><span class="n">cb</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">user_ctx</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>注册编码器转动事件回调。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> 编码器实例 ID。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cb</span></code> 事件回调函数，不可为 NULL。（回调函数需增加 AT(.com_text.qdec) 修饰）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">user_ctx</span></code> 用户上下文，触发事件时原样传给回调函数。</p></li>
+<li><p><strong>返回值</strong> HET_OK 表示成功，否则返回 HET 错误码。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-qdec-unregister-cb">
+<span id="index-9"></span><span id="c.het_qdec_unregister_cb"></span><h3>het_qdec_unregister_cb<a class="headerlink" href="#het-qdec-unregister-cb" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_qdec_unregister_cb</span><span class="p">(</span><span class="n">het_qdec_id_t</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>注销编码器转动事件回调。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> 编码器实例 ID。</p></li>
+<li><p><strong>返回值</strong> HET_OK 表示成功，否则返回 HET 错误码。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-qdec-process">
+<span id="index-10"></span><span id="c.het_qdec_process"></span><h3>het_qdec_process<a class="headerlink" href="#het-qdec-process" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">het_qdec_process</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>对编码器的两个输入引脚执行一次采样和软件解码。</p>
+</section>
 </section>
 </section>
 
@@ -329,14 +249,14 @@
 
   <div role="contentinfo">
     <p>&#169; 版权所有 。
-      <span class="lastupdated">最后更新于 2026-09-18.
+      <span class="lastupdated">最后更新于 2026-12-22.
       </span></p>
   </div>
 
-  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
     由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
-   
+
 
 </footer>
         </div>
@@ -347,7 +267,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

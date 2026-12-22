@@ -1,26 +1,67 @@
 编译、下载与调试
 ================
 
-编译
-----
+在 HET-IDE 中打开 HET-X1 工程，执行 **构建** 。首次上板建议分开执行构建、烧录和监视，便于确定故障发生在哪一步。
+
+在 PowerShell 构建
+------------------
+
+独立终端需要能从 ``PATH`` 找到 Make 和 RV32 工具链。进入包含 ``makefile`` 的根目录，执行以下检查和完整构建。
 
 .. code-block:: powershell
 
-   cd .\projects\watch320
-   python gen-srclist.py
-   make
+   make --version
+   Get-Command riscv32-elf-gcc, riscv32-elf-ld, riscv32-elf-objcopy, riscv32-elf-xmaker
+   make PROJECT=application
 
-固件位于 ``Output/bin/app.dcf``。编译前检查 ``config.h``，编译后保存工具链版本、Git 提交、
-构建日志和固件校验值。
+默认 ``make`` 构建同一个应用。``make PROJECT=application link`` 只链接 ELF，不能据此判断 DCF 已更新。需要清除旧产物时，先归档调试文件，再执行 ``make PROJECT=application rebuild``。
 
-下载
-----
+核对产物
+--------
 
-当前工程输出目录包含 Downloader 工具。选择与目标板匹配的 ``app.dcf``，关闭串口占用后下载，
-复位并核对启动日志。串口下载参数、加密烧录和强制恢复手册 **待开发**。
+* ``dist/application/app.dcf`` — 完整下载包，配套配置为 ``dist/application/Settings/HeT_X1.setting``。专用板使用交付指定的配置。
+* ``dist/application/app.rv32`` — 带符号 ELF。``build/application/map.txt`` 用于检查链接布局。
+* ``dist/application/app.bin`` — 裸二进制。仅在已确认写入地址、擦除范围和资源布局时使用。
 
-调试
-----
+烧录和监视
+----------
 
-串口日志至少输出固件版本、板型、复位原因和关键初始化错误。BLE 无线终端、性能监控、一键日志
-解析和自动化测试软件在说明书中属于规划能力，**待开发**。
+1. 检查板型、电源和下载线，按板卡说明进入下载模式。选择实际的 COM 端口，释放占用它的监视器。
+2. 在 HET-IDE 选择 **烧录** 。使用配套下载器时，选择同一次构建的 DCF 和 setting 文件。保持供电，等待工具明确报告该端口成功。
+3. 复位后选择日志端口，按工程配置设置波特率，打开 **监视** 。确认启动版本、首页、触摸和目标外设。默认 ``USB_SD_UPDATE_EN=0``，不使用 U 盘或 SD 卡离线升级。
+
+电脑只连接一个串口时，插件可自动识别。多端口时，点击底部 HET-IDE 面板中的 **端口** ，按设备管理器中的名称和编号选择。图中 COM3 仅为示例。
+
+.. figure:: /_static/img/het-flash-port.png
+   :alt: 从开发工具箱或底部工具栏烧录。
+   :align: center
+   :class: manual-figure
+
+   从开发工具箱或底部工具栏烧录。
+
+在 **串口监视** 中核对波特率、数据位、校验和停止位，点击 **开始** 后复位开发板。需要提交问题时保存完整启动日志。再次烧录前先停止共用端口的监视。
+
+一键部署与 Map 分析
+-------------------
+
+* 已连接目标板且端口正确时，点击 **一键部署** 连续完成构建和烧录。若构建失败，先检查构建日志。
+* 完成链接后，打开 **开发工具箱 → Map 分析** ，确认当前文件为 ``build/application/map.txt``。查看 Flash/ROM、SRAM 和最大段，按输出段排名定位占用增长。重新构建后点击 **重新分析** 。
+
+.. figure:: /_static/img/het-map-analysis.png
+   :alt: Map 分析展示当前构建的段大小，图中数值仅作示例。
+   :align: center
+   :class: manual-figure
+
+   Map 分析展示当前构建的段大小，图中数值仅作示例。
+
+解析异常地址
+------------
+
+保留原始日志和本次 ELF。把下面的示例地址替换为日志中的程序地址，重新编译得到的 ELF 不能用于旧固件。
+
+.. code-block:: powershell
+
+   Get-FileHash dist/application/app.dcf -Algorithm SHA256
+   riscv32-elf-addr2line -e dist/application/app.rv32 -a -f 10016236 10016db6
+
+遇到问题见 :doc:`../reference/faq`。
