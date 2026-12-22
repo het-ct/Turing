@@ -24,5 +24,7 @@
 .. toctree::
    :hidden:
 
+   ../api/middleware
+   ../api/cbb
    ../cbb/index
    ../widgets/index

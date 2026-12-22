@@ -10,7 +10,7 @@ X1 status calls return ``HET_OK`` (0) on success. Configuration factories return
 .. code-block:: c
 
    #include "het_err.h"
-   #include "het_gpio.h"
+   #include "hal_api/het_gpio.h"
 
    int drive_high(het_gpio_id_t pin)
    {
@@ -27,8 +27,6 @@ X1 status calls return ``HET_OK`` (0) on success. Configuration factories return
 
 Configuration
 -------------
-
-
 
 .. code-block:: c
 

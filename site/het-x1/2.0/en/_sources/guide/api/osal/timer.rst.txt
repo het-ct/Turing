@@ -1,0 +1,85 @@
+Software timers (het_os_timer.h)
+================================
+
+``sdk/include/osal_api/het_os_timer.h``
+
+X1 shares four software timer slots. Callbacks run on the GUI loop and should stay short. Use a positive initial delay and a zero period for one-shot operation. For microsecond timing see :doc:`../peripherals/timer`.
+
+Function reference
+------------------
+
+.. index:: single: het_os_timer_create
+
+.. rst-class:: api-entry
+
+het_os_timer_create
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_timer_create(
+       het_os_timer_cb_t callback,
+       void *user,
+       het_os_timer_t *out_timer);
+
+.. index:: single: het_os_timer_start
+
+.. rst-class:: api-entry
+
+het_os_timer_start
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_timer_start(
+       het_os_timer_t timer,
+       uint32_t first_ms,
+       uint32_t period_ms);
+
+.. index:: single: het_os_timer_stop
+
+.. rst-class:: api-entry
+
+het_os_timer_stop
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_timer_stop(het_os_timer_t timer);
+
+.. index:: single: het_os_timer_destroy
+
+.. rst-class:: api-entry
+
+het_os_timer_destroy
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_timer_destroy(het_os_timer_t *timer);
+
+.. index:: single: het_os_timer_get_info
+
+.. rst-class:: api-entry
+
+het_os_timer_get_info
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_timer_get_info(
+       het_os_timer_t timer,
+       het_os_timer_info_t *out_info);
+
+.. index:: single: het_os_timer_get_overrun
+
+.. rst-class:: api-entry
+
+het_os_timer_get_overrun
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_timer_get_overrun(het_os_timer_t timer, uint32_t *out_overrun);
+
+**Unavailable on X1**　Valid arguments return ``HET_ERR_COMMON_NOT_SUPPORTED``.

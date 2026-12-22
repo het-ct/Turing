@@ -117,7 +117,8 @@ het_label_set_text_fmt
 设置标签控件的文本，使用格式化字符串
 
 * ``obj`` 标签控件指针
-* ``fmt`` 格式化字符串
+* ``fmt`` UTF-8 格式字符串。格式化后的字符数不能超过创建时的 max_word_cnt，内部缓冲区为 256 字节。
+* ``...`` 与格式说明符一一对应的可变参数。
 
 .. index:: single: het_label_set_align
 
@@ -147,7 +148,7 @@ het_label_set_font
 
    void het_label_set_font(void * obj, const uint32_t font);
 
-设置标签控件的字体
+设置标签控件的字体。请先设置字体，再写入文本，以免原有文本被清空。
 
 * ``obj`` 标签控件指针
 * ``font`` 字体
@@ -278,7 +279,7 @@ het_label_get_long_mode
 获取标签控件的长文本模式
 
 * ``obj`` 组件对象，必须是本接口对应的有效对象。
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 标签控件的长文本模式。
 
 .. index:: single: het_label_get_scroll_duration
 
@@ -294,4 +295,4 @@ het_label_get_scroll_duration
 获取标签控件的滚动总时长
 
 * ``obj`` 标签控件指针
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 滚动总时长。0 表示由组件自动计算。

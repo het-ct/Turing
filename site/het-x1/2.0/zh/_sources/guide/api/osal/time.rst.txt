@@ -1,0 +1,60 @@
+时间与时钟 (het_os_time.h)
+==========================
+
+``sdk/include/osal_api/het_os_time.h``
+
+测量耗时用两次 ``het_os_now_ms`` 的差值。X1 只支持查询单调时钟的分辨率，实时时钟返回 ``HET_ERR_COMMON_NOT_SUPPORTED``。
+
+函数原型与参数
+--------------
+
+.. index:: single: het_os_sleep_ms
+
+.. rst-class:: api-entry
+
+het_os_sleep_ms
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sleep_ms(uint32_t delay_ms);
+
+当前线程休眠
+
+* ``delay_ms`` （输入）相对休眠毫秒数，0 为立即返回。正值允许调度造成的延后。
+* **返回值** 0 表示成功。失败返回统一错误码。中断重试沿用剩余时间或原截止时间，不因重试重新完整计时。
+
+.. index:: single: het_os_now_ms
+
+.. rst-class:: api-entry
+
+het_os_now_ms
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_now_ms(uint64_t *out_ms);
+
+读取单调毫秒值
+
+* ``out_ms`` （输出）非空输出地址，成功写入本次启动期间的单调毫秒值。失败不提供有效时间。
+* **返回值** 0 表示成功。失败返回统一错误码。结果不是 UTC，不默认承诺跨深度休眠累计时间一致。
+
+.. index:: single: het_os_clock_get_resolution
+
+.. rst-class:: api-entry
+
+het_os_clock_get_resolution
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_clock_get_resolution(
+       het_os_clock_t clock,
+       uint64_t *out_resolution_ns);
+
+查询分辨率
+
+* ``clock`` （输入）公共时钟枚举，选择单调或实时时钟，不直接使用原生 clockid。
+* ``out_resolution_ns`` （输出）非空输出地址，成功返回时钟分辨率，单位 ns。不是实际调度唤醒延迟。
+* **返回值** 0 表示成功。失败返回统一错误码，如无效时钟或不支持。

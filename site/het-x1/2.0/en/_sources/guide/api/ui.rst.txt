@@ -18,4 +18,23 @@ Include ``sdk/include/ui_api/het_api_ui.h``. Constructors differ by widget. A la
 
 ``het_ui_types.h`` defines the default rectangle fields ``x/y/wid/hei``. Where native types already exist, configure ``HET_UI_PLATFORM_TYPES_HEADER`` for the platform bridge. Avoid mixing same-named private and public widget headers.
 
-See :doc:`../widgets/index` for signatures and :doc:`../tools/gui-tools` for design, generation and simulation.
+The 15 widget groups expose 240 functions. Create the page or form first. Keep the pool, page and external text buffers alive while the widget is in use. For design and simulation see :doc:`../tools/gui-tools`.
+
+.. toctree::
+   :maxdepth: 1
+
+   ../widgets/arc
+   ../widgets/bar
+   ../widgets/button
+   ../widgets/checkbox
+   ../widgets/dropdown
+   ../widgets/flex
+   ../widgets/grid
+   ../widgets/image
+   ../widgets/keyboard
+   ../widgets/label
+   ../widgets/led
+   ../widgets/roller
+   ../widgets/slider
+   ../widgets/switch
+   ../widgets/textarea

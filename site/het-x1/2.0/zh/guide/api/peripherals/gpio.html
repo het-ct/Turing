@@ -52,7 +52,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">开发者指南</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">API接口</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">片内外设 HAL</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">HAL API</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="adc.html">ADC 模数转换（het_adc.h）</a></li>
 <li class="toctree-l3"><a class="reference internal" href="dac.html">DAC 数模转换（het_dac.h）</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">GPIO 通用输入输出（het_gpio.h）</a><ul>
@@ -69,10 +69,9 @@
 <li class="toctree-l3"><a class="reference internal" href="uart.html">UART 异步串口（het_uart.h）</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../middleware.html">中间件 API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../services.html">统一服务 API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">示例</a></li>
@@ -97,7 +96,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">API接口</a></li>
-          <li class="breadcrumb-item"><a href="index.html">片内外设 HAL</a></li>
+          <li class="breadcrumb-item"><a href="index.html">HAL API</a></li>
       <li class="breadcrumb-item active">GPIO 通用输入输出（het_gpio.h）</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -113,7 +112,7 @@
 <p>初始化前设置 <code class="docutils literal notranslate"><span class="pre">pin</span></code>、<code class="docutils literal notranslate"><span class="pre">mode</span></code> 和默认电平。输入中断通过 <code class="docutils literal notranslate"><span class="pre">irq_trigger</span></code>、<code class="docutils literal notranslate"><span class="pre">callback</span></code> 配置。见 <a class="reference internal" href="../../examples/hal-gpio.html"><span class="doc">GPIO 外设示例</span></a>。</p>
 <p>X1 状态接口成功返回 <code class="docutils literal notranslate"><span class="pre">HET_OK</span></code> （0）。默认配置函数返回配置结构。</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"het_err.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"het_gpio.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hal_api/het_gpio.h"</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">drive_high</span><span class="p">(</span><span class="n">het_gpio_id_t</span><span class="w"> </span><span class="n">pin</span><span class="p">)</span>
 <span class="p">{</span>
@@ -150,10 +149,10 @@
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">het_gpio_init</span><span class="p">(</span><span class="n">het_gpio_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>gpio 配置</p>
+<p>配置 GPIO</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">config</span></code> gpio 配置句柄</p></li>
-<li><p><strong>返回值</strong> 0 : 操作成功</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">config</span></code> GPIO 配置结构指针</p></li>
+<li><p><strong>返回值</strong> 0 表示操作成功。</p></li>
 <li><p>HET_ERR_COMMON_NULL_PTR — 句柄为空</p></li>
 <li><p>HET_ERR_GPIO_INVALID_ID — 无效引脚ID</p></li>
 <li><p>HET_ERR_GPIO_INVALID_CHIP_PIN — 芯片引脚无效</p></li>
@@ -168,8 +167,8 @@
 </div>
 <p>反初始化 GPIO，恢复为高阻态</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">pin</span></code> GPIO pin id</p></li>
-<li><p><strong>返回值</strong> 0 : 操作成功</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pin</span></code> GPIO 引脚 ID</p></li>
+<li><p><strong>返回值</strong> 0 表示操作成功。</p></li>
 <li><p>HET_ERR_GPIO_INVALID_ID — 无效引脚ID</p></li>
 <li><p>HET_ERR_GPIO_INVALID_CHIP_PIN — 芯片引脚无效</p></li>
 </ul>
@@ -181,9 +180,9 @@
 </div>
 <p>设置 GPIO 输出电平</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">pin</span></code> GPIO pin id</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pin</span></code> GPIO 引脚 ID</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">level</span></code> 输出电平 0-低电平, 1-高电平</p></li>
-<li><p><strong>返回值</strong> 0 : 操作成功</p></li>
+<li><p><strong>返回值</strong> 0 表示操作成功。</p></li>
 <li><p>HET_ERR_GPIO_INVALID_ID — 无效引脚ID</p></li>
 <li><p>HET_ERR_GPIO_INVALID_CHIP_PIN — 芯片引脚无效</p></li>
 </ul>
@@ -195,9 +194,9 @@
 </div>
 <p>读取 GPIO 输入或输出锁存电平</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">pin</span></code> GPIO pin id</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pin</span></code> GPIO 引脚 ID</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">level</span></code> 电平输出指针 0-低电平, 1-高电平</p></li>
-<li><p><strong>返回值</strong> 0 : 操作成功</p></li>
+<li><p><strong>返回值</strong> 0 表示操作成功。</p></li>
 <li><p>HET_ERR_GPIO_INVALID_ID — 无效引脚ID</p></li>
 <li><p>HET_ERR_COMMON_NULL_PTR — level指针为空</p></li>
 <li><p>HET_ERR_GPIO_INVALID_CHIP_PIN — 芯片引脚无效</p></li>
@@ -208,9 +207,9 @@
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_gpio_config_t</span><span class="w"> </span><span class="nf">het_gpio_def_cfg</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>获取 gpio 默认配置</p>
+<p>获取 GPIO 默认配置</p>
 <ul class="simple">
-<li><p><strong>返回值</strong> het_gpio_config_t : gpio 默认配置结构</p></li>
+<li><p><strong>返回值</strong> 默认配置结构 <code class="docutils literal notranslate"><span class="pre">het_gpio_config_t</span></code>。</p></li>
 </ul>
 </section>
 </section>

@@ -52,13 +52,15 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">开发者指南</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">API接口</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">片内外设 HAL</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">HAL API</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="adc.html">ADC 模数转换（het_adc.h）</a></li>
 <li class="toctree-l3"><a class="reference internal" href="dac.html">DAC 数模转换（het_dac.h）</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gpio.html">GPIO 通用输入输出（het_gpio.h）</a></li>
 <li class="toctree-l3"><a class="reference internal" href="iic.html">IIC 总线（het_iic.h）</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">LCD 显示控制器（het_lcd.h）</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#id1">函数声明与参数</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">面板传输与帧边界</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">外部库与驱动对接</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="pwm.html">PWM 脉宽调制（het_pwm.h）</a></li>
@@ -68,10 +70,9 @@
 <li class="toctree-l3"><a class="reference internal" href="uart.html">UART 异步串口（het_uart.h）</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../middleware.html">中间件 API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../services.html">统一服务 API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">示例</a></li>
@@ -96,7 +97,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">API接口</a></li>
-          <li class="breadcrumb-item"><a href="index.html">片内外设 HAL</a></li>
+          <li class="breadcrumb-item"><a href="index.html">HAL API</a></li>
       <li class="breadcrumb-item active">LCD 显示控制器（het_lcd.h）</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -109,7 +110,7 @@
   <section id="lcd-het-lcd-h">
 <h1>LCD 显示控制器（het_lcd.h）<a class="headerlink" href="#lcd-het-lcd-h" title="Link to this heading"></a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">sdk/include/hal_api/het_lcd.h</span></code></p>
-<p>面板驱动使用 <code class="docutils literal notranslate"><span class="pre">lcd_drv_t</span></code>，需核对屏幕型号、复位、总线和时序。产品亮度偏好请使用 <a class="reference internal" href="../services.html"><span class="doc">统一服务 API</span></a>。以下列出 LCD 控制接口，底层 TFT 总线操作由驱动管理。</p>
+<p>面板驱动使用 <code class="docutils literal notranslate"><span class="pre">lcd_drv_t</span></code>，需核对屏幕型号、复位、总线和时序。产品亮度偏好请使用 <a class="reference internal" href="../services.html"><span class="doc">Service API</span></a>。以下列出 LCD 控制接口，底层 TFT 总线操作由驱动管理。</p>
 <section id="id1">
 <h2>函数声明与参数<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-lcd-init">
@@ -147,7 +148,8 @@
 </div>
 <p>设置 LCD 亮度</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">brightness</span></code> 亮度值</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">brightness</span></code> 传给面板驱动的亮度值。</p></li>
+<li><p><strong>返回值</strong> 成功时返回 <code class="docutils literal notranslate"><span class="pre">HET_OK</span></code>。未注册面板驱动或亮度回调时返回 <code class="docutils literal notranslate"><span class="pre">HET_ERR_LCD_INVALID_PARAM</span></code>。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-lcd-set-temode">
@@ -165,7 +167,7 @@
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">het_lcd_bglight_en</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>开启背光电源门控</p>
+<p>开启背光电源门控。使用 PWM 控制背光时此函数不生效。</p>
 </section>
 <section class="api-entry" id="het-lcd-set-baud">
 <span id="index-6"></span><span id="c.het_lcd_set_baud"></span><h3>het_lcd_set_baud<a class="headerlink" href="#het-lcd-set-baud" title="Link to this heading"></a></h3>
@@ -192,6 +194,42 @@
 </div>
 <p>LCD TE 中断服务函数</p>
 </section>
+<section class="api-entry" id="het-frame-count-get">
+<span id="index-9"></span><span id="c.het_frame_count_get"></span><h3>het_frame_count_get<a class="headerlink" href="#het-frame-count-get" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint32_t</span><span class="w"> </span><span class="nf">het_frame_count_get</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>返回开机以来的 TE 刷新累计次数。两次读数之差可用于计算采样期间的刷新帧数。当前 X1 的 HAL 源码中未找到此函数的定义，使用前请检查链接库。</p>
+</section>
+</section>
+<section id="id2">
+<h2>面板传输与帧边界<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>以下为面板驱动使用的低层辅助函数。<code class="docutils literal notranslate"><span class="pre">het_lcd_frame_start</span></code> 和 <code class="docutils literal notranslate"><span class="pre">het_lcd_frame_end</span></code> 标记帧边界。发送像素块时传入缓冲区、宽度和高度。带 <code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">inline</span></code> 的函数由头文件直接定义。</p>
+<div class="highlight-c notranslate" id="index-21"><span id="index-20"></span><span id="index-19"></span><span id="index-18"></span><span id="index-17"></span><span id="index-16"></span><span id="index-15"></span><span id="index-14"></span><span id="index-13"></span><span id="index-12"></span><span id="index-11"></span><span id="index-10"></span><div class="highlight"><pre><span></span><span class="n">tft_cb_t</span><span class="w"> </span><span class="o">*</span><span class="nf">het_tft_get_cb</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_send_byte</span><span class="p">(</span><span class="n">u8</span><span class="w"> </span><span class="n">val</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_send</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">uint</span><span class="w"> </span><span class="n">wid</span><span class="p">,</span><span class="w"> </span><span class="n">uint</span><span class="w"> </span><span class="n">hei</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">het_lcd_frame_start</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">het_lcd_frame_end</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_write_data_start</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_write_cmd</span><span class="p">(</span><span class="n">u8</span><span class="w"> </span><span class="n">cmd</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_write_cmd_type</span><span class="p">(</span><span class="n">u8</span><span class="w"> </span><span class="n">cmd</span><span class="p">,</span><span class="w"> </span><span class="n">tft_cmd_type</span><span class="w"> </span><span class="n">type</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_write_data</span><span class="p">(</span><span class="n">u8</span><span class="w"> </span><span class="n">data</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_write_end</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_cs_out</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">is_high</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_dc_out</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">is_high</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>外部库与驱动对接<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>外部库提供 SPI 传输函数，并调用驱动的帧开始和结束函数。应用层通常无需直接调用。</p>
+<div class="highlight-c notranslate" id="index-26"><span id="index-25"></span><span id="index-24"></span><span id="index-23"></span><span id="index-22"></span><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">tft_spi_sendbyte</span><span class="p">(</span><span class="n">u8</span><span class="w"> </span><span class="n">val</span><span class="p">);</span>
+<span class="k">extern</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">tft_spi_send</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">uint</span><span class="w"> </span><span class="n">wid</span><span class="p">,</span><span class="w"> </span><span class="n">uint</span><span class="w"> </span><span class="n">hei</span><span class="p">);</span>
+<span class="k">extern</span><span class="w"> </span><span class="n">u32</span><span class="w"> </span><span class="nf">tft_spi_getbyte</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">tft_frame_start</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">tft_frame_end</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
 </section>
 </section>
 

@@ -3,34 +3,15 @@ ADC analog-to-digital conversion (het_adc.h)
 
 ``sdk/include/hal_api/het_adc.h``
 
-Use ``HET_ADC_ID_0``. Initialize, enable and start conversion, then read the same channel. ``HET_ERR_COMMON_BUSY`` means data is pending. A successful read clears readiness.
+Use ``HET_ADC_ID_0`` on X1. Functions that return a status code report success with ``HET_OK`` (0).
 
-X1 status calls return ``HET_OK`` (0) on success. Configuration factories return a structure.
-
-.. code-block:: c
-
-   #include "het_err.h"
-   #include "het_adc.h"
-
-   int start_sample(het_adc_ch_t channel)
-   {
-       het_adc_config_t cfg = het_adc_def_cfg();
-       cfg.id = HET_ADC_ID_0;
-       cfg.ch = channel;
-       int rc = het_adc_init(&cfg);
-       if (rc != HET_OK) return rc;
-       rc = het_adc_enable(cfg.id, 1);
-       if (rc == HET_OK) rc = het_adc_start(cfg.id, channel);
-       if (rc != HET_OK) het_adc_deinit(cfg.id);
-       return rc;
-   }
-
-After conversion, read the result with ``het_adc_read``. Finish with ``het_adc_enable(id, 0)`` and ``het_adc_deinit(id)``.
+1. Call ``het_adc_def_cfg()`` to obtain the default configuration. Set the instance and channel, then call ``het_adc_init``.
+2. Enable the ADC with ``het_adc_enable(id, 1)`` and start conversion with ``het_adc_start(id, ch)``.
+3. Call ``het_adc_read`` for the same channel. Retry later if it returns ``HET_ERR_COMMON_BUSY``. A successful read clears the ready flag.
+4. When sampling is complete, call ``het_adc_enable(id, 0)`` followed by ``het_adc_deinit(id)``.
 
 Configuration
 -------------
-
-
 
 .. code-block:: c
 

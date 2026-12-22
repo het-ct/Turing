@@ -1,0 +1,266 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>消息队列 (het_os_queue.h) &mdash; Turing SDK开发手册 2.0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e891653f" />
+
+
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8ba3eb92"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/translations.js?v=beaddf03"></script>
+      <script src="../../../_static/language-switch.js?v=a682b188"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="软件定时器 (het_os_timer.h)" href="timer.html" />
+    <link rel="prev" title="信号量 (het_os_sem.h)" href="sem.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+          <a href="../../../index.html" class="icon icon-home">
+            Turing SDK开发手册
+              <img src="../../../_static/het_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div class="sdk-doc-selectors"><label class="sdk-chip-switch sdk-navigation-select"><span class="fa fa-cube" aria-hidden="true"></span><span class="sr-only">选择芯片</span><select aria-label="选择芯片"><option value="../../../../../../het-x1/2.0/zh/guide/api/osal/queue.html" selected>HET-X1</option></select></label><label class="sdk-version-switch sdk-navigation-select"><span class="fa fa-code-fork" aria-hidden="true"></span><span class="sr-only">选择版本</span><select aria-label="选择版本"><option value="../../../../../2.0/zh/guide/api/osal/queue.html" selected>v2.0</option><option value="../../../../../1.0/zh/guide/developer-guide/os.html">v1.0</option></select></label></div><div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start/index.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">开始使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">开发者指南</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API接口</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">OSAL API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="thread.html">线程与调度 (het_os_thread.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="time.html">时间与时钟 (het_os_time.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html">互斥锁 (het_os_mutex.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sem.html">信号量 (het_os_sem.h)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">消息队列 (het_os_queue.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">函数原型与参数</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html">软件定时器 (het_os_timer.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory.html">堆内存 (het_os_memory.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file.html">文件与目录 (het_os_file.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cond.html">条件变量 (het_os_cond.h)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../demo-projects/index.html">演示工程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform/index.html">硬件平台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/index.html">工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">支持与参考</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Turing SDK开发手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API接口</a></li>
+          <li class="breadcrumb-item"><a href="index.html">OSAL API</a></li>
+      <li class="breadcrumb-item active">消息队列 (het_os_queue.h)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../../en/guide/api/osal/queue.html">English</option><option value="../../../../zh/guide/api/osal/queue.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="het-os-queue-h">
+<h1>消息队列 (het_os_queue.h)<a class="headerlink" href="#het-os-queue-h" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">sdk/include/osal_api/het_os_queue.h</span></code></p>
+<p>队列按 FIFO 顺序复制固定长度的消息。若消息包含指针，调用方负责所指数据的生命周期。发送不等待，接收可指定超时。完整示例见 <a class="reference internal" href="../../developer-guide/os.html"><span class="doc">OSAL 线程、队列与定时器</span></a>。</p>
+<section id="id1">
+<h2>函数原型与参数<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-os-queue-create">
+<span id="index-0"></span><span id="c.het_os_queue_create"></span><h3>het_os_queue_create<a class="headerlink" href="#het-os-queue-create" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_create</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">message_size</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">capacity</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_queue</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>创建指定容量队列</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">message_size</span></code> （输入）每条消息的固定字节数，必须大于 0。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">capacity</span></code> （输入）最多容纳的消息条数，必须大于 0 且不超过后端能力。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_queue</span></code> （输出）传入非空地址。成功时由调用方持有新句柄，失败时置空。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码，如尺寸/容量非法、资源不足或后端不支持。尺寸计算需检查溢出。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-queue-send">
+<span id="index-1"></span><span id="c.het_os_queue_send"></span><h3>het_os_queue_send<a class="headerlink" href="#het-os-queue-send" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_send</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="n">queue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">message</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>立即发送消息副本</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">queue</span></code> （输入）有效固定长度 FIFO 队列。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">message</span></code> （输入）非空消息缓冲区，调用期间有效。复制字节，不深拷贝内部指针。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">size</span></code> （输入）发送字节数，必须等于创建时的 message_size。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。满队列立即返回暂不可用，不等待，不增加隐含发送超时。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-queue-recv">
+<span id="index-2"></span><span id="c.het_os_queue_recv"></span><h3>het_os_queue_recv<a class="headerlink" href="#het-os-queue-recv" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_recv</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="n">queue</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">message</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">buffer_capacity</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>等待接收消息</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">queue</span></code> （输入）有效固定长度 FIFO 队列。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">message</span></code> （输出）非空接收缓冲区，成功写入一条固定长度消息。失败时内容不保证有效。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">buffer_capacity</span></code> （输入）可写缓冲区字节数，不得小于创建时的 message_size。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">timeout_ms</span></code> （输入）等待时间，单位 ms，0 立即尝试，1..INT32_MAX 有限等待，UINT32_MAX 永久等待，其余值非法。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。空队列立即尝试返回暂不可用，有限等待到期返回超时。不静默截断。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-queue-destroy">
+<span id="index-3"></span><span id="c.het_os_queue_destroy"></span><h3>het_os_queue_destroy<a class="headerlink" href="#het-os-queue-destroy" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_destroy</span><span class="p">(</span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="o">*</span><span class="n">queue</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>销毁队列</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">queue</span></code> （输入/输出）拥有队列句柄的地址。仅用于动态创建且已停止并发使用的对象。销毁成功置空，失败保留句柄。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。先结束收发与等待者。队列中指针所指对象由业务所有者清理。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-queue-init">
+<span id="index-4"></span><span id="c.het_os_queue_init"></span><h3>het_os_queue_init<a class="headerlink" href="#het-os-queue-init" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_init</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_queue_storage_t</span><span class="w"> </span><span class="o">*</span><span class="n">storage</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">pool</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">pool_bytes</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">message_size</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">capacity</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_queue</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>X1 暂不支持</strong>　有效参数下返回 <code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NOT_SUPPORTED</span></code>。</p>
+<p>初始化调用方消息池</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">storage</span></code> （输入/输出）调用方提供的静态队列控制存储。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pool</span></code> （输入/输出）调用方消息池，按后端要求对齐。使用期间不得释放。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pool_bytes</span></code> （输入）池总字节数，含必要管理开销，不能简单等同 message_size × capacity。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">message_size</span></code> （输入）固定消息字节数，大于 0。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">capacity</span></code> （输入）容量条数，大于 0。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_queue</span></code> （输出）成功得到静态队列句柄，失败置空。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-queue-send-wait">
+<span id="index-5"></span><span id="c.het_os_queue_send_wait"></span><h3>het_os_queue_send_wait<a class="headerlink" href="#het-os-queue-send-wait" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_send_wait</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="n">queue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">message</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>X1 限制</strong>　仅支持 <code class="docutils literal notranslate"><span class="pre">timeout_ms</span> <span class="pre">=</span> <span class="pre">0</span></code>，等同于 <code class="docutils literal notranslate"><span class="pre">het_os_queue_send</span></code>。其他合法等待值返回 <code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NOT_SUPPORTED</span></code>。</p>
+<p>按指定等待时间发送消息</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">queue</span></code> （输入）支持等待发送扩展的队列。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">message</span></code> （输入）调用期间有效的非空消息地址。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">size</span></code> （输入）等于固定消息字节数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">timeout_ms</span></code> （输入）等待时间，单位 ms，0 立即尝试，1..INT32_MAX 有限等待，UINT32_MAX 永久等待，其余值非法。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-queue-get-info">
+<span id="index-6"></span><span id="c.het_os_queue_get_info"></span><h3>het_os_queue_get_info<a class="headerlink" href="#het-os-queue-get-info" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_get_info</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="n">queue</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_queue_info_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_info</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>读取消息大小、队列容量和当前消息数</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">queue</span></code> （输入）有效队列句柄。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_info</span></code> （输出）公共信息结构，包含消息字节数、容量和当前消息数。并发下为快照。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="sem.html" class="btn btn-neutral float-left" title="信号量 (het_os_sem.h)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="timer.html" class="btn btn-neutral float-right" title="软件定时器 (het_os_timer.h)" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。
+      <span class="lastupdated">最后更新于 2026-12-22.
+      </span></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

@@ -275,7 +275,7 @@ het_slider_get_value
 获取 slider 的当前值
 
 * ``obj`` slider 对象指针
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值**  slider 的当前值。
 
 .. index:: single: het_slider_get_min
 
@@ -291,7 +291,7 @@ het_slider_get_min
 获取 slider 的最小值
 
 * ``obj`` slider 对象指针
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值**  slider 的最小值。
 
 .. index:: single: het_slider_get_max
 
@@ -307,4 +307,4 @@ het_slider_get_max
 获取 slider 的最大值
 
 * ``obj`` slider 对象指针
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值**  slider 的最大值。

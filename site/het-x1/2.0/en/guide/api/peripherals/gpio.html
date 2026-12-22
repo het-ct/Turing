@@ -51,7 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">Developer Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">API Reference</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">Peripheral HAL</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">HAL API</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="adc.html">ADC analog-to-digital conversion (het_adc.h)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="dac.html">DAC digital-to-analog conversion (het_dac.h)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">GPIO general input and output (het_gpio.h)</a><ul>
@@ -68,10 +68,9 @@
 <li class="toctree-l3"><a class="reference internal" href="uart.html">UART asynchronous serial port (het_uart.h)</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../middleware.html">Middleware API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../services.html">Unified service API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
@@ -96,7 +95,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">API Reference</a></li>
-          <li class="breadcrumb-item"><a href="index.html">Peripheral HAL</a></li>
+          <li class="breadcrumb-item"><a href="index.html">HAL API</a></li>
       <li class="breadcrumb-item active">GPIO general input and output (het_gpio.h)</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -112,7 +111,7 @@
 <p>Set <code class="docutils literal notranslate"><span class="pre">pin</span></code>, <code class="docutils literal notranslate"><span class="pre">mode</span></code> and the initial level before initialization. Configure interrupts using <code class="docutils literal notranslate"><span class="pre">irq_trigger</span></code> and <code class="docutils literal notranslate"><span class="pre">callback</span></code>. See <a class="reference internal" href="../../examples/hal-gpio.html"><span class="doc">GPIO Peripheral Example</span></a>.</p>
 <p>X1 status calls return <code class="docutils literal notranslate"><span class="pre">HET_OK</span></code> (0) on success. Configuration factories return a structure.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"het_err.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"het_gpio.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hal_api/het_gpio.h"</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">drive_high</span><span class="p">(</span><span class="n">het_gpio_id_t</span><span class="w"> </span><span class="n">pin</span><span class="p">)</span>
 <span class="p">{</span>

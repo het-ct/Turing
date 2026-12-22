@@ -3,34 +3,15 @@ ADC 模数转换（het_adc.h）
 
 ``sdk/include/hal_api/het_adc.h``
 
-X1 使用 ``HET_ADC_ID_0``。初始化并使能后启动转换，按同一通道读取。数据未就绪返回 ``HET_ERR_COMMON_BUSY``，读取成功后就绪标志会清除。
+X1 使用 ``HET_ADC_ID_0``。以下操作中，返回状态码的函数以 ``HET_OK`` （0）表示成功。
 
-X1 状态接口成功返回 ``HET_OK`` （0）。默认配置函数返回配置结构。
-
-.. code-block:: c
-
-   #include "het_err.h"
-   #include "het_adc.h"
-
-   int start_sample(het_adc_ch_t channel)
-   {
-       het_adc_config_t cfg = het_adc_def_cfg();
-       cfg.id = HET_ADC_ID_0;
-       cfg.ch = channel;
-       int rc = het_adc_init(&cfg);
-       if (rc != HET_OK) return rc;
-       rc = het_adc_enable(cfg.id, 1);
-       if (rc == HET_OK) rc = het_adc_start(cfg.id, channel);
-       if (rc != HET_OK) het_adc_deinit(cfg.id);
-       return rc;
-   }
-
-转换完成后用 ``het_adc_read`` 读取结果。任务结束时调用 ``het_adc_enable(id, 0)`` 和 ``het_adc_deinit(id)``。
+1. 调用 ``het_adc_def_cfg()`` 获取默认配置，设置实例和通道，再调用 ``het_adc_init`` 初始化。
+2. 调用 ``het_adc_enable(id, 1)`` 使能 ADC，再调用 ``het_adc_start(id, ch)`` 启动转换。
+3. 调用 ``het_adc_read`` 读取同一通道。若返回 ``HET_ERR_COMMON_BUSY``，请稍后重试。读取成功后，就绪标志会清除。
+4. 采样结束后，依次调用 ``het_adc_enable(id, 0)`` 和 ``het_adc_deinit(id)``。
 
 配置结构
 --------
-
-
 
 .. code-block:: c
 
@@ -55,9 +36,10 @@ het_adc_init
 
    int het_adc_init(const het_adc_config_t *const config);
 
-初始化ADC
+初始化 ADC
 
-* ``config`` ADC配置指针
+* ``config`` ADC 配置指针。
+* **返回值** HET_OK 表示初始化成功，失败返回错误码。
 
 .. index:: single: het_adc_deinit
 
@@ -70,7 +52,10 @@ het_adc_deinit
 
    int het_adc_deinit(het_adc_id_t id);
 
-反初始化 ADC 通道
+释放 ADC 实例。
+
+* ``id`` 要释放的 ADC 实例 ID。
+* **返回值** HET_OK 表示成功，失败返回错误码。
 
 .. index:: single: het_adc_enable
 
@@ -83,11 +68,11 @@ het_adc_enable
 
    int het_adc_enable(het_adc_id_t id, uint8_t en);
 
-adc 通道控制
+使能或关闭 ADC
 
 * ``id`` ADC 实例 ID
-* ``en`` 控制信号
-* **返回值** HET_OK : 操作成功
+* ``en`` 传 1 使能，传 0 关闭。
+* **返回值** HET_OK 表示成功，失败返回错误码。
 
 .. index:: single: het_adc_start
 
@@ -103,7 +88,8 @@ het_adc_start
 启动 ADC 转换
 
 * ``id`` ADC 实例 ID
-* ``ch`` ADC 通道
+* ``ch`` ADC 通道。
+* **返回值** HET_OK 表示已启动转换，读数就绪后再调用 ``het_adc_read``。
 
 .. index:: single: het_adc_read
 
@@ -121,7 +107,7 @@ het_adc_read
 * ``id`` ADC 实例 ID
 * ``ch`` ADC 通道
 * ``p_buf`` 转换值存储地址
-* **返回值** HET_OK : 操作成功
+* **返回值** HET_OK 表示成功，失败返回错误码。
 
 .. index:: single: het_adc_def_cfg
 
@@ -134,6 +120,6 @@ het_adc_def_cfg
 
    het_adc_config_t het_adc_def_cfg(void);
 
-获取 adc 的默认配置
+获取 ADC 默认配置
 
-* **返回值** het_adc_config_t : adc 默认配置结构
+* **返回值** 默认配置结构 ``het_adc_config_t``。

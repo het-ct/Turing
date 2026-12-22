@@ -1,0 +1,374 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>线程与调度 (het_os_thread.h) &mdash; Turing SDK开发手册 2.0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e891653f" />
+
+
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8ba3eb92"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/translations.js?v=beaddf03"></script>
+      <script src="../../../_static/language-switch.js?v=a682b188"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="时间与时钟 (het_os_time.h)" href="time.html" />
+    <link rel="prev" title="OSAL API" href="index.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+          <a href="../../../index.html" class="icon icon-home">
+            Turing SDK开发手册
+              <img src="../../../_static/het_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div class="sdk-doc-selectors"><label class="sdk-chip-switch sdk-navigation-select"><span class="fa fa-cube" aria-hidden="true"></span><span class="sr-only">选择芯片</span><select aria-label="选择芯片"><option value="../../../../../../het-x1/2.0/zh/guide/api/osal/thread.html" selected>HET-X1</option></select></label><label class="sdk-version-switch sdk-navigation-select"><span class="fa fa-code-fork" aria-hidden="true"></span><span class="sr-only">选择版本</span><select aria-label="选择版本"><option value="../../../../../2.0/zh/guide/api/osal/thread.html" selected>v2.0</option><option value="../../../../../1.0/zh/guide/developer-guide/os.html">v1.0</option></select></label></div><div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start/index.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">开始使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">开发者指南</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API接口</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">OSAL API</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">线程与调度 (het_os_thread.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">函数原型与参数</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="time.html">时间与时钟 (het_os_time.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html">互斥锁 (het_os_mutex.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sem.html">信号量 (het_os_sem.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queue.html">消息队列 (het_os_queue.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html">软件定时器 (het_os_timer.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory.html">堆内存 (het_os_memory.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file.html">文件与目录 (het_os_file.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cond.html">条件变量 (het_os_cond.h)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../demo-projects/index.html">演示工程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform/index.html">硬件平台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/index.html">工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">支持与参考</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Turing SDK开发手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API接口</a></li>
+          <li class="breadcrumb-item"><a href="index.html">OSAL API</a></li>
+      <li class="breadcrumb-item active">线程与调度 (het_os_thread.h)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../../en/guide/api/osal/thread.html">English</option><option value="../../../../zh/guide/api/osal/thread.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="het-os-thread-h">
+<h1>线程与调度 (het_os_thread.h)<a class="headerlink" href="#het-os-thread-h" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">sdk/include/osal_api/het_os_thread.h</span></code></p>
+<p>先调用 <code class="docutils literal notranslate"><span class="pre">het_os_thread_config_init</span></code>，再设置名称和栈大小。X1 默认栈为 1024 字节，显式指定时范围为 256–65535 字节。只支持 <code class="docutils literal notranslate"><span class="pre">HET_OS_SCHED_NORMAL</span></code> 和 <code class="docutils literal notranslate"><span class="pre">HET_OS_THREAD_JOINABLE</span></code>。入口可能在创建函数返回前执行，先准备好用户参数。</p>
+<p>X1 逻辑优先级为 −7 至 7，默认 0，数值越大优先级越高。适配层按 <code class="docutils literal notranslate"><span class="pre">22</span> <span class="pre">-</span> <span class="pre">priority</span></code> 映射到原生优先级。不要将头文件中 15 至 29 的原生档位直接填入 <code class="docutils literal notranslate"><span class="pre">config.priority</span></code>。</p>
+<section id="id1">
+<h2>函数原型与参数<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-os-thread-create">
+<span id="index-0"></span><span id="c.het_os_thread_create"></span><h3>het_os_thread_create<a class="headerlink" href="#het-os-thread-create" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_create</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_os_thread_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_thread_entry_t</span><span class="w"> </span><span class="n">entry</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_thread</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>创建并启动线程</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">config</span></code> （输入）非空线程配置，包含名称、栈容量（字节）、逻辑优先级等。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">entry</span></code> （输入）非空入口，类型为 void (*)(void *)。入口正常返回表示结束。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">arg</span></code> （输入）透传给入口的用户参数，可为 NULL。在线程使用期间有效。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_thread</span></code> （输出）非空输出地址。成功获得拥有回收责任的句柄，失败置空。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码，如参数错误、资源不足、不支持或创建/启动失败。入口可能在本函数返回前运行。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-self">
+<span id="index-1"></span><span id="c.het_os_thread_self"></span><h3>het_os_thread_self<a class="headerlink" href="#het-os-thread-self" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_self</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_thread</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>获取当前线程标识</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">out_thread</span></code> （输出）非空输出地址，获得当前线程的借用标识，不取得 join/释放权。失败置空。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。未纳入适配层管理的线程无法取得有效公共标识时返回不支持。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-exit">
+<span id="index-2"></span><span id="c.het_os_thread_exit"></span><h3>het_os_thread_exit<a class="headerlink" href="#het-os-thread-exit" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">het_os_thread_exit</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>退出调用线程</p>
+<ul class="simple">
+<li><p><strong>返回值</strong> 无返回值，调用后不返回。不表示可强制终止其他线程。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-join">
+<span id="index-3"></span><span id="c.het_os_thread_join"></span><h3>het_os_thread_join<a class="headerlink" href="#het-os-thread-join" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_join</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="o">*</span><span class="kr">thread</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>等待结束并回收</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">thread</span></code> （输入/输出）指向拥有回收责任的 joinable 线程句柄。成功回收后置空，失败保留。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。永久等待，禁止自 join、重复 join 或并发 join 同一线程。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-init">
+<span id="index-4"></span><span id="c.het_os_thread_init"></span><h3>het_os_thread_init<a class="headerlink" href="#het-os-thread-init" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_init</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_thread_storage_t</span><span class="w"> </span><span class="o">*</span><span class="n">storage</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_os_thread_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_thread_entry_t</span><span class="w"> </span><span class="n">entry</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">stack_start</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">stack_bytes</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_thread</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>X1 暂不支持</strong>　有效参数下返回 <code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NOT_SUPPORTED</span></code>。</p>
+<p>使用调用方存储初始化线程</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">storage</span></code> （输入/输出）调用方提供的静态控制块存储，大小/对齐由公共存储类型定义，使用期间不得释放。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">config</span></code> （输入）非空配置。静态栈以本函数 stack_start/stack_bytes 为准。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">entry</span></code> （输入）非空 void (*)(void *) 入口。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">arg</span></code> （输入）透传参数，可为 NULL。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stack_start</span></code> （输入）调用方提供的非空栈起始地址。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stack_bytes</span></code> （输入）栈字节数，满足目标下限/对齐。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_thread</span></code> （输出）成功得到尚未 startup 的静态线程句柄，失败置空。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-startup">
+<span id="index-5"></span><span id="c.het_os_thread_startup"></span><h3>het_os_thread_startup<a class="headerlink" href="#het-os-thread-startup" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_startup</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="kr">thread</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>X1 暂不支持</strong>　有效参数下返回 <code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NOT_SUPPORTED</span></code>。</p>
+<p>单独启动已创建线程</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">thread</span></code> （输入）由 het_os_thread_init 初始化且尚未启动的线程。不能用于已由 create 启动的线程。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。重复启动或对象状态不符报错，后端无法延迟启动时返回不支持。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-suspend">
+<span id="index-6"></span><span id="c.het_os_thread_suspend"></span><h3>het_os_thread_suspend<a class="headerlink" href="#het-os-thread-suspend" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_suspend</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="kr">thread</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>挂起指定线程</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">thread</span></code> （输入）待挂起线程句柄。平台专有扩展，调用前须处理锁与资源风险。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。目标平台无法安全挂起线程时返回不支持。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-resume">
+<span id="index-7"></span><span id="c.het_os_thread_resume"></span><h3>het_os_thread_resume<a class="headerlink" href="#het-os-thread-resume" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_resume</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="kr">thread</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>恢复被挂起线程</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">thread</span></code> （输入）先前通过受支持挂起操作暂停的线程句柄。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。无对应能力返回不支持，状态不符返回状态错误。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-detach">
+<span id="index-8"></span><span id="c.het_os_thread_detach"></span><h3>het_os_thread_detach<a class="headerlink" href="#het-os-thread-detach" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_detach</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="o">*</span><span class="kr">thread</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>X1 暂不支持</strong>　有效参数下返回 <code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NOT_SUPPORTED</span></code>。</p>
+<p>移交线程回收责任</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">thread</span></code> （输入/输出）拥有回收责任且尚未 join 的线程句柄地址。成功将回收权交给适配器并置空，失败保留。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。与 join 互斥，后端须在线程实际结束后回收，不因置空提前释放运行资源。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-equal">
+<span id="index-9"></span><span id="c.het_os_thread_equal"></span><h3>het_os_thread_equal<a class="headerlink" href="#het-os-thread-equal" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_equal</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="n">lhs</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="n">rhs</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="o">*</span><span class="n">out_equal</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>比较线程标识</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lhs</span></code> （输入）有效拥有句柄或借用标识。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rhs</span></code> （输入）有效拥有句柄或借用标识。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_equal</span></code> （输出）非空输出地址，成功写入是否标识同一原生线程。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。不能仅比较不同包装对象的地址，失效标识应报告错误。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-config-init">
+<span id="index-10"></span><span id="c.het_os_thread_config_init"></span><h3>het_os_thread_config_init<a class="headerlink" href="#het-os-thread-config-init" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_config_init</span><span class="p">(</span><span class="n">het_os_thread_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>初始化线程配置</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">config</span></code> （输出）调用方配置对象，初始化名称、栈容量、逻辑优先级、可回收模式等默认项。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-config-deinit">
+<span id="index-11"></span><span id="c.het_os_thread_config_deinit"></span><h3>het_os_thread_config_deinit<a class="headerlink" href="#het-os-thread-config-deinit" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_config_deinit</span><span class="p">(</span><span class="n">het_os_thread_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>清理线程配置</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">config</span></code> （输入/输出）曾成功初始化的配置对象。仅清理配置资源，不终止已创建线程。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。字段布局和是否拥有临时资源须在类型定义中明确。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-config-set-sched">
+<span id="index-12"></span><span id="c.het_os_thread_config_set_sched"></span><h3>het_os_thread_config_set_sched<a class="headerlink" href="#het-os-thread-config-set-sched" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_config_set_sched</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_thread_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_sched_policy_t</span><span class="w"> </span><span class="n">policy</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">priority</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>配置策略和优先级</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">config</span></code> （输入/输出）已初始化且尚未用于创建的线程配置。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">policy</span></code> （输入）公共调度策略枚举。请使用 HET_OS_SCHED_NORMAL 等公共枚举值。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">priority</span></code> （输入）公共逻辑优先级档位，不直接使用图灵或 POSIX 优先级值。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。无对应策略、档位或权限时返回不支持/权限错误，不能静默降级。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-yield">
+<span id="index-13"></span><span id="c.het_os_thread_yield"></span><h3>het_os_thread_yield<a class="headerlink" href="#het-os-thread-yield" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_yield</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>X1 暂不支持</strong>　有效参数下返回 <code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NOT_SUPPORTED</span></code>。</p>
+<p>主动让出处理器</p>
+<ul class="simple">
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。没有可支持的后端实现时返回不支持，不能与 sleep_ms(0) 混同。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-get-stack-free">
+<span id="index-14"></span><span id="c.het_os_thread_get_stack_free"></span><h3>het_os_thread_get_stack_free<a class="headerlink" href="#het-os-thread-get-stack-free" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_get_stack_free</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="kr">thread</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_bytes</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>查询剩余栈空间</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">thread</span></code> （输入）有效线程标识。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_bytes</span></code> （输出）非空输出地址，成功返回剩余栈字节数。失败无有效结果。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。须先核实图灵原始返回单位，无可靠实现则返回不支持。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-get-stack-used">
+<span id="index-15"></span><span id="c.het_os_thread_get_stack_used"></span><h3>het_os_thread_get_stack_used<a class="headerlink" href="#het-os-thread-get-stack-used" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_get_stack_used</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="kr">thread</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_bytes</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>查询已用栈空间</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">thread</span></code> （输入）有效线程标识。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_bytes</span></code> （输出）非空输出地址，成功返回已用栈字节数。失败无有效结果。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。是诊断快照，不以配置栈容量代替实际使用量，无可靠实现返回不支持。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-thread-get-stack-max-used">
+<span id="index-16"></span><span id="c.het_os_thread_get_stack_max_used"></span><h3>het_os_thread_get_stack_max_used<a class="headerlink" href="#het-os-thread-get-stack-max-used" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_get_stack_max_used</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="kr">thread</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_bytes</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>查询历史最大栈深度</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">thread</span></code> （输入）有效线程标识。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_bytes</span></code> （输出）非空输出地址，成功返回历史最大已用栈字节数。失败无有效结果。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。统计起点和精度需说明，无可靠高水位统计返回不支持。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="index.html" class="btn btn-neutral float-left" title="OSAL API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="time.html" class="btn btn-neutral float-right" title="时间与时钟 (het_os_time.h)" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。
+      <span class="lastupdated">最后更新于 2026-12-22.
+      </span></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

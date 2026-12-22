@@ -1,0 +1,80 @@
+Semaphores (het_os_sem.h)
+=========================
+
+``sdk/include/osal_api/het_os_sem.h``
+
+Start at zero to wait for a notification from another task. Respect ``HET_OS_SEM_MAX_COUNT`` for portability. A count is a snapshot. Check the wait result to determine whether a unit was acquired.
+
+Function reference
+------------------
+
+.. index:: single: het_os_sem_create
+
+.. rst-class:: api-entry
+
+het_os_sem_create
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sem_create(uint32_t initial_count, het_os_sem_t *out_sem);
+
+.. index:: single: het_os_sem_wait
+
+.. rst-class:: api-entry
+
+het_os_sem_wait
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sem_wait(het_os_sem_t sem, uint32_t timeout_ms);
+
+.. index:: single: het_os_sem_post
+
+.. rst-class:: api-entry
+
+het_os_sem_post
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sem_post(het_os_sem_t sem);
+
+.. index:: single: het_os_sem_destroy
+
+.. rst-class:: api-entry
+
+het_os_sem_destroy
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sem_destroy(het_os_sem_t *sem);
+
+.. index:: single: het_os_sem_init
+
+.. rst-class:: api-entry
+
+het_os_sem_init
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sem_init(
+       het_os_sem_storage_t *storage,
+       uint32_t initial_count,
+       het_os_sem_t *out_sem);
+
+**Unavailable on X1**　Valid arguments return ``HET_ERR_COMMON_NOT_SUPPORTED``.
+
+.. index:: single: het_os_sem_get_count
+
+.. rst-class:: api-entry
+
+het_os_sem_get_count
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sem_get_count(het_os_sem_t sem, uint32_t *out_count);

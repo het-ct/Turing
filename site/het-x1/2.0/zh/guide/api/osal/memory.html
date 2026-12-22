@@ -1,0 +1,195 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>堆内存 (het_os_memory.h) &mdash; Turing SDK开发手册 2.0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e891653f" />
+
+
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8ba3eb92"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/translations.js?v=beaddf03"></script>
+      <script src="../../../_static/language-switch.js?v=a682b188"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="文件与目录 (het_os_file.h)" href="file.html" />
+    <link rel="prev" title="软件定时器 (het_os_timer.h)" href="timer.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+          <a href="../../../index.html" class="icon icon-home">
+            Turing SDK开发手册
+              <img src="../../../_static/het_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div class="sdk-doc-selectors"><label class="sdk-chip-switch sdk-navigation-select"><span class="fa fa-cube" aria-hidden="true"></span><span class="sr-only">选择芯片</span><select aria-label="选择芯片"><option value="../../../../../../het-x1/2.0/zh/guide/api/osal/memory.html" selected>HET-X1</option></select></label><label class="sdk-version-switch sdk-navigation-select"><span class="fa fa-code-fork" aria-hidden="true"></span><span class="sr-only">选择版本</span><select aria-label="选择版本"><option value="../../../../../2.0/zh/guide/api/osal/memory.html" selected>v2.0</option><option value="../../../../../1.0/zh/guide/developer-guide/os.html">v1.0</option></select></label></div><div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start/index.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">开始使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">开发者指南</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API接口</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">OSAL API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="thread.html">线程与调度 (het_os_thread.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="time.html">时间与时钟 (het_os_time.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html">互斥锁 (het_os_mutex.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sem.html">信号量 (het_os_sem.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queue.html">消息队列 (het_os_queue.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html">软件定时器 (het_os_timer.h)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">堆内存 (het_os_memory.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">函数原型与参数</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="file.html">文件与目录 (het_os_file.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cond.html">条件变量 (het_os_cond.h)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../demo-projects/index.html">演示工程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform/index.html">硬件平台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/index.html">工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">支持与参考</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Turing SDK开发手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API接口</a></li>
+          <li class="breadcrumb-item"><a href="index.html">OSAL API</a></li>
+      <li class="breadcrumb-item active">堆内存 (het_os_memory.h)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../../en/guide/api/osal/memory.html">English</option><option value="../../../../zh/guide/api/osal/memory.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="het-os-memory-h">
+<h1>堆内存 (het_os_memory.h)<a class="headerlink" href="#het-os-memory-h" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">sdk/include/osal_api/het_os_memory.h</span></code></p>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">het_os_free</span></code> 释放本组接口分配的内存。调整大小时先用临时指针接收返回值。X1 在分配失败或新大小为 0 时返回 <code class="docutils literal notranslate"><span class="pre">NULL</span></code>，原内存仍由调用方持有。</p>
+<section id="id1">
+<h2>函数原型与参数<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-os-malloc">
+<span id="index-0"></span><span id="c.het_os_malloc"></span><h3>het_os_malloc<a class="headerlink" href="#het-os-malloc" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">het_os_malloc</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>分配普通堆内存</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">size</span></code> （输入）普通堆分配字节数，0 按当前公共约定返回 NULL。</p></li>
+<li><p><strong>返回值</strong> 成功返回可由 het_os_free 释放的内存指针。size=0 或分配失败返回 NULL。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-free">
+<span id="index-1"></span><span id="c.het_os_free"></span><h3>het_os_free<a class="headerlink" href="#het-os-free" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">het_os_free</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">ptr</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>释放配对分配的内存</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ptr</span></code> （输入）由公共普通堆分配接口取得且尚未释放的指针。NULL 为无操作。</p></li>
+<li><p><strong>返回值</strong> 无返回值。禁止重复释放、跨分配器释放或释放栈内存。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-calloc">
+<span id="index-2"></span><span id="c.het_os_calloc"></span><h3>het_os_calloc<a class="headerlink" href="#het-os-calloc" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">het_os_calloc</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>分配并清零</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">count</span></code> （输入）元素个数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">size</span></code> （输入）每个元素字节数。乘积需检查溢出。</p></li>
+<li><p><strong>返回值</strong> 成功返回已清零、可由 het_os_free 释放的普通堆指针。任一尺寸为 0、乘积溢出或分配失败返回 NULL。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-realloc">
+<span id="index-3"></span><span id="c.het_os_realloc"></span><h3>het_os_realloc<a class="headerlink" href="#het-os-realloc" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">het_os_realloc</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">ptr</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>调整内存大小</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ptr</span></code> （输入）公共普通堆分配所得指针，可为 NULL。成功可能移动地址。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">size</span></code> （输入）期望新字节数，必须大于 0。X1 拒绝 size=0 且保留原块。</p></li>
+<li><p><strong>返回值</strong> 成功返回新地址，原地址不可再使用。失败返回 NULL 并保留原块。ptr=NULL 且 size&gt;0 等价分配。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="timer.html" class="btn btn-neutral float-left" title="软件定时器 (het_os_timer.h)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="file.html" class="btn btn-neutral float-right" title="文件与目录 (het_os_file.h)" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。
+      <span class="lastupdated">最后更新于 2026-12-22.
+      </span></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

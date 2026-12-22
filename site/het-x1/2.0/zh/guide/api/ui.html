@@ -22,8 +22,8 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="统一服务 API" href="services.html" />
-    <link rel="prev" title="CBB API" href="cbb.html" />
+    <link rel="next" title="het_arc 圆弧组件" href="../widgets/arc.html" />
+    <link rel="prev" title="Service API" href="services.html" />
 </head>
 
 <body class="wy-body-for-nav">
@@ -52,11 +52,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">API接口</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">片内外设 HAL</a></li>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html">中间件 API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB API</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html">统一服务 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html">Service API</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">UI API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/arc.html">het_arc 圆弧组件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/bar.html">het_bar 进度条组件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/button.html">het_button 按钮组件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/checkbox.html">het_checkbox 复选框组件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/dropdown.html">het_dropdown 下拉列表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/flex.html">het_flex 弹性布局容器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/grid.html">het_grid 网格布局容器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/image.html">het_image 图片组件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/keyboard.html">het_keyboard 键盘</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/label.html">het_label 文本标签组件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/led.html">het_led LED 指示灯组件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/roller.html">het_roller 滚轮选择器组件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/slider.html">het_slider 滑动条组件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/switch.html">het_switch 拨动开关组件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/textarea.html">het_textarea 文本输入框组件</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
@@ -105,15 +121,34 @@
 </pre></div>
 </div>
 <p>公共类型位于 <code class="docutils literal notranslate"><span class="pre">het_ui_types.h</span></code>，默认矩形字段为 <code class="docutils literal notranslate"><span class="pre">x/y/wid/hei</span></code>。已有原生类型时，按平台约定用 <code class="docutils literal notranslate"><span class="pre">HET_UI_PLATFORM_TYPES_HEADER</span></code> 引入桥接定义。避免同时包含同名的私有和公共组件头。</p>
-<p>组件签名和参数见 <a class="reference internal" href="../widgets/index.html"><span class="doc">UI 组件</span></a>。设计、生成和仿真见 <a class="reference internal" href="../tools/gui-tools.html"><span class="doc">HET-IDE UI 设计与仿真</span></a>。</p>
+<p>以下 15 类组件共提供 240 个接口。先创建所属页面或窗体，再创建组件。对象池、页面和外部文本缓冲区需要在组件使用期间保持有效。UI 设计和仿真见 <a class="reference internal" href="../tools/gui-tools.html"><span class="doc">HET-IDE UI 设计与仿真</span></a>。</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/arc.html">het_arc 圆弧组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/bar.html">het_bar 进度条组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/button.html">het_button 按钮组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/checkbox.html">het_checkbox 复选框组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/dropdown.html">het_dropdown 下拉列表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/flex.html">het_flex 弹性布局容器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/grid.html">het_grid 网格布局容器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/image.html">het_image 图片组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/keyboard.html">het_keyboard 键盘</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/label.html">het_label 文本标签组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/led.html">het_led LED 指示灯组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/roller.html">het_roller 滚轮选择器组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/slider.html">het_slider 滑动条组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/switch.html">het_switch 拨动开关组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/textarea.html">het_textarea 文本输入框组件</a></li>
+</ul>
+</div>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="cbb.html" class="btn btn-neutral float-left" title="CBB API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="services.html" class="btn btn-neutral float-right" title="统一服务 API" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="services.html" class="btn btn-neutral float-left" title="Service API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../widgets/arc.html" class="btn btn-neutral float-right" title="het_arc 圆弧组件" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

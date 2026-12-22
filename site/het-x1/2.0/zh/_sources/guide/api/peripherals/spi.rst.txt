@@ -96,4 +96,4 @@ het_spi_transfer
 * ``tx_data`` 发送缓冲区，或仅读时传 NULL。
 * ``rx_data`` 接收缓冲区，或仅写时传 NULL。
 * ``len`` 字节数。
-* **返回值** int HET_OK 表示成功，否则返回 HET 错误码。
+* **返回值** HET_OK 表示成功，否则返回 HET 错误码。

@@ -69,6 +69,8 @@
 <li class="toctree-l2"><a class="reference internal" href="os.html">OSAL 线程、队列与定时器</a></li>
 <li class="toctree-l2"><a class="reference internal" href="power-management.html">低功耗与电源管理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ota.html">OTA 升级</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/middleware.html">中间件 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/cbb.html">CBB API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB 能力组件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI 组件</a></li>
 </ul>
@@ -135,7 +137,7 @@
 </section>
 <section id="id4">
 <h2>接口与实现<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>以亮度调节为例，产品保存用户偏好时调用 <a class="reference internal" href="../api/services.html"><span class="doc">统一服务 API</span></a> 中的显示服务。X1 服务处理持久化和策略，屏幕驱动负责具体输出。调试屏幕接线与刷新时再查 <a class="reference internal" href="../api/peripherals/lcd.html"><span class="doc">LCD 显示控制器（het_lcd.h）</span></a>。</p>
+<p>以亮度调节为例，产品保存用户偏好时调用 <a class="reference internal" href="../api/services.html"><span class="doc">Service API</span></a> 中的显示服务。X1 服务处理持久化和策略，屏幕驱动负责具体输出。调试屏幕接线与刷新时再查 <a class="reference internal" href="../api/peripherals/lcd.html"><span class="doc">LCD 显示控制器（het_lcd.h）</span></a>。</p>
 <p>硬件适配位于 <code class="docutils literal notranslate"><span class="pre">sdk/hal/soc/het_x1/</span></code>，系统适配位于 <code class="docutils literal notranslate"><span class="pre">sdk/het_os/</span></code>，服务位于 <code class="docutils literal notranslate"><span class="pre">sdk/services/</span></code>，厂商 BSP 位于 <code class="docutils literal notranslate"><span class="pre">sdk/vendor/platform/bsp/</span></code>。应用应通过 <a class="reference internal" href="../api/index.html"><span class="doc">API接口</span></a> 中的公共头文件调用，避免依赖厂商私有结构。</p>
 </section>
 </section>

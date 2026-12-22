@@ -1,0 +1,53 @@
+Heap memory (het_os_memory.h)
+=============================
+
+``sdk/include/osal_api/het_os_memory.h``
+
+Use ``het_os_free`` for this allocator. Store the result of a resize in a temporary pointer. On X1, failure or a zero new size returns ``NULL`` and preserves the original block.
+
+Function reference
+------------------
+
+.. index:: single: het_os_malloc
+
+.. rst-class:: api-entry
+
+het_os_malloc
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void *het_os_malloc(size_t size);
+
+.. index:: single: het_os_free
+
+.. rst-class:: api-entry
+
+het_os_free
+^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_os_free(void *ptr);
+
+.. index:: single: het_os_calloc
+
+.. rst-class:: api-entry
+
+het_os_calloc
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void *het_os_calloc(size_t count, size_t size);
+
+.. index:: single: het_os_realloc
+
+.. rst-class:: api-entry
+
+het_os_realloc
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void *het_os_realloc(void *ptr, size_t size);

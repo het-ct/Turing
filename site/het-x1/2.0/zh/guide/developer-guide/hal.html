@@ -68,6 +68,8 @@
 <li class="toctree-l2"><a class="reference internal" href="os.html">OSAL 线程、队列与定时器</a></li>
 <li class="toctree-l2"><a class="reference internal" href="power-management.html">低功耗与电源管理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ota.html">OTA 升级</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/middleware.html">中间件 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/cbb.html">CBB API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB 能力组件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI 组件</a></li>
 </ul>
@@ -117,7 +119,7 @@
 </section>
 <section id="id2">
 <h2>资源生命周期<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>初始化失败时先核对节点和复用。中断回调只记录事件，耗时工作交给任务。关闭前停止新的传输和回调，确认缓冲区不再被访问，再释放外设。各外设参数不同，完整声明见 <a class="reference internal" href="../api/peripherals/index.html"><span class="doc">片内外设 HAL</span></a>。</p>
+<p>初始化失败时先核对节点和复用。中断回调只记录事件，耗时工作交给任务。关闭前停止新的传输和回调，确认缓冲区不再被访问，再释放外设。各外设参数不同，完整声明见 <a class="reference internal" href="../api/peripherals/index.html"><span class="doc">HAL API</span></a>。</p>
 </section>
 </section>
 

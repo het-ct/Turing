@@ -1,0 +1,188 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semaphores (het_os_sem.h) &mdash; Turing SDK Development Manual 2.0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e891653f" />
+
+
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=60dbed4a"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/language-switch.js?v=a682b188"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Message queues (het_os_queue.h)" href="queue.html" />
+    <link rel="prev" title="Mutexes (het_os_mutex.h)" href="mutex.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+          <a href="../../../index.html" class="icon icon-home">
+            Turing SDK Development Manual
+              <img src="../../../_static/het_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div class="sdk-doc-selectors"><label class="sdk-chip-switch sdk-navigation-select"><span class="fa fa-cube" aria-hidden="true"></span><span class="sr-only">Select chip</span><select aria-label="Select chip"><option value="../../../../../../het-x1/2.0/en/guide/api/osal/sem.html" selected>HET-X1</option></select></label><label class="sdk-version-switch sdk-navigation-select"><span class="fa fa-code-fork" aria-hidden="true"></span><span class="sr-only">Select version</span><select aria-label="Select version"><option value="../../../../../2.0/en/guide/api/osal/sem.html" selected>v2.0</option><option value="../../../../../1.0/en/guide/developer-guide/os.html">v1.0</option></select></label></div><div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start/index.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Get started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">Developer Guide</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">OSAL API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="thread.html">Threads and scheduling (het_os_thread.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="time.html">Time and clocks (het_os_time.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html">Mutexes (het_os_mutex.h)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Semaphores (het_os_sem.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#function-reference">Function reference</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="queue.html">Message queues (het_os_queue.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html">Software timers (het_os_timer.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory.html">Heap memory (het_os_memory.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file.html">Files and directories (het_os_file.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cond.html">Condition variables (het_os_cond.h)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../demo-projects/index.html">Demo projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform/index.html">Hardware platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/index.html">Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">Support and Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Turing SDK Development Manual</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="index.html">OSAL API</a></li>
+      <li class="breadcrumb-item active">Semaphores (het_os_sem.h)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">Switch language</span><select aria-label="Switch language"><option value="../../../../en/guide/api/osal/sem.html" selected>English</option><option value="../../../../zh/guide/api/osal/sem.html">简体中文</option></select></label></li></ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="semaphores-het-os-sem-h">
+<h1>Semaphores (het_os_sem.h)<a class="headerlink" href="#semaphores-het-os-sem-h" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">sdk/include/osal_api/het_os_sem.h</span></code></p>
+<p>Start at zero to wait for a notification from another task. Respect <code class="docutils literal notranslate"><span class="pre">HET_OS_SEM_MAX_COUNT</span></code> for portability. A count is a snapshot. Check the wait result to determine whether a unit was acquired.</p>
+<section id="function-reference">
+<h2>Function reference<a class="headerlink" href="#function-reference" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-os-sem-create">
+<span id="index-0"></span><span id="c.het_os_sem_create"></span><h3>het_os_sem_create<a class="headerlink" href="#het-os-sem-create" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_sem_create</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">initial_count</span><span class="p">,</span><span class="w"> </span><span class="n">het_os_sem_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_sem</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-os-sem-wait">
+<span id="index-1"></span><span id="c.het_os_sem_wait"></span><h3>het_os_sem_wait<a class="headerlink" href="#het-os-sem-wait" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_sem_wait</span><span class="p">(</span><span class="n">het_os_sem_t</span><span class="w"> </span><span class="n">sem</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-os-sem-post">
+<span id="index-2"></span><span id="c.het_os_sem_post"></span><h3>het_os_sem_post<a class="headerlink" href="#het-os-sem-post" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_sem_post</span><span class="p">(</span><span class="n">het_os_sem_t</span><span class="w"> </span><span class="n">sem</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-os-sem-destroy">
+<span id="index-3"></span><span id="c.het_os_sem_destroy"></span><h3>het_os_sem_destroy<a class="headerlink" href="#het-os-sem-destroy" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_sem_destroy</span><span class="p">(</span><span class="n">het_os_sem_t</span><span class="w"> </span><span class="o">*</span><span class="n">sem</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-os-sem-init">
+<span id="index-4"></span><span id="c.het_os_sem_init"></span><h3>het_os_sem_init<a class="headerlink" href="#het-os-sem-init" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_sem_init</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_sem_storage_t</span><span class="w"> </span><span class="o">*</span><span class="n">storage</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">initial_count</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_sem_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_sem</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>Unavailable on X1</strong>　Valid arguments return <code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NOT_SUPPORTED</span></code>.</p>
+</section>
+<section class="api-entry" id="het-os-sem-get-count">
+<span id="index-5"></span><span id="c.het_os_sem_get_count"></span><h3>het_os_sem_get_count<a class="headerlink" href="#het-os-sem-get-count" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_sem_get_count</span><span class="p">(</span><span class="n">het_os_sem_t</span><span class="w"> </span><span class="n">sem</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_count</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mutex.html" class="btn btn-neutral float-left" title="Mutexes (het_os_mutex.h)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="queue.html" class="btn btn-neutral float-right" title="Message queues (het_os_queue.h)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .
+      <span class="lastupdated">Last updated on 2026-12-22.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

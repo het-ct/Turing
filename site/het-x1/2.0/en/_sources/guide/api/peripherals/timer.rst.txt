@@ -3,7 +3,7 @@ Hardware timer (het_timer.h)
 
 ``sdk/include/hal_api/het_timer.h``
 
-Hardware periods are in microseconds. Initialize and register callbacks before starting. Stop before teardown. For software timers see :doc:`../../developer-guide/os`.
+Hardware periods are in microseconds. Initialize and register callbacks before starting. Stop before teardown. For software timers see :doc:`../osal/timer`.
 
 X1 status calls return ``HET_OK`` (0) on success. Configuration factories return a structure.
 

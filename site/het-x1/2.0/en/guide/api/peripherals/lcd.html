@@ -51,13 +51,15 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">Developer Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">API Reference</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">Peripheral HAL</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">HAL API</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="adc.html">ADC analog-to-digital conversion (het_adc.h)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="dac.html">DAC digital-to-analog conversion (het_dac.h)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gpio.html">GPIO general input and output (het_gpio.h)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="iic.html">IIC bus (het_iic.h)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">LCD display controller (het_lcd.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#functions-and-parameters">Functions and parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#panel-transfers-and-frame-boundaries">Panel transfers and frame boundaries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#external-library-hooks">External library hooks</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="pwm.html">PWM pulse width modulation (het_pwm.h)</a></li>
@@ -67,10 +69,9 @@
 <li class="toctree-l3"><a class="reference internal" href="uart.html">UART asynchronous serial port (het_uart.h)</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../middleware.html">Middleware API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../services.html">Unified service API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
@@ -95,7 +96,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">API Reference</a></li>
-          <li class="breadcrumb-item"><a href="index.html">Peripheral HAL</a></li>
+          <li class="breadcrumb-item"><a href="index.html">HAL API</a></li>
       <li class="breadcrumb-item active">LCD display controller (het_lcd.h)</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -108,7 +109,7 @@
   <section id="lcd-display-controller-het-lcd-h">
 <h1>LCD display controller (het_lcd.h)<a class="headerlink" href="#lcd-display-controller-het-lcd-h" title="Link to this heading"></a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">sdk/include/hal_api/het_lcd.h</span></code></p>
-<p>Check the <code class="docutils literal notranslate"><span class="pre">lcd_drv_t</span></code> panel configuration, reset, bus and timing. Use <a class="reference internal" href="../services.html"><span class="doc">Unified service API</span></a> for brightness preferences. The following LCD controls leave low-level TFT bus handling to the driver.</p>
+<p>Check the <code class="docutils literal notranslate"><span class="pre">lcd_drv_t</span></code> panel configuration, reset, bus and timing. Use <a class="reference internal" href="../services.html"><span class="doc">Service API</span></a> for brightness preferences. The following LCD controls leave low-level TFT bus handling to the driver.</p>
 <section id="functions-and-parameters">
 <h2>Functions and parameters<a class="headerlink" href="#functions-and-parameters" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-lcd-init">
@@ -165,6 +166,42 @@
 </pre></div>
 </div>
 </section>
+<section class="api-entry" id="het-frame-count-get">
+<span id="index-9"></span><span id="c.het_frame_count_get"></span><h3>het_frame_count_get<a class="headerlink" href="#het-frame-count-get" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint32_t</span><span class="w"> </span><span class="nf">het_frame_count_get</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Returns the cumulative TE refresh count since boot. Subtract two readings to count frames in a sampling interval. Check the linked library as the X1 HAL sources do not define this function.</p>
+</section>
+</section>
+<section id="panel-transfers-and-frame-boundaries">
+<h2>Panel transfers and frame boundaries<a class="headerlink" href="#panel-transfers-and-frame-boundaries" title="Link to this heading"></a></h2>
+<p>These helpers are for panel drivers. Bracket each frame with <code class="docutils literal notranslate"><span class="pre">het_lcd_frame_start</span></code> and <code class="docutils literal notranslate"><span class="pre">het_lcd_frame_end</span></code>. Supply the buffer, width and height for block transfers. The header defines the <code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">inline</span></code> wrappers.</p>
+<div class="highlight-c notranslate" id="index-21"><span id="index-20"></span><span id="index-19"></span><span id="index-18"></span><span id="index-17"></span><span id="index-16"></span><span id="index-15"></span><span id="index-14"></span><span id="index-13"></span><span id="index-12"></span><span id="index-11"></span><span id="index-10"></span><div class="highlight"><pre><span></span><span class="n">tft_cb_t</span><span class="w"> </span><span class="o">*</span><span class="nf">het_tft_get_cb</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_send_byte</span><span class="p">(</span><span class="n">u8</span><span class="w"> </span><span class="n">val</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_send</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">uint</span><span class="w"> </span><span class="n">wid</span><span class="p">,</span><span class="w"> </span><span class="n">uint</span><span class="w"> </span><span class="n">hei</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">het_lcd_frame_start</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">het_lcd_frame_end</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_write_data_start</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_write_cmd</span><span class="p">(</span><span class="n">u8</span><span class="w"> </span><span class="n">cmd</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_write_cmd_type</span><span class="p">(</span><span class="n">u8</span><span class="w"> </span><span class="n">cmd</span><span class="p">,</span><span class="w"> </span><span class="n">tft_cmd_type</span><span class="w"> </span><span class="n">type</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_write_data</span><span class="p">(</span><span class="n">u8</span><span class="w"> </span><span class="n">data</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_write_end</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_cs_out</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">is_high</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">het_tft_dc_out</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">is_high</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="external-library-hooks">
+<h2>External library hooks<a class="headerlink" href="#external-library-hooks" title="Link to this heading"></a></h2>
+<p>The external library provides SPI transfers and calls the frame hooks supplied by the driver. Applications normally use the higher-level controls.</p>
+<div class="highlight-c notranslate" id="index-26"><span id="index-25"></span><span id="index-24"></span><span id="index-23"></span><span id="index-22"></span><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">tft_spi_sendbyte</span><span class="p">(</span><span class="n">u8</span><span class="w"> </span><span class="n">val</span><span class="p">);</span>
+<span class="k">extern</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">tft_spi_send</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">uint</span><span class="w"> </span><span class="n">wid</span><span class="p">,</span><span class="w"> </span><span class="n">uint</span><span class="w"> </span><span class="n">hei</span><span class="p">);</span>
+<span class="k">extern</span><span class="w"> </span><span class="n">u32</span><span class="w"> </span><span class="nf">tft_spi_getbyte</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">tft_frame_start</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">tft_frame_end</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
 </section>
 </section>
 

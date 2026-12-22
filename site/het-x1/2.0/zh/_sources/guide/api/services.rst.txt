@@ -1,14 +1,18 @@
-统一服务 API
-============
+Service API
+===========
 
 公共入口为 ``sdk/include/service_api/het_api_service.h``，类型见 ``het_svc_types.h``。``het_svc_target_t`` 组合服务种类和产品登记的实例编号。业务层不要传入原生指针、文件描述符或管脚号。
+
+公共头声明 21 类服务的 43 个业务接口和 6 个运行时接口。当前 X1 的 ``sdk/services/`` 中可找到其中 20 个函数的定义，实际可用性还取决于构建配置和板级资源。标为 **仅有公共声明** 的接口需先确认目标库提供实现。
+
+* **X1 源码中有实现**　:ref:`显示与亮度 <svc-display>` · :ref:`设备信息 <svc-device>` · :ref:`设置 <svc-settings>` · :ref:`输入 <svc-input>` · :ref:`传感器 <svc-sensor>` · :ref:`执行器 <svc-actuator>` · :ref:`灯光 <svc-light>` · :ref:`日志 <svc-log>` · :ref:`对象存储 <svc-store>` · :ref:`电源管理 <svc-power>` · :ref:`USB 外设发现 <svc-usb>`
+* **部分实现**　:ref:`运行时与请求 <svc-runtime>`
+* **仅有公共声明**　:ref:`远端媒体 <svc-media>` · :ref:`本地音频 <svc-audio>` · :ref:`图像采集 <svc-camera>` · :ref:`升级 <svc-update>` · :ref:`蓝牙连接 <svc-bt>` · :ref:`BLE 数据通道 <svc-ble>` · :ref:`网络与 Wi-Fi <svc-network>` · :ref:`语音 <svc-voice>` · :ref:`推理 <svc-inference>` · :ref:`HTTP 请求 <svc-http>`
 
 选择调用方式
 ------------
 
-读取设置等同步操作直接检查状态和输出。异步操作受理成功后保存请求句柄，等待状态或事件。业务层按能力调用，例如选择远端播放器后请求播放，由适配器处理蓝牙协议对象。
-
-统一方案还定义了媒体、音频、图像采集、升级、蓝牙、BLE、网络、语音、推理和 HTTP 等能力。以下行为是跨平台约定，具体能否调用以目标实现为准。
+同步调用先检查返回状态，再读取有效字段。异步调用返回 ``HET_OK`` 通常只表示请求已受理。保存 ``out_request`` 返回的令牌，等待终态事件后再判断业务结果。
 
 读取显示亮度
 ------------
@@ -45,13 +49,122 @@ X1 的 ``sdk/services/requests/het_svc_runtime.c`` 将请求查询、取消和�
 * **回调数据**　帧、PCM 和高频采样由专用数据回调交付，源缓冲仅在回调期间有效。需要延后处理时复制数据，同步等待和持久化操作移到应用任务。
 * **超时**　服务异步选项和传感读取的 ``timeout_ms=0`` 使用动作默认期限。OSAL 等待的 0 表示立即尝试。服务仅在操作明确允许时接受 ``UINT32_MAX`` 表示无限等待。
 
-X1 接口范围
------------
+.. _svc-runtime:
 
-以下按 X1 源码列出入口。USB 检测需要板级状态读取实现，电源操作依赖板级组件，存储依赖 FlashDB。统一头中另有音频、媒体、网络、升级等声明，接入前需确认目标库提供对应符号。
+运行时与请求 (het_svc_runtime.h)
+--------------------------------
 
-het_svc_display.h
------------------
+X1 只实现 ``het_svc_request_get``、``het_svc_request_cancel`` 和 ``het_svc_request_release``，分派给输入和传感器观察。其余三个入口仅有公共声明。
+
+.. index:: single: het_svc_runtime_init
+
+.. rst-class:: api-entry
+
+het_svc_runtime_init
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_runtime_init(const het_svc_runtime_config_t *config);
+
+**仅有公共声明**
+
+运行时初始化
+
+* ``config`` （输入）运行时配置，包含默认事件回调及 user。可为 NULL，采用 SDK 已登记默认配置。
+* **返回值** 0 表示运行时初始化成功。失败返回统一错误码，例如配置无效、重复初始化或资源不足。不表示网络、远端或语音已就绪。
+
+.. index:: single: het_svc_get_info
+
+.. rst-class:: api-entry
+
+het_svc_get_info
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_get_info(het_svc_target_t target, het_svc_info_t *out_info);
+
+**仅有公共声明**
+
+查询实例与能力
+
+* ``target`` （输入）待查询能力的逻辑实例，包含服务种类和实例编号。
+* ``out_info`` （输出）非空输出地址，成功写入实例可用状态、支持动作/特性、profile 版本和并发上限。失败时结果无效。
+* **返回值** 0 表示查询成功。失败返回统一错误码，例如参数错误或实例不存在。暂未连接与永久不支持分别表达。
+
+.. index:: single: het_svc_request_get
+
+.. rst-class:: api-entry
+
+het_svc_request_get
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_request_get(
+       het_svc_request_t request,
+       het_svc_request_status_t *out_status);
+
+查询请求状态
+
+* ``request`` （输入）当前运行时中尚未释放的有效请求令牌。
+* ``out_status`` （输出）非空输出地址，成功写入请求状态、阶段、完成依据、错误及进度有效性。不包含业务大缓冲。
+* **返回值** 0 表示快照读取成功。失败返回统一错误码，例如无效、过期或已释放令牌。请求业务失败通过 out_status 表达，不等于本次查询失败。
+
+.. index:: single: het_svc_request_cancel
+
+.. rst-class:: api-entry
+
+het_svc_request_cancel
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_request_cancel(het_svc_request_t request);
+
+请求取消
+
+* ``request`` （输入）拟取消的活动请求或长任务令牌。取消范围只限该请求及约定的子任务。
+* **返回值** 0 仅表示取消意图已受理。失败返回统一错误码，例如不支持取消、状态不允许或已过可取消阶段。不生成新请求，仍须等待原请求终态。
+
+.. index:: single: het_svc_request_release
+
+.. rst-class:: api-entry
+
+het_svc_request_release
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_request_release(het_svc_request_t *request);
+
+释放已终结请求
+
+* ``request`` （输入/输出）非空令牌地址，必须指向已终结且尚未释放的请求。成功回收后置 0，失败保留原值。
+* **返回值** 0 表示请求记录已释放。失败返回统一错误码，例如参数无效、请求仍活动或已释放。释放不等于停止持久服务。
+
+.. index:: single: het_svc_runtime_deinit
+
+.. rst-class:: api-entry
+
+het_svc_runtime_deinit
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_runtime_deinit(void);
+
+**仅有公共声明**
+
+退出运行时
+
+* **返回值** 0 表示运行时退出成功，且不再访问已注册的回调 user。失败返回统一错误码。存在活动请求/资源时返回忙，禁止在回调内同步调用。
+
+.. _svc-display:
+
+显示与亮度 (het_svc_display.h)
+------------------------------
 
 .. index:: single: het_svc_display_set_brightness
 
@@ -66,9 +179,9 @@ het_svc_display_set_brightness
 
 设置持久亮度偏好
 
-* ``target`` 由产品/BSP 登记的显示服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
-* ``percent`` 用户持久亮度偏好，范围 0～100；不表示绕过自动亮度或距离灭屏策略。
-* **返回值** 0 表示用户偏好已提交并持久化；失败返回项目统一错误码，例如越界或持久化失败；最终物理输出可因策略不同。
+* ``target`` （输入）由产品/BSP 登记的显示服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``percent`` （输入）用户持久亮度偏好，范围 0～100。不表示绕过自动亮度或距离灭屏策略。
+* **返回值** 0 表示用户偏好已提交并持久化。失败返回统一错误码，例如越界或持久化失败。最终物理输出可因策略不同。
 
 .. index:: single: het_svc_display_get_snapshot
 
@@ -85,14 +198,14 @@ het_svc_display_get_snapshot
 
 读取显示快照
 
-* ``target`` 由产品/BSP 登记的显示服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
-* ``out_snapshot`` 非空输出地址，成功写入用户偏好、策略生效状态以及有依据的实际输出字段和各自有效位。
-* **返回值** 0 表示显示快照读取成功；失败返回项目统一错误码；没有实际输出证据时保持该字段无效，不能填成偏好值。
+* ``target`` （输入）由产品/BSP 登记的显示服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``out_snapshot`` （输出）非空输出地址，成功写入用户偏好、策略生效状态以及有依据的实际输出字段和各自有效位。
+* **返回值** 0 表示显示快照读取成功。失败返回统一错误码。没有实际输出证据时保持该字段无效，不能填成偏好值。
 
-het_svc_device.h
-----------------
+.. _svc-device:
 
-按快照有效位读取每个字段。
+设备信息 (het_svc_device.h)
+---------------------------
 
 .. index:: single: het_svc_device_get_snapshot
 
@@ -107,13 +220,13 @@ het_svc_device_get_snapshot
 
 读取设备快照
 
-* ``out_snapshot`` 非空输出地址，成功写入有界固件版本、型号/身份及可选内存/存储信息；每个可选字段带有效性。
-* **返回值** 0 表示设备信息快照读取成功；失败返回项目统一错误码；部分字段无依据时可无效，不要求伪造 Linux 特有信息。
+* ``out_snapshot`` （输出）非空输出地址，成功写入有界固件版本、型号/身份及可选内存/存储信息。每个可选字段带有效性。
+* **返回值** 0 表示设备信息快照读取成功。失败返回统一错误码。部分字段可能无效，请按有效位读取。
 
-het_svc_settings.h
-------------------
+.. _svc-settings:
 
-请先核对产品登记的键及取值范围。读写整数设置时使用同一个键。
+设置 (het_svc_settings.h)
+-------------------------
 
 .. index:: single: het_svc_settings_get_int
 
@@ -128,9 +241,9 @@ het_svc_settings_get_int
 
 读取整数
 
-* ``key`` 非空、以 NUL 结尾的公共配置键，必须符合已登记命名空间及整数键类型。
-* ``out_value`` 非空输出地址，成功写入 int32_t 配置值；失败时无有效结果，由应用按键规范选择默认值。
-* **返回值** 0 表示整数读取成功；键不存在返回 NOT_FOUND，其他失败返回项目统一错误码；不存在不与值 0 混同。
+* ``key`` （输入）非空、以 NUL 结尾的公共配置键，必须符合已登记命名空间及整数键类型。
+* ``out_value`` （输出）非空输出地址，成功写入 int32_t 配置值。失败时无有效结果，由应用按键规范选择默认值。
+* **返回值** 0 表示整数读取成功。键不存在返回 NOT_FOUND，其他失败返回项目统一错误码。不存在不与值 0 混同。
 
 .. index:: single: het_svc_settings_set_int
 
@@ -145,14 +258,14 @@ het_svc_settings_set_int
 
 保存整数
 
-* ``key`` 非空公共整数配置键，受键表规定的命名空间和类型约束。
-* ``value`` 待保存的 int32_t 值，须满足该键的公共范围约束。
-* **返回值** 0 表示单个配置键已按约定持久化；失败返回项目统一错误码；保存成功不自动表示相关硬件已应用新偏好。
+* ``key`` （输入）非空公共整数配置键，受键表规定的命名空间和类型约束。
+* ``value`` （输入）待保存的 int32_t 值，须满足该键的公共范围约束。
+* **返回值** 0 表示单个配置键已按约定持久化。失败返回统一错误码。保存成功不自动表示相关硬件已应用新偏好。
 
-het_svc_input.h
----------------
+.. _svc-input:
 
-请求受理后保留回调上下文，直到终态回调结束。
+输入 (het_svc_input.h)
+----------------------
 
 .. index:: single: het_svc_input_observe
 
@@ -171,16 +284,16 @@ het_svc_input_observe
 
 监听按键
 
-* ``target`` 由产品/BSP 登记的输入服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
-* ``watch`` 非空监听配置，包含逻辑键过滤、类型化 on_key 回调及 user；user 保持到该监听终态回调退出。
-* ``async`` 本请求的回调、user 和 timeout_ms 配置；可为 NULL，采用运行时默认处理；回调 user 保持到终态回调退出。
-* ``out_request`` 非空令牌输出地址；受理成功写入非零请求，提交失败置 0；终态后由持有者释放。
-* **返回值** 0 仅表示输入监听已受理；失败返回项目统一错误码，例如事件类型不支持或资源不足；取消终态后不再产生该监听的数据回调。
+* ``target`` （输入）由产品/BSP 登记的输入服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``watch`` （输入）非空监听配置，包含逻辑键过滤、类型化 on_key 回调及 user。user 保持到该监听终态回调退出。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示输入监听已受理。失败返回统一错误码，例如事件类型不支持或资源不足。取消终态后不再产生该监听的数据回调。
 
-het_svc_sensor.h
-----------------
+.. _svc-sensor:
 
-X1 实例 0 对应 LIS2DH12。成功读数包含三轴加速度、单位 ``HET_SVC_UNIT_MPS2`` 和毫秒时间戳。
+传感器 (het_svc_sensor.h)
+-------------------------
 
 .. index:: single: het_svc_sensor_read
 
@@ -199,11 +312,11 @@ het_svc_sensor_read
 
 读取有效测量
 
-* ``target`` 由产品/BSP 登记的传感服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
-* ``max_age_ms`` 允许的测量最大年龄，单位 ms；缓存不满足新鲜度时等待有界新采样。
-* ``out_measurement`` 非空输出地址，成功写入测量类型、值/轴数、标准单位、有效性和采样时间；失败时结果无效。
-* ``timeout_ms`` 等待新测量的预算，单位 ms；0 使用动作默认值，无限等待仅在实例明确允许时使用 UINT32_MAX。
-* **返回值** 0 表示取得满足新鲜度且有效的测量；失败返回项目统一错误码，例如超时、未就绪或测量类型不支持；不能用无效缓存冒充成功。
+* ``target`` （输入）由产品/BSP 登记的传感服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``max_age_ms`` （输入）允许的测量最大年龄，单位 ms。缓存不满足新鲜度时等待有界新采样。
+* ``out_measurement`` （输出）非空输出地址，成功写入测量类型、值/轴数、标准单位、有效性和采样时间。失败时结果无效。
+* ``timeout_ms`` （输入）等待新测量的预算，单位 ms。0 使用动作默认值，无限等待仅在实例明确允许时使用 UINT32_MAX。
+* **返回值** 0 表示取得满足新鲜度且有效的测量。失败返回统一错误码，例如超时、未就绪或测量类型不支持。
 
 .. index:: single: het_svc_sensor_observe
 
@@ -222,16 +335,18 @@ het_svc_sensor_observe
 
 周期观察
 
-* ``target`` 由产品/BSP 登记的传感服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
-* ``watch`` 非空采样配置，包含周期 ms、批延迟及类型化采样回调和 user；user 保持到观察任务终态回调退出。
-* ``async`` 本请求的回调、user 和 timeout_ms 配置；可为 NULL，采用运行时默认处理；回调 user 保持到终态回调退出。
-* ``out_request`` 非空令牌输出地址；受理成功写入非零请求，提交失败置 0；终态后由持有者释放。
-* **返回值** 0 仅表示采样观察已受理；失败返回项目统一错误码；实际周期及丢样情况应反馈，终态后不再调用该采样回调。
+* ``target`` （输入）由产品/BSP 登记的传感服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``watch`` （输入）非空采样配置，包含周期 ms、批延迟及类型化采样回调和 user。user 保持到观察任务终态回调退出。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示采样观察已受理。失败返回统一错误码。实际周期及丢样情况应反馈，终态后不再调用该采样回调。
 
-het_svc_actuator.h
-------------------
+.. _svc-actuator:
 
-在专用测试板上核对负载、供电和安全状态后再执行动作。
+执行器 (het_svc_actuator.h)
+---------------------------
+
+先确认负载、供电和停止动作，再在测试板上验证输出。
 
 .. index:: single: het_svc_actuator_apply
 
@@ -248,68 +363,14 @@ het_svc_actuator_apply
 
 应用输出目标
 
-* ``target`` 由产品/BSP 登记的执行器服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
-* ``goal`` 非空开环输出目标，包含 RUN/STOP、方向和 duty_permille（0～1000）；单位不是 RPM 或位置角度。
-* **返回值** 0 表示目标已按该实例的同步输出合同应用；失败返回项目统一错误码；STOP/0 输出未经验证的后端不得开放该能力，也不伪造实测反馈。
+* ``target`` （输入）由产品/BSP 登记的执行器服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``goal`` （输入）非空开环输出目标，包含 RUN/STOP、方向和 duty_permille（0～1000）。单位不是 RPM 或位置角度。
+* **返回值** 0 表示目标已按该实例的同步输出约定应用。失败返回统一错误码。接入前确认停止或零输出动作有效。
 
-het_svc_runtime.h
------------------
+.. _svc-light:
 
-查询成功只表示拿到了状态。取消成功后仍应等待终态。
-
-.. index:: single: het_svc_request_get
-
-.. rst-class:: api-entry
-
-het_svc_request_get
-^^^^^^^^^^^^^^^^^^^
-
-.. code-block:: c
-
-   het_status_t het_svc_request_get(
-       het_svc_request_t request,
-       het_svc_request_status_t *out_status);
-
-查询请求状态
-
-* ``request`` 当前运行时中尚未释放的有效请求令牌。
-* ``out_status`` 非空输出地址，成功写入请求状态、阶段、完成依据、错误及进度有效性；不包含业务大缓冲。
-* **返回值** 0 表示快照读取成功；失败返回项目统一错误码，例如无效、过期或已释放令牌；请求业务失败通过 out_status 表达，不等于本次查询失败。
-
-.. index:: single: het_svc_request_cancel
-
-.. rst-class:: api-entry
-
-het_svc_request_cancel
-^^^^^^^^^^^^^^^^^^^^^^
-
-.. code-block:: c
-
-   het_status_t het_svc_request_cancel(het_svc_request_t request);
-
-请求取消
-
-* ``request`` 拟取消的活动请求或长任务令牌；取消范围只限该请求及合同约定的子任务。
-* **返回值** 0 仅表示取消意图已受理；失败返回项目统一错误码，例如不支持取消、状态不允许或已过可取消阶段；不生成新请求，仍须等待原请求终态。
-
-.. index:: single: het_svc_request_release
-
-.. rst-class:: api-entry
-
-het_svc_request_release
-^^^^^^^^^^^^^^^^^^^^^^^
-
-.. code-block:: c
-
-   het_status_t het_svc_request_release(het_svc_request_t *request);
-
-释放已终结请求
-
-* ``request`` 非空令牌地址，必须指向已终结且尚未释放的请求；成功回收后置 0，失败保留原值。
-* **返回值** 0 表示请求记录已释放；失败返回项目统一错误码，例如参数无效、请求仍活动或已释放；释放不等于停止持久服务。
-
-het_svc_light.h
----------------
+灯光 (het_svc_light.h)
+----------------------
 
 .. index:: single: het_svc_light_apply
 
@@ -326,12 +387,14 @@ het_svc_light_apply
 
 应用灯光状态
 
-* ``target`` 由产品/BSP 登记的灯光服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
-* ``state`` 非空期望灯状态，包含有效字段掩码及所需开关、亮度 0～100、RGB/RGBW 颜色分量 0～255。
-* **返回值** 0 表示有效字段已按本实例的同步应用合同处理；失败返回项目统一错误码，例如范围错误、字段不支持或后端失败；不能将部分失败报告为全部应用成功。
+* ``target`` （输入）由产品/BSP 登记的灯光服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``state`` （输入）非空期望灯状态，包含有效字段掩码及所需开关、亮度 0～100、RGB/RGBW 颜色分量 0～255。
+* **返回值** 0 表示有效字段已按本实例的同步应用约定处理。失败返回统一错误码，例如范围错误、字段不支持或后端失败。不能将部分失败报告为全部应用成功。
 
-het_svc_log.h
--------------
+.. _svc-log:
+
+日志 (het_svc_log.h)
+--------------------
 
 .. index:: single: het_svc_log_write
 
@@ -349,15 +412,17 @@ het_svc_log_write
 
 记录日志
 
-* ``level`` 公共日志级别，须在已定义范围内。
-* ``tag`` 非空、以 NUL 结尾的日志标签，长度受公共上限约束。
-* ``message`` 非空、合法且以 NUL 结尾的 UTF-8 消息，长度受单条日志上限约束。
-* **返回值** 0 表示日志已按 profile 接收入队或写入；失败返回项目统一错误码，例如参数超限或队列满；异步入队不等于已经持久化。
+* ``level`` （输入）公共日志级别，须在已定义范围内。
+* ``tag`` （输入）非空、以 NUL 结尾的日志标签，长度受公共上限约束。
+* ``message`` （输入）非空、合法且以 NUL 结尾的 UTF-8 消息，长度受单条日志上限约束。
+* **返回值** 0 表示日志已按 profile 接收入队或写入。失败返回统一错误码，例如参数超限或队列满。异步入队不等于已经持久化。
 
-het_svc_store.h
----------------
+.. _svc-store:
 
-确保存储后端已初始化。读取前检查容量，成功后按实际长度处理二进制数据。
+对象存储 (het_svc_store.h)
+--------------------------
+
+X1 依赖 FlashDB。按返回长度处理二进制对象，不要假定数据以 NUL 结尾。
 
 .. index:: single: het_svc_store_read
 
@@ -376,11 +441,11 @@ het_svc_store_read
 
 完整读取对象
 
-* ``key`` 非空逻辑对象键，受存储命名空间约束，不传后端绝对路径。
-* ``buffer`` 非空调用方接收缓冲，容量由 capacity 给出；返回 NO_SPACE 时数据不视为有效完整对象。
-* ``capacity`` buffer 可写容量，单位字节。
-* ``out_length`` 非空输出地址；成功写入完整对象长度，容量不足时写入所需字节数；其他失败时结果无效。
-* **返回值** 0 表示完整对象读取成功；容量不足返回 NO_SPACE 并填 out_length，不存在返回 NOT_FOUND；其他失败返回项目统一错误码。
+* ``key`` （输入）非空逻辑对象键，受存储命名空间约束，不传后端绝对路径。
+* ``buffer`` （输出）非空调用方接收缓冲，容量由 capacity 给出。返回 NO_SPACE 时数据不视为有效完整对象。
+* ``capacity`` （输入）buffer 可写容量，单位字节。
+* ``out_length`` （输出）非空输出地址。成功写入完整对象长度，容量不足时写入所需字节数。其他失败时结果无效。
+* **返回值** 0 表示完整对象读取成功。容量不足返回 NO_SPACE 并填 out_length，不存在返回 NOT_FOUND。其他失败返回项目统一错误码。
 
 .. index:: single: het_svc_store_write
 
@@ -395,10 +460,10 @@ het_svc_store_write
 
 保存完整对象
 
-* ``key`` 非空逻辑对象键，须符合命名空间及对象大小规则。
-* ``data`` 非空待保存对象缓冲，在同步调用期间保持可读。
-* ``length`` 对象字节数，0 表示保存合法空对象而不是删除；不得超过实例最大对象限制。
-* **返回值** 0 表示完整对象已按约定写入并持久化；失败返回项目统一错误码；成功不自动承诺未经验证的掉电原子替换或多键事务。
+* ``key`` （输入）非空逻辑对象键，须符合命名空间及对象大小规则。
+* ``data`` （输入）非空待保存对象缓冲，在同步调用期间保持可读。
+* ``length`` （输入）对象字节数，0 表示保存合法空对象而不是删除。不得超过实例最大对象限制。
+* **返回值** 0 表示完整对象已按约定写入并持久化。失败返回统一错误码。成功不自动承诺未经验证的掉电原子替换或多键事务。
 
 .. index:: single: het_svc_store_remove
 
@@ -413,11 +478,15 @@ het_svc_store_remove
 
 删除对象
 
-* ``key`` 非空待删除逻辑对象键，只作用于该对象。
-* **返回值** 0 表示删除成功；对象不存在统一返回 NOT_FOUND，其他失败返回项目统一错误码。
+* ``key`` （输入）非空待删除逻辑对象键，只作用于该对象。
+* **返回值** 0 表示删除成功。对象不存在统一返回 NOT_FOUND，其他失败返回项目统一错误码。
 
-het_svc_power.h
----------------
+.. _svc-power:
+
+电源管理 (het_svc_power.h)
+--------------------------
+
+系统动作依赖板级支持。断电或复位前先保存需要持久化的状态。
 
 .. index:: single: het_svc_power_request
 
@@ -436,11 +505,11 @@ het_svc_power_request
 
 请求系统电源动作
 
-* ``target`` 由产品/BSP 登记的电源服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
-* ``action`` 明确的系统电源动作 SUSPEND/REBOOT/SHUTDOWN，须由当前实例和产品策略允许。
-* ``async`` 本请求的回调、user 和 timeout_ms 配置；可为 NULL，采用运行时默认处理；回调 user 保持到终态回调退出。
-* ``out_request`` 非空令牌输出地址；受理成功写入非零请求，提交失败置 0；终态后由持有者释放。
-* **返回值** 0 仅表示系统动作请求已受理；失败返回项目统一错误码；挂起的完成点为恢复后，成功重启/关机按第 6.5 节的终态通知例外处理。
+* ``target`` （输入）由产品/BSP 登记的电源服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``action`` （输入）明确的系统电源动作 SUSPEND/REBOOT/SHUTDOWN，须由当前实例和产品策略允许。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示系统动作请求已受理。失败返回统一错误码。挂起的完成点为恢复后，成功重启/关机按第 6.5 节的终态通知例外处理。
 
 .. index:: single: het_svc_power_hold_awake
 
@@ -459,16 +528,18 @@ het_svc_power_hold_awake
 
 保持唤醒
 
-* ``target`` 由产品/BSP 登记的电源服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
-* ``options`` 非空保持唤醒配置，包含持有者标签及最长保持时长；时限和无限保持能力按 profile 明确。
-* ``async`` 本请求的回调、user 和 timeout_ms 配置；可为 NULL，采用运行时默认处理；回调 user 保持到终态回调退出。
-* ``out_request`` 非空令牌输出地址；受理成功写入非零请求，提交失败置 0；终态后由持有者释放。
-* **返回值** 0 仅表示保持唤醒任务已受理；失败返回项目统一错误码；ACQUIRED 是中间事件，期限结束或取消并释放实际锁后才终结。
+* ``target`` （输入）由产品/BSP 登记的电源服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``options`` （输入）非空保持唤醒配置，包含持有者标签及最长保持时长。时限和无限保持能力按 profile 明确。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示保持唤醒任务已受理。失败返回统一错误码。ACQUIRED 是中间事件，期限结束或取消并释放实际锁后才终结。
 
-het_svc_usb.h
--------------
+.. _svc-usb:
 
-默认底层读取为预留实现，接入板级检测后再验证插拔。
+USB 外设发现 (het_svc_usb.h)
+----------------------------
+
+需要板级 USB 状态读取实现。X1 当前的通用请求分派器只处理输入和传感器，接入 USB 前需确认观察的停止与回收路径。
 
 .. index:: single: het_svc_usb_observe
 
@@ -487,52 +558,649 @@ het_svc_usb_observe
 
 观察 USB 附件
 
-* ``target`` 由产品/BSP 登记的外设发现服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
-* ``watch`` 非空 USB 附件观察配置，包含类型过滤、类型化设备回调和 user；user 保持到观察终态退出。
-* ``async`` 本请求的回调、user 和 timeout_ms 配置；可为 NULL，采用运行时默认处理；回调 user 保持到终态回调退出。
-* ``out_request`` 非空令牌输出地址；受理成功写入非零请求，提交失败置 0；终态后由持有者释放。
-* **返回值** 0 仅表示附件观察已受理；失败返回项目统一错误码；先交付当前快照，再交付带序号的变化，不包含设备打开/收发能力。
+* ``target`` （输入）由产品/BSP 登记的外设发现服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``watch`` （输入）非空 USB 附件观察配置，包含类型过滤、类型化设备回调和 user。user 保持到观察终态退出。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示附件观察已受理。失败返回统一错误码。先交付当前快照，再交付带序号的变化，不包含设备打开/收发能力。
 
+.. _svc-media:
 
-其他平台服务的声明
-------------------
+远端媒体 (het_svc_media.h)
+--------------------------
 
-下表列出统一头文件中的其他能力，供跨平台移植时查找。当前 X1 工程未确认这些统一入口有可链接的实现。即使存在同名功能的厂商驱动，也需检查服务适配器。
+**仅有公共声明**　当前 X1 服务源码中未找到本组实现。
 
-.. list-table::
-   :header-rows: 1
-   :widths: 24 32 44
+.. index:: single: het_svc_remote_media_control
 
-   * - 能力
-     - 头文件
-     - 入口示例
-   * - 远端媒体
-     - ``het_svc_media.h``
-     - ``het_svc_remote_media_control``
-   * - 音频
-     - ``het_svc_audio.h``
-     - ``het_svc_audio_play``
-   * - 图像采集
-     - ``het_svc_camera.h``
-     - ``het_svc_camera_capture_into``
-   * - 升级
-     - ``het_svc_update.h``
-     - ``het_svc_update_start``
-   * - 蓝牙连接
-     - ``het_svc_bt.h``
-     - ``het_svc_bt_discover``
-   * - BLE 通道
-     - ``het_svc_ble.h``
-     - ``het_svc_ble_channel_open``
-   * - 网络
-     - ``het_svc_network.h``
-     - ``het_svc_wifi_scan``
-   * - 语音
-     - ``het_svc_voice.h``
-     - ``het_svc_voice_set_enabled``
-   * - 推理
-     - ``het_svc_inference.h``
-     - ``het_svc_inference_run``
-   * - HTTP
-     - ``het_svc_http.h``
-     - ``het_svc_http_request``
+.. rst-class:: api-entry
+
+het_svc_remote_media_control
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_remote_media_control(
+       het_svc_target_t target,
+       const het_svc_remote_command_t *command,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+播放／暂停／上一曲／下一曲
+
+* ``target`` （输入）由产品/BSP 登记的媒体服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``command`` （输入）非空媒体命令，包含明确的远端 peer、PLAY/PAUSE/NEXT/PREVIOUS 动作及所需完成依据。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示命令已受理并生成请求。失败返回统一错误码，例如未连接、动作不支持、无法满足所需确认等级或资源忙。最终结果及证据由请求事件反馈。
+
+.. index:: single: het_svc_remote_media_get_snapshot
+
+.. rst-class:: api-entry
+
+het_svc_remote_media_get_snapshot
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_remote_media_get_snapshot(
+       het_svc_target_t target,
+       const het_svc_peer_t *peer,
+       het_svc_remote_snapshot_t *out_snapshot);
+
+读取远端媒体快照
+
+* ``target`` （输入）由产品/BSP 登记的媒体服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``peer`` （输入）非空远端设备标识。必须是该实例能够观察的目标，不能传原生指针。
+* ``out_snapshot`` （输出）非空输出地址，成功写入已观察的播放状态、曲目信息、有效位和观测时间。未知字段保持无效。
+* **返回值** 0 表示快照读取成功。失败返回统一错误码。查询不隐式配对，读取成功也不代表所有曲目信息均有效。
+
+.. _svc-audio:
+
+本地音频 (het_svc_audio.h)
+--------------------------
+
+**仅有公共声明**　当前 X1 服务源码中未找到本组实现。
+
+.. index:: single: het_svc_audio_play
+
+.. rst-class:: api-entry
+
+het_svc_audio_play
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_audio_play(
+       het_svc_target_t target,
+       const het_svc_resource_t *resource,
+       const het_svc_play_options_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+播放一个音频资源
+
+* ``target`` （输入）由产品/BSP 登记的音频服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``resource`` （输入）非空音频资源描述，指定逻辑资源 ID 或该实例支持的定位符。描述及定位符在受理前复制。
+* ``options`` （输入）播放用途、重复次数及资源冲突策略。可为 NULL，使用默认配置。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示播放任务已受理。失败返回统一错误码，例如资源不存在、格式不支持或输出忙。正常终态以本地输出排空为依据。
+
+.. index:: single: het_svc_audio_record
+
+.. rst-class:: api-entry
+
+het_svc_audio_record
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_audio_record(
+       het_svc_target_t target,
+       const het_svc_record_options_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+开始录音
+
+* ``target`` （输入）由产品/BSP 登记的音频服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``options`` （输入）非空录音配置，包含输出目的地、采样/编码格式及最长时长或容量。目的地必须支持所选写入方式。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示录音任务已受理。失败返回统一错误码，例如输入忙、格式不支持或存储不可用。结果保存完毕后才报告成功终态。
+
+.. index:: single: het_svc_audio_record_finish
+
+.. rst-class:: api-entry
+
+het_svc_audio_record_finish
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_audio_record_finish(het_svc_request_t recording);
+
+正常结束并保存录音
+
+* ``recording`` （输入）当前仍活动的录音请求令牌。不能传播放请求或已释放的请求。
+* **返回值** 0 仅表示正常结束录音的控制已受理。失败返回统一错误码。文件封尾及提交结果继续通过原录音请求反馈，不新建请求。
+
+.. index:: single: het_svc_audio_set_output
+
+.. rst-class:: api-entry
+
+het_svc_audio_set_output
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_audio_set_output(
+       het_svc_target_t target,
+       const het_svc_audio_output_t *output);
+
+设置输出状态
+
+* ``target`` （输入）由产品/BSP 登记的音频服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``output`` （输入）非空输出状态，按有效字段设置逻辑音量 0～100 和静音状态。本方案默认仅运行期生效。
+* **返回值** 0 表示所请求逻辑输出状态已按同步约定提交。失败返回统一错误码，例如范围错误或功能不支持。不代表已测得实际声压。
+
+.. index:: single: het_svc_audio_set_paused
+
+.. rst-class:: api-entry
+
+het_svc_audio_set_paused
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_audio_set_paused(het_svc_request_t playback, bool paused);
+
+暂停／继续本地播放
+
+* ``playback`` （输入）当前仍活动的本地资源播放请求令牌。不能使用 BT 远端媒体或录音请求。
+* ``paused`` （输入）true 请求暂停，false 请求继续原播放位置。
+* **返回值** 0 仅表示暂停/继续控制已受理。失败返回统一错误码，例如请求失效、状态不允许或后端不支持。结果通过原播放请求事件反馈。
+
+.. _svc-camera:
+
+图像采集 (het_svc_camera.h)
+---------------------------
+
+**仅有公共声明**　当前 X1 服务源码中未找到本组实现。
+
+.. index:: single: het_svc_camera_capture_into
+
+.. rst-class:: api-entry
+
+het_svc_camera_capture_into
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_camera_capture_into(
+       het_svc_target_t target,
+       const het_svc_capture_options_t *options,
+       het_svc_image_buffer_t *image,
+       uint32_t timeout_ms);
+
+采集到调用方缓冲区
+
+* ``target`` （输入）由产品/BSP 登记的图像采集服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``options`` （输入）输出尺寸及像素格式配置。可为 NULL，采用板级已登记默认配置。
+* ``image`` （输入/输出）非空图像缓冲描述。调用方填写 data 和 capacity，成功输出 required_bytes、used_bytes、宽高、格式、stride 和时间。容量不足时仅 required_bytes 有效且 used_bytes=0。
+* ``timeout_ms`` （输入）采集等待预算，单位 ms。0 使用本动作默认值，UINT32_MAX 仅在该实例明确允许无限等待时有效。
+* **返回值** 0 表示完整图像与元数据有效。容量不足返回 NO_SPACE 并填 image.required_bytes。其他失败返回项目统一错误码。函数返回前结束对调用方缓冲的写入。
+
+.. index:: single: het_svc_camera_preview
+
+.. rst-class:: api-entry
+
+het_svc_camera_preview
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_camera_preview(
+       het_svc_target_t target,
+       const het_svc_preview_options_t *options,
+       const het_svc_frame_sink_t *sink,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+连续预览帧
+
+* ``target`` （输入）由产品/BSP 登记的图像采集服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``options`` （输入）非空预览配置，包含输出尺寸、像素格式和目标帧率。
+* ``sink`` （输入）非空类型化帧回调及 user。描述在受理前复制，user 保持到预览终态回调退出。帧数据仅在帧回调内有效。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示连续预览任务已受理。失败返回统一错误码。READY 不代表已消费一帧，任务持续至取消、失败或约定期限结束。
+
+.. _svc-update:
+
+升级 (het_svc_update.h)
+-----------------------
+
+**仅有公共声明**　当前 X1 服务源码中未找到本组实现。
+
+.. index:: single: het_svc_update_start
+
+.. rst-class:: api-entry
+
+het_svc_update_start
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_update_start(
+       het_svc_target_t target,
+       const het_svc_update_plan_t *plan,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+启动升级流程
+
+* ``target`` （输入）由产品/BSP 登记的升级服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``plan`` （输入）非空升级计划，包含来源及对应包/接收 profile、目标组件和安装/重启策略。自动重启任务须有稳定 task_key，描述在受理前复制。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示升级任务已受理。失败返回统一错误码，例如来源不支持、重启策略无法满足或升级忙。接收就绪、下载完成、安装及启动确认按阶段分别反馈。
+
+.. index:: single: het_svc_update_get_task
+
+.. rst-class:: api-entry
+
+het_svc_update_get_task
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_update_get_task(
+       const char *task_key,
+       het_svc_update_task_t *out_task);
+
+读取持久升级任务
+
+* ``task_key`` （输入）非空、稳定的跨重启升级任务键，不是本进程 request 令牌。
+* ``out_task`` （输出）非空输出地址，成功写入已持久记录的任务来源、目标版本/组件、阶段、证据与最后错误。
+* **返回值** 0 表示任务记录读取成功。不存在返回 NOT_FOUND，后端尚无持久任务能力时返回不支持，其他失败返回项目统一错误码。不凭安装成功推断 BOOT_CONFIRMED。
+
+.. _svc-bt:
+
+蓝牙连接 (het_svc_bt.h)
+-----------------------
+
+**仅有公共声明**　当前 X1 服务源码中未找到本组实现。
+
+.. index:: single: het_svc_bt_discover
+
+.. rst-class:: api-entry
+
+het_svc_bt_discover
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_bt_discover(
+       het_svc_target_t target,
+       const het_svc_bt_discovery_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+发现设备
+
+* ``target`` （输入）由产品/BSP 登记的设备连接服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``options`` （输入）非空发现配置，包含目标过滤、扫描时限和类型化设备结果回调及 user。user 保持到任务终态回调退出。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示发现任务已受理。失败返回统一错误码，例如主动扫描不支持或适配器忙。发现结果和结束通过相应回调反馈。
+
+.. index:: single: het_svc_bt_connect
+
+.. rst-class:: api-entry
+
+het_svc_bt_connect
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_bt_connect(
+       het_svc_target_t target,
+       const het_svc_bt_connect_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+连接并按需配对
+
+* ``target`` （输入）由产品/BSP 登记的设备连接服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``options`` （输入）非空连接配置，包含明确的远端 peer、本机角色及配对策略。按需配对和角色初始化由服务内部完成。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示连接请求已受理。失败返回统一错误码，例如角色不支持、配对策略不可执行或资源忙。指定角色就绪才报告成功终态。
+
+.. index:: single: het_svc_bt_disconnect
+
+.. rst-class:: api-entry
+
+het_svc_bt_disconnect
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_bt_disconnect(
+       het_svc_target_t target,
+       const het_svc_peer_t *peer,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+断开指定设备
+
+* ``target`` （输入）由产品/BSP 登记的设备连接服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``peer`` （输入）非空远端标识，指定要断开的设备。作用范围按该连接实例的角色约定限定。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示断开请求已受理。失败返回统一错误码。断开成功不删除配对，也不关闭整个蓝牙适配器。
+
+.. index:: single: het_svc_bt_pairing_reply
+
+.. rst-class:: api-entry
+
+het_svc_bt_pairing_reply
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_bt_pairing_reply(
+       het_svc_target_t target,
+       const het_svc_bt_pairing_reply_t *reply);
+
+答复交互式配对
+
+* ``target`` （输入）由产品/BSP 登记的设备连接服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``reply`` （输入）非空配对答复，包含当前 challenge ID、接受/拒绝以及该挑战所需 PIN/passkey。敏感内容不写日志。
+* **返回值** 0 表示配对答复已提交。失败返回统一错误码，例如挑战过期、参数错误或交互配对不支持。提交答复不代表配对已完成。
+
+.. _svc-ble:
+
+BLE 数据通道 (het_svc_ble.h)
+----------------------------
+
+**仅有公共声明**　当前 X1 服务源码中未找到本组实现。
+
+.. index:: single: het_svc_ble_channel_open
+
+.. rst-class:: api-entry
+
+het_svc_ble_channel_open
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_ble_channel_open(
+       het_svc_target_t target,
+       const het_svc_ble_channel_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_channel);
+
+建立通道
+
+* ``target`` （输入）由产品/BSP 登记的蓝牙数据服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``options`` （输入）非空通道配置，包含 SERVER/CLIENT 角色、预定义 profile、安全要求和收包回调。客户端必须指定 peer，回调 user 保持到通道终态退出。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_channel`` （输出）非空输出地址。成功得到长任务通道令牌，提交失败置 0。READY 后才能收发，关闭后在终态释放。
+* **返回值** 0 仅表示通道建立任务已受理。失败返回统一错误码，例如角色/profile 不支持或资源忙。READY 为中间事件，不结束该通道令牌。
+
+.. index:: single: het_svc_ble_channel_send
+
+.. rst-class:: api-entry
+
+het_svc_ble_channel_send
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_ble_channel_send(
+       het_svc_request_t channel,
+       const uint8_t *data,
+       size_t length,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+发送业务消息
+
+* ``channel`` （输入）已 READY 且仍活动的 BLE 通道请求令牌。
+* ``data`` （输入）非空业务消息缓冲。有界消息在受理前复制，不要求调用方保存至发送完成。
+* ``length`` （输入）消息字节数，不超过该 profile 公开上限。是否允许空消息由 profile 明确。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示发送请求已受理。失败返回统一错误码，例如通道未就绪、消息过长或队列满。本地发出与对端应用确认使用不同完成依据。
+
+.. _svc-network:
+
+网络与 Wi-Fi (het_svc_network.h)
+--------------------------------
+
+**仅有公共声明**　当前 X1 服务源码中未找到本组实现。
+
+.. index:: single: het_svc_wifi_scan
+
+.. rst-class:: api-entry
+
+het_svc_wifi_scan
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_wifi_scan(
+       het_svc_target_t target,
+       const het_svc_wifi_scan_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+扫描可用 Wi-Fi
+
+* ``target`` （输入）由产品/BSP 登记的网络服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``options`` （输入）非空 Wi-Fi 扫描配置，包含结果回调及扫描时限。回调 user 保持到扫描终态退出。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示扫描已受理。失败返回统一错误码，例如实例不是 Wi-Fi、扫描不支持或设备忙。结果经专用回调交付。
+
+.. index:: single: het_svc_network_connect
+
+.. rst-class:: api-entry
+
+het_svc_network_connect
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_network_connect(
+       het_svc_target_t target,
+       const het_svc_network_connect_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+接入指定网络
+
+* ``target`` （输入）由产品/BSP 登记的网络服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``options`` （输入）非空接入配置，按网络类型选择 Wi-Fi（SSID 原始字节/长度、凭据引用及保存策略）或 Ethernet（DHCP/静态地址）参数。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示接入请求已受理。失败返回统一错误码。获取所需 IP 配置后才报告成功，不等同于已验证互联网可达。
+
+.. index:: single: het_svc_network_disconnect
+
+.. rst-class:: api-entry
+
+het_svc_network_disconnect
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_network_disconnect(
+       het_svc_target_t target,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+断开网络
+
+* ``target`` （输入）由产品/BSP 登记的网络服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示断开网络的请求已受理。失败返回统一错误码。结果通过原请求反馈，不自动删除已保存凭据。
+
+.. index:: single: het_svc_network_get_snapshot
+
+.. rst-class:: api-entry
+
+het_svc_network_get_snapshot
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_network_get_snapshot(
+       het_svc_target_t target,
+       het_svc_network_snapshot_t *out_snapshot);
+
+读取接入快照
+
+* ``target`` （输入）由产品/BSP 登记的网络服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``out_snapshot`` （输出）非空输出地址，成功写入链路、地址、DNS、有效位及采样时间。未知字段无效。
+* **返回值** 0 表示网络快照读取成功。失败返回统一错误码。读取不隐式等待 DHCP 或执行互联网探测。
+
+.. _svc-voice:
+
+语音 (het_svc_voice.h)
+----------------------
+
+**仅有公共声明**　当前 X1 服务源码中未找到本组实现。
+
+.. index:: single: het_svc_voice_set_enabled
+
+.. rst-class:: api-entry
+
+het_svc_voice_set_enabled
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_voice_set_enabled(
+       het_svc_target_t target,
+       bool enabled,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+启用或禁用会话
+
+* ``target`` （输入）由产品/BSP 登记的语音服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``enabled`` （输入）true 请求启用语音服务并等待 READY。false 请求停止并等回调退出屏障。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示启停请求已受理。失败返回统一错误码。启用请求完成后会话继续存在，释放该请求不会禁用语音。
+
+.. index:: single: het_svc_voice_listen
+
+.. rst-class:: api-entry
+
+het_svc_voice_listen
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_voice_listen(
+       het_svc_target_t target,
+       const het_svc_voice_listen_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+控制手动监听
+
+* ``target`` （输入）由产品/BSP 登记的语音服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``options`` （输入）非空监听控制，区分开始当前语句与正常结束输入。只对支持手动监听的实例使用。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示监听控制已受理。失败返回统一错误码，例如手动模式不支持、会话未就绪或状态冲突。结束输入不等于关闭会话。
+
+.. index:: single: het_svc_voice_speak
+
+.. rst-class:: api-entry
+
+het_svc_voice_speak
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_voice_speak(
+       het_svc_target_t target,
+       const char *text_utf8,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+播报一段文本
+
+* ``target`` （输入）由产品/BSP 登记的语音服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``text_utf8`` （输入）非空、合法且以 NUL 结尾的 UTF-8 文本，在受理前复制。字节上限按 profile，当前智灵来源为 2048 字节。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示播报已受理。失败返回统一错误码，例如会话未 READY、文本超限或已有交互。正常终态以本地播放排空为准。
+
+.. _svc-inference:
+
+推理 (het_svc_inference.h)
+--------------------------
+
+**仅有公共声明**　当前 X1 服务源码中未找到本组实现。
+
+.. index:: single: het_svc_inference_run
+
+.. rst-class:: api-entry
+
+het_svc_inference_run
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_inference_run(
+       het_svc_target_t target,
+       const het_svc_infer_request_t *input,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+运行已登记任务
+
+* ``target`` （输入）由产品/BSP 登记的推理服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``input`` （输入）非空已登记任务描述，包含 profile ID、类型化输入和调用方结果缓冲。输入描述受理前复制，明确借用的输入/结果缓冲保持到终态回调退出。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示推理任务已受理。失败返回统一错误码，例如模型/格式不支持、结果容量不足或资源忙。执行位置、网络依赖及结果语义按 profile 明示。
+
+.. _svc-http:
+
+HTTP 请求 (het_svc_http.h)
+--------------------------
+
+**仅有公共声明**　当前 X1 服务源码中未找到本组实现。
+
+.. index:: single: het_svc_http_request
+
+.. rst-class:: api-entry
+
+het_svc_http_request
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_http_request(
+       het_svc_target_t target,
+       const het_svc_http_request_t *request,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+执行 HTTP 请求
+
+* ``target`` （输入）由产品/BSP 登记的网络请求服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。
+* ``request`` （输入）非空 HTTP 描述，包含 GET/POST、URL、公共 header、有限 body 及响应输出缓冲描述。短描述受理前复制，借用的 body/响应缓冲保持到终态回调退出。
+* ``async`` （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。
+* ``out_request`` （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。
+* **返回值** 0 仅表示网络请求已受理。失败返回统一错误码。传输错误与 HTTP 4xx/5xx 分开，响应超出容量不能报告完整成功。

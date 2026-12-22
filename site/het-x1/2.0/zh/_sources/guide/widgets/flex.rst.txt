@@ -58,7 +58,7 @@ het_flex_add
 * ``width`` 子项宽度
 * ``height`` 子项高度
 * ``grow`` 子项扩展因子
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 添加成功时返回 true，失败时返回 false。
 
 .. index:: single: het_flex_add_pct
 
@@ -83,7 +83,7 @@ het_flex_add_pct
 * ``width_pct`` 子项宽度百分比
 * ``height_pct`` 子项高度百分比
 * ``grow`` 子项扩展因子
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 添加成功时返回 true，失败时返回 false。
 
 .. index:: single: het_flex_update
 

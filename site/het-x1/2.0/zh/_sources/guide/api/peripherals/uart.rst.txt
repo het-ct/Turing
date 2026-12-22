@@ -58,7 +58,7 @@ het_uart_deinit
 
 串口复位
 
-* ``id`` 串口ID号
+* ``id`` 串口实例 ID
 * **返回值** HET_OK 表示成功，其他值表示失败。
 
 .. index:: single: het_uart_write
@@ -76,11 +76,12 @@ het_uart_write
        uint16_t len,
        uint32_t timeout_ms);
 
-串口发送数据 中断
+发送串口数据。
 
-* ``id`` 串口ID号
+* ``id`` 串口实例 ID
 * ``p_buf`` 数据指针
-* ``len`` 数据长度
+* ``len`` 数据长度，单位为字节。
+* ``timeout_ms`` 超时时间，单位为毫秒。当前 X1 实现忽略此参数。
 * **返回值** HET_OK 表示成功，其他值表示失败。
 
 .. index:: single: het_uart_read
@@ -94,11 +95,12 @@ het_uart_read
 
    int het_uart_read(het_uart_id_t id, uint8_t *p_buf, uint16_t len, uint32_t timeout_ms);
 
-串口接收数据 中断
+登记接收缓冲区，等待回调通知。
 
-* ``id`` 串口ID号
+* ``id`` 串口实例 ID
 * ``p_buf`` 数据指针
-* ``len`` 数据长度
+* ``len`` 数据长度，单位为字节。
+* ``timeout_ms`` 超时时间，单位为毫秒。当前 X1 实现忽略此参数。
 * **返回值** HET_OK 表示成功，其他值表示失败。
 
 .. index:: single: het_uart_def_cfg
@@ -114,4 +116,4 @@ het_uart_def_cfg
 
 获取串口默认配置
 
-* **返回值** het_uart_config_t : 串口默认结构
+* **返回值** 默认配置结构 ``het_uart_config_t``。

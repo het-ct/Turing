@@ -52,7 +52,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">开发者指南</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">API接口</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">片内外设 HAL</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">HAL API</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="adc.html">ADC 模数转换（het_adc.h）</a></li>
 <li class="toctree-l3"><a class="reference internal" href="dac.html">DAC 数模转换（het_dac.h）</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gpio.html">GPIO 通用输入输出（het_gpio.h）</a></li>
@@ -69,10 +69,9 @@
 <li class="toctree-l3"><a class="reference internal" href="uart.html">UART 异步串口（het_uart.h）</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../middleware.html">中间件 API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../services.html">统一服务 API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">示例</a></li>
@@ -97,7 +96,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">API接口</a></li>
-          <li class="breadcrumb-item"><a href="index.html">片内外设 HAL</a></li>
+          <li class="breadcrumb-item"><a href="index.html">HAL API</a></li>
       <li class="breadcrumb-item active">IIC 总线（het_iic.h）</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -113,7 +112,7 @@
 <p><code class="docutils literal notranslate"><span class="pre">het_iic_config_t</span></code> 以 <code class="docutils literal notranslate"><span class="pre">id</span></code> 选择板级节点。寄存器地址宽度为 1 或 2 字节。示例见 <a class="reference internal" href="../../examples/hal-iic.html"><span class="doc">IIC 外设示例</span></a>。</p>
 <p>X1 状态接口成功返回 <code class="docutils literal notranslate"><span class="pre">HET_OK</span></code> （0）。默认配置函数返回配置结构。</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"het_err.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"het_iic.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hal_api/het_iic.h"</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">read_product_id</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">id</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
 <span class="p">{</span>
@@ -146,7 +145,7 @@
 <p>iic 配置</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">p_iic</span></code> iic 配置句柄</p></li>
-<li><p><strong>返回值</strong> HET_OK : 操作成功</p></li>
+<li><p><strong>返回值</strong> HET_OK 表示成功，失败返回错误码。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-iic-deinit">
@@ -156,8 +155,8 @@
 </div>
 <p>iic 复位</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">iic_id</span></code> iic ID号</p></li>
-<li><p><strong>返回值</strong> HET_OK : 操作成功</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">iic_id</span></code> IIC 实例 ID</p></li>
+<li><p><strong>返回值</strong> HET_OK 表示成功，失败返回错误码。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-iic-write">
@@ -173,7 +172,7 @@
 </div>
 <p>iic 写数据</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> iic ID号</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> IIC 实例 ID</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">dev_addr</span></code> 设备地址</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">reg</span></code> 寄存器地址</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">reg_size</span></code> 寄存器地址大小，1字节或2字节</p></li>
@@ -193,15 +192,15 @@
 <span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">len</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>iic 读取数据</p>
+<p>读取 IIC 数据</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> iic ID号</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">id</span></code> IIC 实例 ID</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">dev_addr</span></code> 设备地址</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">reg</span></code> 寄存器地址</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">reg_size</span></code> 寄存器地址大小，1字节或2字节</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">p_data</span></code> 数据指针</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">len</span></code> 数据长度</p></li>
-<li><p><strong>返回值</strong> HET_OK : 操作成功</p></li>
+<li><p><strong>返回值</strong> HET_OK 表示成功，失败返回错误码。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-iic-def-cfg">
@@ -209,7 +208,10 @@
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_iic_config_t</span><span class="w"> </span><span class="nf">het_iic_def_cfg</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>获取 I2C 默认配置</p>
+<p>获取 IIC 默认配置。</p>
+<ul class="simple">
+<li><p><strong>返回值</strong> 默认配置结构 <code class="docutils literal notranslate"><span class="pre">het_iic_config_t</span></code>。</p></li>
+</ul>
 </section>
 </section>
 </section>

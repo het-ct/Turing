@@ -10,7 +10,7 @@ X1 状态接口成功返回 ``HET_OK`` （0）。默认配置函数返回配置�
 .. code-block:: c
 
    #include "het_err.h"
-   #include "het_iic.h"
+   #include "hal_api/het_iic.h"
 
    int read_product_id(uint8_t id[4])
    {
@@ -25,8 +25,6 @@ X1 状态接口成功返回 ``HET_OK`` （0）。默认配置函数返回配置�
 
 配置结构
 --------
-
-
 
 .. code-block:: c
 
@@ -52,7 +50,7 @@ het_iic_init
 iic 配置
 
 * ``p_iic`` iic 配置句柄
-* **返回值** HET_OK : 操作成功
+* **返回值** HET_OK 表示成功，失败返回错误码。
 
 .. index:: single: het_iic_deinit
 
@@ -67,8 +65,8 @@ het_iic_deinit
 
 iic 复位
 
-* ``iic_id`` iic ID号
-* **返回值** HET_OK : 操作成功
+* ``iic_id`` IIC 实例 ID
+* **返回值** HET_OK 表示成功，失败返回错误码。
 
 .. index:: single: het_iic_write
 
@@ -89,7 +87,7 @@ het_iic_write
 
 iic 写数据
 
-* ``id`` iic ID号
+* ``id`` IIC 实例 ID
 * ``dev_addr`` 设备地址
 * ``reg`` 寄存器地址
 * ``reg_size`` 寄存器地址大小，1字节或2字节
@@ -114,15 +112,15 @@ het_iic_read
        uint8_t *p_data,
        uint16_t len);
 
-iic 读取数据
+读取 IIC 数据
 
-* ``id`` iic ID号
+* ``id`` IIC 实例 ID
 * ``dev_addr`` 设备地址
 * ``reg`` 寄存器地址
 * ``reg_size`` 寄存器地址大小，1字节或2字节
 * ``p_data`` 数据指针
 * ``len`` 数据长度
-* **返回值** HET_OK : 操作成功
+* **返回值** HET_OK 表示成功，失败返回错误码。
 
 .. index:: single: het_iic_def_cfg
 
@@ -135,4 +133,6 @@ het_iic_def_cfg
 
    het_iic_config_t het_iic_def_cfg(void);
 
-获取 I2C 默认配置
+获取 IIC 默认配置。
+
+* **返回值** 默认配置结构 ``het_iic_config_t``。

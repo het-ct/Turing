@@ -1,0 +1,305 @@
+文件与目录 (het_os_file.h)
+==========================
+
+``sdk/include/osal_api/het_os_file.h``
+
+.. warning::
+
+   本页全部接口在 X1 上均返回 ``HET_ERR_COMMON_NOT_SUPPORTED``。
+
+以下列出公共约定，方便跨平台移植。X1 直接读写文件可参考 :doc:`../middleware`，按键保存二进制对象见 :doc:`../services`。
+
+函数原型与参数
+--------------
+
+.. index:: single: het_os_file_open
+
+.. rst-class:: api-entry
+
+het_os_file_open
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_open(
+       const char *path,
+       uint32_t flags,
+       het_os_file_t *out_file);
+
+打开/创建文件
+
+* ``path`` （输入）非空文件路径字符串，编码和根目录规则由目标文件系统规定。
+* ``flags`` （输入）公共访问/创建标志位，见公共类型说明，请使用 HET_OS_FILE_READ、HET_OS_FILE_WRITE 等公共标志。
+* ``out_file`` （输出）非空输出地址，成功取得拥有文件句柄，失败置空。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码，如路径/标志非法、文件不存在、权限不足、资源不足或不支持。
+
+.. index:: single: het_os_file_close
+
+.. rst-class:: api-entry
+
+het_os_file_close
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_close(het_os_file_t *file);
+
+关闭文件
+
+* ``file`` （输入/输出）拥有文件句柄的地址。执行底层关闭后句柄即失效并置空，即使报告迟发 I/O 错误也不能重试该旧句柄。参数校验失败且尚未执行底层关闭时，保留原句柄。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。关闭失败时请按平台约定处理原句柄。
+
+.. index:: single: het_os_file_read
+
+.. rst-class:: api-entry
+
+het_os_file_read
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_read(
+       het_os_file_t file,
+       void *buffer,
+       size_t size,
+       size_t *out_read);
+
+读取数据
+
+* ``file`` （输入）可读文件句柄。
+* ``buffer`` （输出）至少 size 字节可写区域。仅 size=0 时允许 NULL。
+* ``size`` （输入）最多读取的字节数。不隐含读满。
+* ``out_read`` （输出）非空输出地址，报告实际读取字节数，合法调用先置 0。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。size>0 时成功且 \*out_read=0 表示 EOF，短读成功。失败返回错误，不把 EOF 当错误。
+
+.. index:: single: het_os_file_write
+
+.. rst-class:: api-entry
+
+het_os_file_write
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_write(
+       het_os_file_t file,
+       const void *buffer,
+       size_t size,
+       size_t *out_written);
+
+写入数据
+
+* ``file`` （输入）可写文件句柄。
+* ``buffer`` （输入）至少 size 字节可读区域。仅 size=0 时允许 NULL。
+* ``size`` （输入）希望写入的字节数。不隐含全部写完。
+* ``out_written`` （输出）非空输出地址，报告已确认写入的字节数，合法调用先置 0。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。短写可成功，失败时仍保留已确认写入量。成功不等于已持久化。
+
+.. index:: single: het_os_file_seek
+
+.. rst-class:: api-entry
+
+het_os_file_seek
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_seek(
+       het_os_file_t file,
+       int64_t offset,
+       het_os_seek_whence_t whence,
+       uint64_t *out_position);
+
+设置文件位置
+
+* ``file`` （输入）支持定位的文件句柄。
+* ``offset`` （输入）相对指定起点的有符号字节偏移。
+* ``whence`` （输入）公共起点枚举，文件头/当前位置/文件尾。
+* ``out_position`` （输出）非空输出地址，成功返回从文件头计算的新字节位置。失败无有效结果。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。不支持定位、负结果或后端偏移溢出均应报错，不静默截断。
+
+.. index:: single: het_os_file_sync
+
+.. rst-class:: api-entry
+
+het_os_file_sync
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_sync(het_os_file_t file);
+
+同步到存储
+
+* ``file`` （输入）有效文件句柄，请求其内容和文件元数据按后端能力同步到存储。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。不支持相应持久化保证时返回不支持，不把仅刷新用户缓冲区当作等价成功。
+
+.. index:: single: het_os_file_truncate
+
+.. rst-class:: api-entry
+
+het_os_file_truncate
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_truncate(het_os_file_t file, uint64_t length);
+
+修改文件长度
+
+* ``file`` （输入）具备相应写权限的有效文件句柄。
+* ``length`` （输入）目标文件字节数，超过后端可表达范围时拒绝，不隐含移动当前文件偏移。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。扩展/截断不支持或空间不足等分别报错。
+
+.. index:: single: het_os_file_stat
+
+.. rst-class:: api-entry
+
+het_os_file_stat
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_stat(const char *path, het_os_file_info_t *out_info);
+
+按路径查询文件属性
+
+* ``path`` （输入）非空文件路径。
+* ``out_info`` （输出）成功输出公共尺寸、类型等信息。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。路径不存在或信息能力不支持时返回错误，失败无有效信息。
+
+.. index:: single: het_os_file_fstat
+
+.. rst-class:: api-entry
+
+het_os_file_fstat
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_fstat(het_os_file_t file, het_os_file_info_t *out_info);
+
+按句柄查询文件属性
+
+* ``file`` （输入）已打开的有效文件句柄。
+* ``out_info`` （输出）成功输出该打开对象的公共属性，不重新按路径解析。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。不能把失效句柄或不支持的字段静默当作有效结果。
+
+.. index:: single: het_os_file_rename
+
+.. rst-class:: api-entry
+
+het_os_file_rename
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_rename(const char *old_path, const char *new_path);
+
+重命名文件路径
+
+* ``old_path`` （输入）原路径。
+* ``new_path`` （输入）目标路径，二者均非空。覆盖既有目标、跨卷限制与持久化语义以目标文件系统为准。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。跨卷、不支持、目标冲突或 I/O 失败返回相应错误。
+
+.. index:: single: het_os_file_remove
+
+.. rst-class:: api-entry
+
+het_os_file_remove
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_remove(const char *path);
+
+删除文件路径
+
+* ``path`` （输入）非空待删除文件路径。只移除文件路径，不递归删除目录。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。文件不存在或不支持时返回错误。打开文件的删除行为以目标平台为准。
+
+.. index:: single: het_os_dir_create
+
+.. rst-class:: api-entry
+
+het_os_dir_create
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_dir_create(const char *path);
+
+创建目录
+
+* ``path`` （输入）非空新目录路径。不隐含递归创建父目录，权限策略由后端统一配置。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。已存在、父目录缺失、权限不足或不支持等分别报错。
+
+.. index:: single: het_os_dir_remove
+
+.. rst-class:: api-entry
+
+het_os_dir_remove
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_dir_remove(const char *path);
+
+删除空目录
+
+* ``path`` （输入）非空待删除目录路径，要求目录为空，不递归删除。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。非空、路径不存在或不支持等分别报错。
+
+.. index:: single: het_os_dir_open
+
+.. rst-class:: api-entry
+
+het_os_dir_open
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_dir_open(const char *path, het_os_dir_t *out_dir);
+
+打开目录
+
+* ``path`` （输入）非空目录路径。
+* ``out_dir`` （输出）非空输出地址，成功得到拥有目录句柄，失败置空。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码，如目录不存在、资源不足或不支持。
+
+.. index:: single: het_os_dir_read
+
+.. rst-class:: api-entry
+
+het_os_dir_read
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_dir_read(
+       het_os_dir_t dir,
+       het_os_dir_entry_t *out_entry,
+       bool *out_has_entry);
+
+读取下一条目录项
+
+* ``dir`` （输入）有效目录句柄。同一句柄不并发遍历。
+* ``out_entry`` （输出）输出公共条目副本，不返回 native dirent 指针。仅 out_has_entry=true 时有效。
+* ``out_has_entry`` （输出）非空。成功为 true 表示读到条目，false 表示遍历结束，合法调用先置 false。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。遍历结束仍为成功，I/O 错误与结束分开表达。
+
+.. index:: single: het_os_dir_close
+
+.. rst-class:: api-entry
+
+het_os_dir_close
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_dir_close(het_os_dir_t *dir);
+
+关闭目录
+
+* ``dir`` （输入/输出）拥有目录句柄的地址。成功关闭后置空，关闭失败的失效规则以目标平台为准。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。须先结束并发使用，不再使用已失效条目或句柄。

@@ -1,23 +1,38 @@
 API Reference
 =============
 
-图灵 and 智灵 share C declarations under ``sdk/include/``. The implementation notes here apply to X1. Verify platform libraries and device mappings when porting to 智灵.
+Choose a layer by task. Header paths are relative to ``sdk/include/``. Include an individual module header when that is all you need.
 
-The shared HAL scope covers **ADC, UART, IIC, SPI, GPIO and PWM**. This guide documents DAC, LCD, QDEC and timers as X1 extensions. Check configuration structures, board instances, timeouts and return values on each platform.
+.. list-table::
+   :header-rows: 1
+   :widths: 20 44 36
 
-* **Common** — ``common_api/het_types.h`` and ``common_api/het_err.h`` define status types and :doc:`../reference/errror`.
-* **HAL** — ``hal_api/het_api_hal.h`` controls peripherals by instance. Include the DAC and QDEC headers separately.
-* **OSAL** — ``osal_api/het_api_osal.h`` covers threads, synchronization, time and memory. See :doc:`../developer-guide/os`.
-* **Service** — ``service_api/het_api_service.h`` uses logical targets, snapshots and request handles. See :doc:`services`.
-* **UI** — ``ui_api/het_api_ui.h`` defines widgets, layouts and events. See :doc:`ui`.
+   * - Layer
+     - Use case
+     - Aggregate header
+   * - :doc:`peripherals/index`
+     - Control pins, buses, serial ports and hardware timers
+     - ``hal_api/het_api_hal.h``
+   * - :doc:`osal/index`
+     - Run threads, synchronize tasks, exchange messages and manage memory
+     - ``osal_api/het_api_osal.h``
+   * - :doc:`services`
+     - Read device state, control brightness and observe sensors
+     - ``service_api/het_api_service.h``
+   * - :doc:`ui`
+     - Create widgets and configure layout, text and events
+     - ``ui_api/het_api_ui.h``
 
-This reference uses SDK ``2c74758`` and API revision ``a1cc124``. A declaration requires a matching implementation at link time. Review ``sdk/sdk.mk``, feature switches and board resources before enabling a capability.
+Use the :ref:`display service <svc-display>` for a brightness preference and :doc:`peripherals/lcd` for panel control. Include ``hal_api/het_dac.h`` and ``hal_api/het_qdec.h`` separately for DAC and QDEC.
+
+Functions returning ``het_status_t`` use ``HET_OK`` (0) for success. For asynchronous requests wait for the final result after acceptance. Check other return types individually. See ``common_api/het_types.h`` and :doc:`../reference/errror`.
+
+This chapter covers X1 SDK ``2c74758`` and API revision ``a1cc124``. 图灵 and 智灵 share declarations. Check device mappings, build options and linked libraries when porting.
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
 
    peripherals/index
-   middleware
-   cbb
-   ui
+   osal/index
    services
+   ui

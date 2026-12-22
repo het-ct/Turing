@@ -1,0 +1,121 @@
+软件定时器 (het_os_timer.h)
+===========================
+
+``sdk/include/osal_api/het_os_timer.h``
+
+X1 共享 4 个软件定时器槽，回调由 GUI 主循环处理。首次延时必须大于 0，周期为 0 时只触发一次。回调中避免阻塞。微秒级硬件定时见 :doc:`../peripherals/timer`。
+
+函数原型与参数
+--------------
+
+.. index:: single: het_os_timer_create
+
+.. rst-class:: api-entry
+
+het_os_timer_create
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_timer_create(
+       het_os_timer_cb_t callback,
+       void *user,
+       het_os_timer_t *out_timer);
+
+创建未启动定时器
+
+* ``callback`` （输入）非空业务回调，类型为 void (\*)(void \*)，在约定的任务上下文执行。
+* ``user`` （输入）回调用户参数，可为 NULL。在所有在途回调结束前保持有效。
+* ``out_timer`` （输出）非空输出地址，成功得到尚未启动的拥有句柄，失败置空。
+* **返回值** 0 表示成功。失败返回统一错误码，如参数错误、资源不足或后端不支持。创建本身不启动计时。
+
+.. index:: single: het_os_timer_start
+
+.. rst-class:: api-entry
+
+het_os_timer_start
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_timer_start(
+       het_os_timer_t timer,
+       uint32_t first_ms,
+       uint32_t period_ms);
+
+启动/重设首次到期和周期
+
+* ``timer`` （输入）有效定时器句柄。
+* ``first_ms`` （输入）首次到期的相对毫秒数，必须大于 0。
+* ``period_ms`` （输入）后续周期毫秒数，0 为单次，大于 0 为周期。
+* **返回值** 0 表示成功。失败返回统一错误码。重复启动按重新设置计时处理，旧代次在途通知由适配器隔离。
+
+.. index:: single: het_os_timer_stop
+
+.. rst-class:: api-entry
+
+het_os_timer_stop
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_timer_stop(het_os_timer_t timer);
+
+停止后续到期
+
+* ``timer`` （输入）有效定时器句柄。停止后续业务回调的启动，已进入的回调可完成。
+* **返回值** 0 表示成功。失败返回统一错误码。停止不等于已同步等待全部在途回调结束。
+
+.. index:: single: het_os_timer_destroy
+
+.. rst-class:: api-entry
+
+het_os_timer_destroy
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_timer_destroy(het_os_timer_t *timer);
+
+销毁定时器
+
+* ``timer`` （输入/输出）拥有定时器句柄的地址。成功停止并回收后置空，失败保留。调用方不得在本定时器回调内同步销毁并等待自身。
+* **返回值** 0 表示成功。失败返回统一错误码。成功返回前处理完或安全隔离全部在途回调，使其不再访问 user。
+
+.. index:: single: het_os_timer_get_info
+
+.. rst-class:: api-entry
+
+het_os_timer_get_info
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_timer_get_info(
+       het_os_timer_t timer,
+       het_os_timer_info_t *out_info);
+
+读取定时器的运行状态、剩余时间和周期
+
+* ``timer`` （输入）有效定时器句柄。
+* ``out_info`` （输出）公共信息结构，包含剩余毫秒数与周期毫秒数，查询不是同步屏障。
+* **返回值** 0 表示成功。失败返回统一错误码。无法提供相应信息时返回不支持。
+
+.. index:: single: het_os_timer_get_overrun
+
+.. rst-class:: api-entry
+
+het_os_timer_get_overrun
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_timer_get_overrun(het_os_timer_t timer, uint32_t *out_overrun);
+
+**X1 暂不支持**　有效参数下返回 ``HET_ERR_COMMON_NOT_SUPPORTED``。
+
+查询定时器通知超限次数
+
+* ``timer`` （输入）支持通知超限统计的定时器。
+* ``out_overrun`` （输出）成功返回原生通知模型的超限次数，不等同遗漏业务回调次数。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。后端无同等统计模型时返回不支持。

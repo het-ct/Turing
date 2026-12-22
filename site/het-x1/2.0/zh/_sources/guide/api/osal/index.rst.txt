@@ -1,0 +1,21 @@
+OSAL API
+========
+
+通过 ``osal_api/het_api_osal.h`` 引入全部 9 组、71 个接口，公共类型见 ``osal_api/het_os_types.h``。X1 的适配代码位于 ``sdk/het_os/``。可先用 :doc:`队列示例 <../../developer-guide/os>` 验证一次收发。
+
+* **等待时间**　锁、信号量和队列接收的 ``timeout_ms`` 使用毫秒。``HET_OS_NO_WAIT`` 为立即尝试，1 至 ``INT32_MAX`` 为有限等待，``HET_OS_WAIT_FOREVER`` 为永久等待。
+* **句柄回收**　创建者负责回收。先结束并发访问和等待，再把拥有的句柄地址交给对应的 ``join`` 或 ``destroy``。借用的线程标识不能用于回收。
+* **X1 支持范围**　优先使用动态对象。文件、目录、条件变量和部分静态接口暂不支持。各页分别标明 X1 的限制。
+
+.. toctree::
+   :maxdepth: 1
+
+   thread
+   time
+   mutex
+   sem
+   queue
+   timer
+   memory
+   file
+   cond

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peripheral HAL &mdash; Turing SDK Development Manual 2.0</title>
+  <title>HAL API &mdash; Turing SDK Development Manual 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e891653f" />
@@ -51,7 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">Developer Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">API Reference</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Peripheral HAL</a><ul>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">HAL API</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="adc.html">ADC analog-to-digital conversion (het_adc.h)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="dac.html">DAC digital-to-analog conversion (het_dac.h)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gpio.html">GPIO general input and output (het_gpio.h)</a></li>
@@ -64,10 +64,9 @@
 <li class="toctree-l3"><a class="reference internal" href="uart.html">UART asynchronous serial port (het_uart.h)</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../middleware.html">Middleware API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../services.html">Unified service API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
@@ -92,7 +91,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">API Reference</a></li>
-      <li class="breadcrumb-item active">Peripheral HAL</li>
+      <li class="breadcrumb-item active">HAL API</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">Switch language</span><select aria-label="Switch language"><option value="../../../../en/guide/api/peripherals/index.html" selected>English</option><option value="../../../../zh/guide/api/peripherals/index.html">简体中文</option></select></label></li></ul>
@@ -101,59 +100,23 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
 
-  <section id="peripheral-hal">
-<h1>Peripheral HAL<a class="headerlink" href="#peripheral-hal" title="Link to this heading"></a></h1>
+  <section id="hal-api">
+<h1>HAL API<a class="headerlink" href="#hal-api" title="Link to this heading"></a></h1>
 <p>The shared HAL scope covers <strong>ADC, UART, IIC, SPI, GPIO and PWM</strong>. This guide documents DAC, LCD, QDEC and timers as X1 extensions. Check configuration structures, board instances, timeouts and return values on each platform.</p>
 <p>Each page lists the declarations in <code class="docutils literal notranslate"><span class="pre">sdk/include/hal_api/</span></code> and X1-specific constraints. <code class="docutils literal notranslate"><span class="pre">het_api_hal.h</span></code> covers ADC, SPI, LCD, timer, PWM, UART, GPIO and IIC. Include <code class="docutils literal notranslate"><span class="pre">het_dac.h</span></code> and <code class="docutils literal notranslate"><span class="pre">het_qdec.h</span></code> separately for DAC and QDEC.</p>
 <p>See <a class="reference internal" href="../../developer-guide/hal.html"><span class="doc">HAL peripherals</span></a> for migration and <a class="reference internal" href="../../developer-guide/board-config.html"><span class="doc">Board configuration</span></a> for wiring.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="adc.html">ADC analog-to-digital conversion (het_adc.h)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="adc.html#configuration">Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="adc.html#functions-and-parameters">Functions and parameters</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="dac.html">DAC digital-to-analog conversion (het_dac.h)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="dac.html#functions-and-parameters">Functions and parameters</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="gpio.html">GPIO general input and output (het_gpio.h)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="gpio.html#configuration">Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gpio.html#functions-and-parameters">Functions and parameters</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="iic.html">IIC bus (het_iic.h)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="iic.html#configuration">Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="iic.html#functions-and-parameters">Functions and parameters</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="lcd.html">LCD display controller (het_lcd.h)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="lcd.html#functions-and-parameters">Functions and parameters</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="pwm.html">PWM pulse width modulation (het_pwm.h)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="pwm.html#configuration">Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pwm.html#functions-and-parameters">Functions and parameters</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="qdec.html">QDEC Quadrature Decoder (het_qdec.h)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="qdec.html#functions-and-parameters">Functions and parameters</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="spi.html">SPI serial peripheral interface (het_spi.h)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="spi.html#configuration">Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="spi.html#functions-and-parameters">Functions and parameters</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="timer.html">Hardware timer (het_timer.h)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="timer.html#functions-and-parameters">Functions and parameters</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="uart.html">UART asynchronous serial port (het_uart.h)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="uart.html#configuration">Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="uart.html#functions-and-parameters">Functions and parameters</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="adc.html">ADC analog-to-digital conversion (het_adc.h)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dac.html">DAC digital-to-analog conversion (het_dac.h)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpio.html">GPIO general input and output (het_gpio.h)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iic.html">IIC bus (het_iic.h)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lcd.html">LCD display controller (het_lcd.h)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pwm.html">PWM pulse width modulation (het_pwm.h)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdec.html">QDEC Quadrature Decoder (het_qdec.h)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spi.html">SPI serial peripheral interface (het_spi.h)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timer.html">Hardware timer (het_timer.h)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="uart.html">UART asynchronous serial port (het_uart.h)</a></li>
 </ul>
 </div>
 </section>

@@ -3,21 +3,18 @@ UI components
 
 These 15 widgets follow ``ui_api/het_api_ui.h``. Read :doc:`../api/ui` for pool, page and type requirements.
 
-.. toctree::
-   :maxdepth: 2
-
-   arc
-   bar
-   button
-   checkbox
-   dropdown
-   flex
-   grid
-   image
-   keyboard
-   label
-   led
-   roller
-   slider
-   switch
-   textarea
+* :doc:`arc`
+* :doc:`bar`
+* :doc:`button`
+* :doc:`checkbox`
+* :doc:`dropdown`
+* :doc:`flex`
+* :doc:`grid`
+* :doc:`image`
+* :doc:`keyboard`
+* :doc:`label`
+* :doc:`led`
+* :doc:`roller`
+* :doc:`slider`
+* :doc:`switch`
+* :doc:`textarea`

@@ -1,0 +1,365 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文件与目录 (het_os_file.h) &mdash; Turing SDK开发手册 2.0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e891653f" />
+
+
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8ba3eb92"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/translations.js?v=beaddf03"></script>
+      <script src="../../../_static/language-switch.js?v=a682b188"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="条件变量 (het_os_cond.h)" href="cond.html" />
+    <link rel="prev" title="堆内存 (het_os_memory.h)" href="memory.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+          <a href="../../../index.html" class="icon icon-home">
+            Turing SDK开发手册
+              <img src="../../../_static/het_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div class="sdk-doc-selectors"><label class="sdk-chip-switch sdk-navigation-select"><span class="fa fa-cube" aria-hidden="true"></span><span class="sr-only">选择芯片</span><select aria-label="选择芯片"><option value="../../../../../../het-x1/2.0/zh/guide/api/osal/file.html" selected>HET-X1</option></select></label><label class="sdk-version-switch sdk-navigation-select"><span class="fa fa-code-fork" aria-hidden="true"></span><span class="sr-only">选择版本</span><select aria-label="选择版本"><option value="../../../../../2.0/zh/guide/api/osal/file.html" selected>v2.0</option><option value="../../../../../1.0/zh/guide/developer-guide/os.html">v1.0</option></select></label></div><div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start/index.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">开始使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">开发者指南</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API接口</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">OSAL API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="thread.html">线程与调度 (het_os_thread.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="time.html">时间与时钟 (het_os_time.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html">互斥锁 (het_os_mutex.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sem.html">信号量 (het_os_sem.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queue.html">消息队列 (het_os_queue.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html">软件定时器 (het_os_timer.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory.html">堆内存 (het_os_memory.h)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">文件与目录 (het_os_file.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">函数原型与参数</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cond.html">条件变量 (het_os_cond.h)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../demo-projects/index.html">演示工程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform/index.html">硬件平台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/index.html">工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">支持与参考</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Turing SDK开发手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API接口</a></li>
+          <li class="breadcrumb-item"><a href="index.html">OSAL API</a></li>
+      <li class="breadcrumb-item active">文件与目录 (het_os_file.h)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../../en/guide/api/osal/file.html">English</option><option value="../../../../zh/guide/api/osal/file.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="het-os-file-h">
+<h1>文件与目录 (het_os_file.h)<a class="headerlink" href="#het-os-file-h" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">sdk/include/osal_api/het_os_file.h</span></code></p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>本页全部接口在 X1 上均返回 <code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NOT_SUPPORTED</span></code>。</p>
+</div>
+<p>以下列出公共约定，方便跨平台移植。X1 直接读写文件可参考 <a class="reference internal" href="../middleware.html"><span class="doc">中间件 API</span></a>，按键保存二进制对象见 <a class="reference internal" href="../services.html"><span class="doc">Service API</span></a>。</p>
+<section id="id1">
+<h2>函数原型与参数<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-os-file-open">
+<span id="index-0"></span><span id="c.het_os_file_open"></span><h3>het_os_file_open<a class="headerlink" href="#het-os-file-open" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_file_open</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">path</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_file_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_file</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>打开/创建文件</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">path</span></code> （输入）非空文件路径字符串，编码和根目录规则由目标文件系统规定。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">flags</span></code> （输入）公共访问/创建标志位，见公共类型说明，请使用 HET_OS_FILE_READ、HET_OS_FILE_WRITE 等公共标志。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_file</span></code> （输出）非空输出地址，成功取得拥有文件句柄，失败置空。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码，如路径/标志非法、文件不存在、权限不足、资源不足或不支持。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-file-close">
+<span id="index-1"></span><span id="c.het_os_file_close"></span><h3>het_os_file_close<a class="headerlink" href="#het-os-file-close" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_file_close</span><span class="p">(</span><span class="n">het_os_file_t</span><span class="w"> </span><span class="o">*</span><span class="n">file</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>关闭文件</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code> （输入/输出）拥有文件句柄的地址。执行底层关闭后句柄即失效并置空，即使报告迟发 I/O 错误也不能重试该旧句柄。参数校验失败且尚未执行底层关闭时，保留原句柄。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。关闭失败时请按平台约定处理原句柄。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-file-read">
+<span id="index-2"></span><span id="c.het_os_file_read"></span><h3>het_os_file_read<a class="headerlink" href="#het-os-file-read" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_file_read</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_file_t</span><span class="w"> </span><span class="n">file</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">buffer</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_read</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>读取数据</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code> （输入）可读文件句柄。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">buffer</span></code> （输出）至少 size 字节可写区域。仅 size=0 时允许 NULL。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">size</span></code> （输入）最多读取的字节数。不隐含读满。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_read</span></code> （输出）非空输出地址，报告实际读取字节数，合法调用先置 0。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。size&gt;0 时成功且 *out_read=0 表示 EOF，短读成功。失败返回错误，不把 EOF 当错误。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-file-write">
+<span id="index-3"></span><span id="c.het_os_file_write"></span><h3>het_os_file_write<a class="headerlink" href="#het-os-file-write" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_file_write</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_file_t</span><span class="w"> </span><span class="n">file</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">buffer</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_written</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>写入数据</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code> （输入）可写文件句柄。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">buffer</span></code> （输入）至少 size 字节可读区域。仅 size=0 时允许 NULL。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">size</span></code> （输入）希望写入的字节数。不隐含全部写完。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_written</span></code> （输出）非空输出地址，报告已确认写入的字节数，合法调用先置 0。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。短写可成功，失败时仍保留已确认写入量。成功不等于已持久化。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-file-seek">
+<span id="index-4"></span><span id="c.het_os_file_seek"></span><h3>het_os_file_seek<a class="headerlink" href="#het-os-file-seek" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_file_seek</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_file_t</span><span class="w"> </span><span class="n">file</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">offset</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_seek_whence_t</span><span class="w"> </span><span class="n">whence</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_position</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>设置文件位置</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code> （输入）支持定位的文件句柄。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">offset</span></code> （输入）相对指定起点的有符号字节偏移。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">whence</span></code> （输入）公共起点枚举，文件头/当前位置/文件尾。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_position</span></code> （输出）非空输出地址，成功返回从文件头计算的新字节位置。失败无有效结果。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。不支持定位、负结果或后端偏移溢出均应报错，不静默截断。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-file-sync">
+<span id="index-5"></span><span id="c.het_os_file_sync"></span><h3>het_os_file_sync<a class="headerlink" href="#het-os-file-sync" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_file_sync</span><span class="p">(</span><span class="n">het_os_file_t</span><span class="w"> </span><span class="n">file</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>同步到存储</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code> （输入）有效文件句柄，请求其内容和文件元数据按后端能力同步到存储。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。不支持相应持久化保证时返回不支持，不把仅刷新用户缓冲区当作等价成功。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-file-truncate">
+<span id="index-6"></span><span id="c.het_os_file_truncate"></span><h3>het_os_file_truncate<a class="headerlink" href="#het-os-file-truncate" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_file_truncate</span><span class="p">(</span><span class="n">het_os_file_t</span><span class="w"> </span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">length</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>修改文件长度</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code> （输入）具备相应写权限的有效文件句柄。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">length</span></code> （输入）目标文件字节数，超过后端可表达范围时拒绝，不隐含移动当前文件偏移。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。扩展/截断不支持或空间不足等分别报错。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-file-stat">
+<span id="index-7"></span><span id="c.het_os_file_stat"></span><h3>het_os_file_stat<a class="headerlink" href="#het-os-file-stat" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_file_stat</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">het_os_file_info_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_info</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>按路径查询文件属性</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">path</span></code> （输入）非空文件路径。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_info</span></code> （输出）成功输出公共尺寸、类型等信息。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。路径不存在或信息能力不支持时返回错误，失败无有效信息。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-file-fstat">
+<span id="index-8"></span><span id="c.het_os_file_fstat"></span><h3>het_os_file_fstat<a class="headerlink" href="#het-os-file-fstat" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_file_fstat</span><span class="p">(</span><span class="n">het_os_file_t</span><span class="w"> </span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="n">het_os_file_info_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_info</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>按句柄查询文件属性</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code> （输入）已打开的有效文件句柄。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_info</span></code> （输出）成功输出该打开对象的公共属性，不重新按路径解析。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。不能把失效句柄或不支持的字段静默当作有效结果。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-file-rename">
+<span id="index-9"></span><span id="c.het_os_file_rename"></span><h3>het_os_file_rename<a class="headerlink" href="#het-os-file-rename" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_file_rename</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">old_path</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">new_path</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>重命名文件路径</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">old_path</span></code> （输入）原路径。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">new_path</span></code> （输入）目标路径，二者均非空。覆盖既有目标、跨卷限制与持久化语义以目标文件系统为准。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。跨卷、不支持、目标冲突或 I/O 失败返回相应错误。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-file-remove">
+<span id="index-10"></span><span id="c.het_os_file_remove"></span><h3>het_os_file_remove<a class="headerlink" href="#het-os-file-remove" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_file_remove</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">path</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>删除文件路径</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">path</span></code> （输入）非空待删除文件路径。只移除文件路径，不递归删除目录。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。文件不存在或不支持时返回错误。打开文件的删除行为以目标平台为准。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-dir-create">
+<span id="index-11"></span><span id="c.het_os_dir_create"></span><h3>het_os_dir_create<a class="headerlink" href="#het-os-dir-create" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_dir_create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">path</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>创建目录</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">path</span></code> （输入）非空新目录路径。不隐含递归创建父目录，权限策略由后端统一配置。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。已存在、父目录缺失、权限不足或不支持等分别报错。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-dir-remove">
+<span id="index-12"></span><span id="c.het_os_dir_remove"></span><h3>het_os_dir_remove<a class="headerlink" href="#het-os-dir-remove" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_dir_remove</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">path</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>删除空目录</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">path</span></code> （输入）非空待删除目录路径，要求目录为空，不递归删除。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。非空、路径不存在或不支持等分别报错。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-dir-open">
+<span id="index-13"></span><span id="c.het_os_dir_open"></span><h3>het_os_dir_open<a class="headerlink" href="#het-os-dir-open" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_dir_open</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">het_os_dir_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_dir</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>打开目录</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">path</span></code> （输入）非空目录路径。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_dir</span></code> （输出）非空输出地址，成功得到拥有目录句柄，失败置空。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码，如目录不存在、资源不足或不支持。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-dir-read">
+<span id="index-14"></span><span id="c.het_os_dir_read"></span><h3>het_os_dir_read<a class="headerlink" href="#het-os-dir-read" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_dir_read</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_dir_t</span><span class="w"> </span><span class="n">dir</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_dir_entry_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_entry</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="o">*</span><span class="n">out_has_entry</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>读取下一条目录项</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dir</span></code> （输入）有效目录句柄。同一句柄不并发遍历。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_entry</span></code> （输出）输出公共条目副本，不返回 native dirent 指针。仅 out_has_entry=true 时有效。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_has_entry</span></code> （输出）非空。成功为 true 表示读到条目，false 表示遍历结束，合法调用先置 false。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。遍历结束仍为成功，I/O 错误与结束分开表达。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-dir-close">
+<span id="index-15"></span><span id="c.het_os_dir_close"></span><h3>het_os_dir_close<a class="headerlink" href="#het-os-dir-close" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_dir_close</span><span class="p">(</span><span class="n">het_os_dir_t</span><span class="w"> </span><span class="o">*</span><span class="n">dir</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>关闭目录</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dir</span></code> （输入/输出）拥有目录句柄的地址。成功关闭后置空，关闭失败的失效规则以目标平台为准。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。须先结束并发使用，不再使用已失效条目或句柄。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="memory.html" class="btn btn-neutral float-left" title="堆内存 (het_os_memory.h)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="cond.html" class="btn btn-neutral float-right" title="条件变量 (het_os_cond.h)" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。
+      <span class="lastupdated">最后更新于 2026-12-22.
+      </span></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

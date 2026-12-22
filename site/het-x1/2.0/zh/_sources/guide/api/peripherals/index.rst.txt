@@ -1,5 +1,5 @@
-片内外设 HAL
-============
+HAL API
+========
 
 跨平台 HAL 统一范围为 **ADC、UART、IIC、SPI、GPIO、PWM** 六类。DAC、LCD、QDEC 和 Timer 在本手册中按 X1 扩展说明。跨平台复用时还要核对配置结构、板级实例、超时和返回值。
 
@@ -8,7 +8,7 @@
 移植步骤见 :doc:`../../developer-guide/hal`，接线见 :doc:`../../developer-guide/board-config`。
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
 
    adc
    dac

@@ -1,0 +1,115 @@
+信号量 (het_os_sem.h)
+=====================
+
+``sdk/include/osal_api/het_os_sem.h``
+
+初值为 0 时，等待者需要其他任务先发出通知。跨平台计数请遵守 ``HET_OS_SEM_MAX_COUNT``。查询值只是瞬时快照，能否消费以等待结果为准。
+
+函数原型与参数
+--------------
+
+.. index:: single: het_os_sem_create
+
+.. rst-class:: api-entry
+
+het_os_sem_create
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sem_create(uint32_t initial_count, het_os_sem_t *out_sem);
+
+创建计数信号量
+
+* ``initial_count`` （输入）初始计数，0 表示等待通知，不得超过两端共同支持的上限。
+* ``out_sem`` （输出）传入非空地址。成功时由调用方持有新句柄，失败时置空。
+* **返回值** 0 表示成功。失败返回统一错误码，如初值非法、内存不足或后端不支持。
+
+.. index:: single: het_os_sem_wait
+
+.. rst-class:: api-entry
+
+het_os_sem_wait
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sem_wait(het_os_sem_t sem, uint32_t timeout_ms);
+
+等待并消费一个计数
+
+* ``sem`` （输入）有效计数信号量。成功等待消费一个计数。
+* ``timeout_ms`` （输入）等待时间，单位 ms，0 立即尝试，1..INT32_MAX 有限等待，UINT32_MAX 永久等待，其余值非法。
+* **返回值** 0 表示成功。失败返回统一错误码。区分立即不可用和有限超时。被信号中断后的重试不重置截止时间。
+
+.. index:: single: het_os_sem_post
+
+.. rst-class:: api-entry
+
+het_os_sem_post
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sem_post(het_os_sem_t sem);
+
+增加计数/通知
+
+* ``sem`` （输入）有效计数信号量，增加一个计数并通知等待者。请在任务上下文调用。
+* **返回值** 0 表示成功。失败返回统一错误码。达到计数上限时返回溢出错误，不静默丢弃通知。
+
+.. index:: single: het_os_sem_destroy
+
+.. rst-class:: api-entry
+
+het_os_sem_destroy
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sem_destroy(het_os_sem_t *sem);
+
+销毁动态信号量
+
+* ``sem`` （输入/输出）拥有信号量句柄的地址。仅用于动态创建且已停止并发使用的对象。销毁成功置空，失败保留句柄。
+* **返回值** 0 表示成功。失败返回统一错误码。须先结束全部等待者，不能以销毁代替取消等待。
+
+.. index:: single: het_os_sem_init
+
+.. rst-class:: api-entry
+
+het_os_sem_init
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sem_init(
+       het_os_sem_storage_t *storage,
+       uint32_t initial_count,
+       het_os_sem_t *out_sem);
+
+**X1 暂不支持**　有效参数下返回 ``HET_ERR_COMMON_NOT_SUPPORTED``。
+
+使用调用方存储初始化信号量
+
+* ``storage`` （输入/输出）调用方提供且使用期有效的静态信号量存储。
+* ``initial_count`` （输入）初始计数，不能超过共同上限。
+* ``out_sem`` （输出）成功得到静态信号量句柄，失败置空。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。
+
+.. index:: single: het_os_sem_get_count
+
+.. rst-class:: api-entry
+
+het_os_sem_get_count
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sem_get_count(het_os_sem_t sem, uint32_t *out_count);
+
+查询瞬时计数
+
+* ``sem`` （输入）有效信号量句柄。
+* ``out_count`` （输出）非空输出地址，成功返回可消费计数的瞬时观测值，不表示等待线程数。
+* **返回值** 0 表示成功。失败返回统一错误码。后端不能可靠提供时返回不支持。不能用查询结果作同步判据。

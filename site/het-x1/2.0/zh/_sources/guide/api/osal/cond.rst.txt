@@ -1,0 +1,117 @@
+条件变量 (het_os_cond.h)
+========================
+
+``sdk/include/osal_api/het_os_cond.h``
+
+.. warning::
+
+   本页全部接口在 X1 上均返回 ``HET_ERR_COMMON_NOT_SUPPORTED``。
+
+支持此功能的平台上，等待线程应持有互斥锁并在循环中检查共享条件。唤醒后需再次检查条件。
+
+函数原型与参数
+--------------
+
+.. index:: single: het_os_cond_create
+
+.. rst-class:: api-entry
+
+het_os_cond_create
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_cond_create(het_os_cond_t *out_cond);
+
+创建条件变量
+
+* ``out_cond`` （输出）非空输出地址，成功得到拥有条件变量句柄，失败置空。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。创建时钟能力不可满足时明确返回不支持。
+
+.. index:: single: het_os_cond_destroy
+
+.. rst-class:: api-entry
+
+het_os_cond_destroy
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_cond_destroy(het_os_cond_t *cond);
+
+销毁条件变量
+
+* ``cond`` （输入/输出）拥有条件变量句柄的地址。成功置空，失败保留。销毁前无等待者或并发使用。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。不以销毁操作取消仍在进行的条件等待。
+
+.. index:: single: het_os_cond_wait
+
+.. rst-class:: api-entry
+
+het_os_cond_wait
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_cond_wait(
+       het_os_cond_t cond,
+       het_os_mutex_t mutex,
+       uint32_t timeout_ms);
+
+等待状态变化
+
+* ``cond`` （输入）有效条件变量。与保护共享谓词的同一把公共普通锁配套。
+* ``mutex`` （输入）调用线程已持有的普通锁。等待时原子释放，正常唤醒/超时返回前重新获得。
+* ``timeout_ms`` （输入）等待时间，单位 ms，0 立即尝试，1..INT32_MAX 有限等待，UINT32_MAX 永久等待，其余值非法。0 立即返回暂不可用，不释放锁。业务用 while 重查共享谓词。唤醒不保证条件已经成立。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。有限等待超时和立即不可用分开表达，虚假唤醒允许成功返回。
+
+.. index:: single: het_os_cond_signal
+
+.. rst-class:: api-entry
+
+het_os_cond_signal
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_cond_signal(het_os_cond_t cond);
+
+唤醒一个等待者
+
+* ``cond`` （输入）有效条件变量。通知一个等待者，无等待者时不累计通知。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。与共享谓词的锁保护协议配套，不等同信号量 post。
+
+.. index:: single: het_os_cond_broadcast
+
+.. rst-class:: api-entry
+
+het_os_cond_broadcast
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_cond_broadcast(het_os_cond_t cond);
+
+唤醒全部等待者
+
+* ``cond`` （输入）有效条件变量。通知全部当前等待者，醒来仍需竞争锁和检查谓词。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。不表示全部等待者已经运行或完成。
+
+.. index:: single: het_os_cond_create_ex
+
+.. rst-class:: api-entry
+
+het_os_cond_create_ex
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_cond_create_ex(
+       const het_os_cond_config_t *config,
+       het_os_cond_t *out_cond);
+
+按指定时钟创建条件变量
+
+* ``config`` （输入）非空扩展配置，选择公共单调/实时时钟策略。
+* ``out_cond`` （输出）成功得到拥有句柄，失败置空。配对 cond_destroy。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。

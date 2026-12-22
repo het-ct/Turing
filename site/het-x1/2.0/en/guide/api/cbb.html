@@ -21,7 +21,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="UI API" href="ui.html" />
+    <link rel="next" title="CBB capability components" href="../cbb/index.html" />
     <link rel="prev" title="Middleware API" href="middleware.html" />
 </head>
 
@@ -49,18 +49,30 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">Quick start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Get started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">Developer Guide</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">Peripheral HAL</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../developer-guide/index.html">Developer Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/architecture.html">Software architecture and layering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/security.html">System security</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/board-config.html">Board configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/memory.html">Memory and storage management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/hal.html">HAL peripherals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/drivers.html">Drivers and BSP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/middleware.html">Middleware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/cbb.html">CBB capability components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/ui-widgets.html">UI controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/ui-effects.html">UI special effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/os.html">OSAL threads, queues and timers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/power-management.html">Low power consumption and power management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/ota.html">OTA upgrade</a></li>
 <li class="toctree-l2"><a class="reference internal" href="middleware.html">Middleware API</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">CBB API</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#call-a-component">Call a component</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="ui.html">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html">Unified service API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB capability components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI components</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">API Reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">Demo projects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">Hardware platform</a></li>
@@ -82,7 +94,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="../developer-guide/index.html">Developer Guide</a></li>
       <li class="breadcrumb-item active">CBB API</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -101,7 +113,7 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">CBB_INCLUDE_DIRS</span></code> — header search paths.</p></li>
 </ul>
 <p>Both use forward slashes relative to <code class="docutils literal notranslate"><span class="pre">application/cbb/</span></code>. An empty or missing inventory adds nothing. The root <code class="docutils literal notranslate"><span class="pre">makefile</span></code> merges components after the application list. Inspect the result as in <a class="reference internal" href="../tools/vscode.html"><span class="doc">HET-IDE project management</span></a>.</p>
-<p>See <a class="reference internal" href="../cbb/index.html"><span class="doc">CBB capability components</span></a> for scenarios. Use each installed component’s headers for its API and <a class="reference internal" href="services.html"><span class="doc">Unified service API</span></a> for cross-platform services.</p>
+<p>See <a class="reference internal" href="../cbb/index.html"><span class="doc">CBB capability components</span></a> for scenarios. Use each installed component’s headers for its API and <a class="reference internal" href="services.html"><span class="doc">Service API</span></a> for cross-platform services.</p>
 <section id="call-a-component">
 <h2>Call a component<a class="headerlink" href="#call-a-component" title="Link to this heading"></a></h2>
 <p>Locate the package under <code class="docutils literal notranslate"><span class="pre">application/cbb/</span></code> and verify its headers and inventory. Include the public header in application code and follow the component initialization sequence. For unresolved symbols, check the evaluated source list, dependencies and platform support.</p>
@@ -113,7 +125,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="middleware.html" class="btn btn-neutral float-left" title="Middleware API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="ui.html" class="btn btn-neutral float-right" title="UI API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../cbb/index.html" class="btn btn-neutral float-right" title="CBB capability components" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

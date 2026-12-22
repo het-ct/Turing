@@ -55,7 +55,7 @@ het_dropdown_set_button_area
 绑定主按钮区域
 
 * ``obj`` 组件对象，必须是本接口对应的有效对象。
-* ``button`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``button`` 用作下拉主按钮的对象指针。
 
 .. index:: single: het_dropdown_set_options
 
@@ -71,8 +71,8 @@ het_dropdown_set_options
 设置选项列表
 
 * ``obj`` 组件对象，必须是本接口对应的有效对象。
-* ``opts`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
-* ``opt_cnt`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``opts`` 选项字符串指针数组。
+* ``opt_cnt`` 数组中的选项数。
 
 .. index:: single: het_dropdown_set_selected
 
@@ -104,7 +104,7 @@ het_dropdown_set_row_height
 设置下拉列表每行高度
 
 * ``obj`` 组件对象，必须是本接口对应的有效对象。
-* ``row_h`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``row_h`` 每个选项的行高。
 
 .. index:: single: het_dropdown_set_color
 
@@ -192,7 +192,7 @@ het_dropdown_set_visible
 设置下拉组件可见性
 
 * ``obj`` 组件对象，必须是本接口对应的有效对象。
-* ``visible`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``visible`` 传 true 显示组件，传 false 隐藏。
 
 .. index:: single: het_dropdown_set_slot
 
@@ -241,7 +241,7 @@ het_dropdown_get_selected
 获取当前选中索引
 
 * ``obj`` 下拉组件对象指针
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 当前选中项的索引，从 0 开始。
 
 .. index:: single: het_dropdown_get_selected_str
 

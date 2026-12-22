@@ -204,8 +204,8 @@ het_bar_set_style
 设置 bar 的颜色
 
 * ``obj`` bar 组件对象
-* ``indic`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
-* ``bg`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``indic`` 指示部分的样式。
+* ``bg`` 背景样式。
 
 .. index:: single: het_bar_set_bg_style
 
@@ -221,7 +221,7 @@ het_bar_set_bg_style
 设置背景颜色
 
 * ``obj`` bar 组件对象
-* ``bg`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``bg`` 背景样式。
 
 .. index:: single: het_bar_set_indic_style
 
@@ -237,7 +237,7 @@ het_bar_set_indic_style
 设置指示器颜色
 
 * ``obj`` bar 组件对象
-* ``indic`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``indic`` 指示部分的样式。
 
 .. index:: single: het_bar_set_bg_alpha
 
@@ -416,8 +416,8 @@ het_bar_set_gradient
 设置进度条组件的渐变样式
 
 * ``obj`` 组件对象，必须是本接口对应的有效对象。
-* ``in`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
-* ``bg`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``in`` 指示部分的渐变配置指针。
+* ``bg`` 背景渐变配置指针。
 
 .. index:: single: het_bar_get_value
 
@@ -433,7 +433,7 @@ het_bar_get_value
 获取当前值
 
 * ``obj`` bar 组件对象
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 当前值。
 
 .. index:: single: het_bar_get_min_value
 
@@ -449,7 +449,7 @@ het_bar_get_min_value
 获取最小值
 
 * ``obj`` bar 组件对象
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 最小值。
 
 .. index:: single: het_bar_get_max_value
 
@@ -465,7 +465,7 @@ het_bar_get_max_value
 获取最大值
 
 * ``obj`` bar 组件对象
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 最大值。
 
 .. index:: single: het_bar_get_start_value
 
@@ -481,7 +481,7 @@ het_bar_get_start_value
 获取起始值
 
 * ``obj`` bar 组件对象
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 起始值。
 
 .. index:: single: het_bar_get_mode
 
@@ -497,7 +497,7 @@ het_bar_get_mode
 获取 bar 模式
 
 * ``obj`` 组件对象，必须是本接口对应的有效对象。
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值**  bar 模式。
 
 .. index:: single: het_bar_get_orientation
 
@@ -513,7 +513,7 @@ het_bar_get_orientation
 获取方向
 
 * ``obj`` 组件对象，必须是本接口对应的有效对象。
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 方向。
 
 .. index:: single: het_bar_get_animating
 
@@ -529,4 +529,4 @@ het_bar_get_animating
 查询动画是否正在播放
 
 * ``obj`` bar 组件对象
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 动画播放中返回 true，否则返回 false。

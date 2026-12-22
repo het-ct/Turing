@@ -39,7 +39,7 @@ het_grid_set_geometry
 设置网格布局的位置和尺寸
 
 * ``obj`` 组件对象，必须是本接口对应的有效对象。
-* ``rect`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``rect`` 组件的位置与尺寸，包含 x、y、wid 和 hei。
 
 .. index:: single: het_grid_set_padding
 
@@ -55,7 +55,7 @@ het_grid_set_padding
 设置网格布局的内边距
 
 * ``obj`` 组件对象，必须是本接口对应的有效对象。
-* ``padding`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``padding`` 容器四周的内边距。
 
 .. index:: single: het_grid_set_gap
 
@@ -71,8 +71,8 @@ het_grid_set_gap
 设置网格布局的行列间距
 
 * ``obj`` 组件对象，必须是本接口对应的有效对象。
-* ``col_gap`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
-* ``row_gap`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``col_gap`` 相邻列之间的间距。
+* ``row_gap`` 相邻行之间的间距。
 
 .. index:: single: het_grid_set_template
 
@@ -131,7 +131,7 @@ het_grid_add
 * ``row`` 行索引
 * ``col_span`` 跨越的列数
 * ``row_span`` 跨越的行数
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 添加成功时返回 true，失败时返回 false。
 
 .. index:: single: het_grid_add_cell
 
@@ -150,7 +150,7 @@ het_grid_add_cell
 * ``child`` 子控件对象
 * ``col`` 列索引
 * ``row`` 行索引
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 添加成功时返回 true，失败时返回 false。
 
 .. index:: single: het_grid_update
 

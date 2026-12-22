@@ -1,0 +1,114 @@
+互斥锁 (het_os_mutex.h)
+=======================
+
+``sdk/include/osal_api/het_os_mutex.h``
+
+普通锁由持有线程解锁。需要重复加锁时，使用 ``het_os_mutex_create_ex`` 并选择 ``HET_OS_MUTEX_RECURSIVE``，每次加锁都要配对解锁。X1 扩展配置仅支持 ``HET_OS_MUTEX_PRIO_INHERIT``。
+
+函数原型与参数
+--------------
+
+.. index:: single: het_os_mutex_create
+
+.. rst-class:: api-entry
+
+het_os_mutex_create
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_mutex_create(het_os_mutex_t *out_mutex);
+
+创建普通锁
+
+* ``out_mutex`` （输出）非空输出地址，成功得到普通非递归锁的拥有句柄，失败置空。
+* **返回值** 0 表示成功。失败返回统一错误码，如参数错误、内存不足或后端不支持所要求的锁语义。
+
+.. index:: single: het_os_mutex_lock
+
+.. rst-class:: api-entry
+
+het_os_mutex_lock
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_mutex_lock(het_os_mutex_t mutex, uint32_t timeout_ms);
+
+加锁/立即尝试/限时等待
+
+* ``mutex`` （输入）有效互斥锁句柄，公共普通锁禁止同一线程递归获取。
+* ``timeout_ms`` （输入）等待时间，单位 ms，0 立即尝试，1..INT32_MAX 有限等待，UINT32_MAX 永久等待，其余值非法。
+* **返回值** 0 表示成功。失败返回统一错误码。立即不可用、有限等待超时、递归误用和无效参数应分别处理。
+
+.. index:: single: het_os_mutex_unlock
+
+.. rst-class:: api-entry
+
+het_os_mutex_unlock
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_mutex_unlock(het_os_mutex_t mutex);
+
+由所有者解锁
+
+* ``mutex`` （输入）由调用线程持有的锁，禁止跨线程代解锁。
+* **返回值** 0 表示成功。失败返回统一错误码。非所有者操作属于错误，不能依赖原生未定义行为检测。
+
+.. index:: single: het_os_mutex_destroy
+
+.. rst-class:: api-entry
+
+het_os_mutex_destroy
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_mutex_destroy(het_os_mutex_t *mutex);
+
+销毁动态锁
+
+* ``mutex`` （输入/输出）拥有锁句柄的地址。仅用于动态创建且已停止并发使用的对象。销毁成功置空，失败保留句柄。
+* **返回值** 0 表示成功。失败返回统一错误码。销毁前必须无持有者、等待者或并发访问。
+
+.. index:: single: het_os_mutex_init
+
+.. rst-class:: api-entry
+
+het_os_mutex_init
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_mutex_init(
+       het_os_mutex_storage_t *storage,
+       het_os_mutex_t *out_mutex);
+
+**X1 暂不支持**　有效参数下返回 ``HET_ERR_COMMON_NOT_SUPPORTED``。
+
+初始化调用方锁对象
+
+* ``storage`` （输入/输出）调用方提供的静态锁存储，大小/对齐由公共类型定义。在对象使用期有效。
+* ``out_mutex`` （输出）成功得到非拥有底层存储的普通锁句柄，失败置空。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。
+
+.. index:: single: het_os_mutex_create_ex
+
+.. rst-class:: api-entry
+
+het_os_mutex_create_ex
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_mutex_create_ex(
+       const het_os_mutex_config_t *config,
+       het_os_mutex_t *out_mutex);
+
+按互斥锁类型和优先级协议创建锁
+
+* ``config`` （输入）通过 kind 选择普通锁或递归锁，通过 protocol 指定优先级协议。
+* ``out_mutex`` （输出）成功得到拥有句柄，失败置空。后续配对 destroy。
+* **返回值** 0 表示成功。失败返回统一错误码。平台不支持所选类型或协议时返回错误。

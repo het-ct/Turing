@@ -64,6 +64,8 @@
 <li class="toctree-l2"><a class="reference internal" href="os.html">OSAL 线程、队列与定时器</a></li>
 <li class="toctree-l2"><a class="reference internal" href="power-management.html">低功耗与电源管理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ota.html">OTA 升级</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/middleware.html">中间件 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/cbb.html">CBB API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB 能力组件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI 组件</a></li>
 </ul>
@@ -103,7 +105,7 @@
   <section id="id1">
 <h1>中间件<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <p>X1 中间件位于 <code class="docutils literal notranslate"><span class="pre">sdk/middlewares/</span></code>。<code class="docutils literal notranslate"><span class="pre">het_gui/</span></code> 管理显示、触摸、布局和控件，<code class="docutils literal notranslate"><span class="pre">fs/</span></code> 提供文件操作，<code class="docutils literal notranslate"><span class="pre">db/</span></code> 包含 FlashDB 和 FAL，<code class="docutils literal notranslate"><span class="pre">sensor/</span></code> 提供器件适配。</p>
-<p>需要跨平台的产品设置优先使用 <a class="reference internal" href="../api/services.html"><span class="doc">统一服务 API</span></a>。直接读写文件前先检查分区与挂载状态，定义掉电恢复流程。OSAL 的文件接口在当前 X1 后端未实现，X1 专用接口见 <a class="reference internal" href="../api/middleware.html"><span class="doc">中间件 API</span></a>。</p>
+<p>需要跨平台的产品设置优先使用 <a class="reference internal" href="../api/services.html"><span class="doc">Service API</span></a>。直接读写文件前先检查分区与挂载状态，定义掉电恢复流程。OSAL 的文件接口在当前 X1 后端未实现，X1 专用接口见 <a class="reference internal" href="../api/middleware.html"><span class="doc">中间件 API</span></a>。</p>
 </section>
 
 

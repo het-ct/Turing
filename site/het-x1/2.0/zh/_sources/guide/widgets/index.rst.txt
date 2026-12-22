@@ -3,21 +3,18 @@ UI 组件
 
 以下 15 个组件按 ``ui_api/het_api_ui.h`` 组织。先阅读 :doc:`../api/ui` 中的对象池、页面和类型说明。
 
-.. toctree::
-   :maxdepth: 2
-
-   arc
-   bar
-   button
-   checkbox
-   dropdown
-   flex
-   grid
-   image
-   keyboard
-   label
-   led
-   roller
-   slider
-   switch
-   textarea
+* :doc:`arc`
+* :doc:`bar`
+* :doc:`button`
+* :doc:`checkbox`
+* :doc:`dropdown`
+* :doc:`flex`
+* :doc:`grid`
+* :doc:`image`
+* :doc:`keyboard`
+* :doc:`label`
+* :doc:`led`
+* :doc:`roller`
+* :doc:`slider`
+* :doc:`switch`
+* :doc:`textarea`

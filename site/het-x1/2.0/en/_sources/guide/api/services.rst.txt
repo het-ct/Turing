@@ -1,14 +1,18 @@
-Unified service API
-===================
+Service API
+===========
 
 Use ``sdk/include/service_api/het_api_service.h`` and the types in ``het_svc_types.h``. A ``het_svc_target_t`` combines a service kind with a registered logical instance. Do not pass a native pointer, file descriptor or pin number.
+
+The headers declare 43 operations across 21 services plus six runtime functions. X1 sources in ``sdk/services/`` define 20 of these functions. Check build options and board resources. For groups marked **Declaration only**, verify the target library before linking.
+
+* **Defined in X1 sources**　:ref:`Display <svc-display>` · :ref:`Device information <svc-device>` · :ref:`Settings <svc-settings>` · :ref:`Input <svc-input>` · :ref:`Sensors <svc-sensor>` · :ref:`Actuators <svc-actuator>` · :ref:`Lighting <svc-light>` · :ref:`Logging <svc-log>` · :ref:`Object storage <svc-store>` · :ref:`Power management <svc-power>` · :ref:`USB discovery <svc-usb>`
+* **Partial support**　:ref:`Runtime and requests <svc-runtime>`
+* **Declaration only**　:ref:`Remote media <svc-media>` · :ref:`Local audio <svc-audio>` · :ref:`Camera <svc-camera>` · :ref:`Updates <svc-update>` · :ref:`Bluetooth <svc-bt>` · :ref:`BLE channels <svc-ble>` · :ref:`Networks and Wi-Fi <svc-network>` · :ref:`Voice <svc-voice>` · :ref:`Inference <svc-inference>` · :ref:`HTTP requests <svc-http>`
 
 Choose a call pattern
 ---------------------
 
-For synchronous operations such as reading settings, check the status and output. For asynchronous operations, retain the accepted request handle and wait for events. A playback action targets a logical player while the adapter handles Bluetooth protocol objects.
-
-The common design also covers media, audio, cameras, updates, Bluetooth, BLE, networking, voice, inference and HTTP. These contracts describe how the APIs work across platforms. Verify backend availability separately.
+For synchronous calls check status before reading valid fields. For asynchronous calls, ``HET_OK`` usually indicates acceptance. Keep the token from ``out_request`` and wait for a terminal event before reporting the result.
 
 Read display brightness
 -----------------------
@@ -45,158 +49,40 @@ The X1 dispatcher in ``sdk/services/requests/het_svc_runtime.c`` routes request 
 * **Callback data**　Dedicated callbacks deliver frames, PCM and frequent samples. Source buffers are valid only during the callback. Copy data for later processing and move blocking work or persistence to an application task.
 * **Timeouts**　For service async options and sensor reads, ``timeout_ms=0`` selects the action default. In OSAL waits it means poll immediately. Use ``UINT32_MAX`` for indefinite service waits only where explicitly supported.
 
-X1 coverage
------------
+.. _svc-runtime:
 
-The following entries match X1 sources. USB detection needs a board state reader, power actions need board hooks, and storage needs FlashDB. For other declarations such as audio, media, networking and updates, check that the target library supplies the symbols.
+.. _het-svc-runtime-h:
 
-het_svc_display.h
------------------
+Runtime and requests (het_svc_runtime.h)
+----------------------------------------
 
-.. index:: single: het_svc_display_set_brightness
+X1 implements only ``het_svc_request_get``, ``het_svc_request_cancel`` and ``het_svc_request_release`` for input and sensor observations. The other three are declarations only.
 
-.. rst-class:: api-entry
-
-het_svc_display_set_brightness
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. code-block:: c
-
-   het_status_t het_svc_display_set_brightness(het_svc_target_t target, uint8_t percent);
-
-.. index:: single: het_svc_display_get_snapshot
+.. index:: single: het_svc_runtime_init
 
 .. rst-class:: api-entry
 
-het_svc_display_get_snapshot
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+het_svc_runtime_init
+^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: c
 
-   het_status_t het_svc_display_get_snapshot(
-       het_svc_target_t target,
-       het_svc_display_snapshot_t *out_snapshot);
+   het_status_t het_svc_runtime_init(const het_svc_runtime_config_t *config);
 
-het_svc_device.h
-----------------
+**Declaration only**
 
-Read each field only when its validity flag is set.
-
-.. index:: single: het_svc_device_get_snapshot
+.. index:: single: het_svc_get_info
 
 .. rst-class:: api-entry
 
-het_svc_device_get_snapshot
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+het_svc_get_info
+^^^^^^^^^^^^^^^^
 
 .. code-block:: c
 
-   het_status_t het_svc_device_get_snapshot(het_svc_device_snapshot_t *out_snapshot);
+   het_status_t het_svc_get_info(het_svc_target_t target, het_svc_info_t *out_info);
 
-het_svc_settings.h
-------------------
-
-Use a registered key and its allowed range. Read and write integer settings with the same key.
-
-.. index:: single: het_svc_settings_get_int
-
-.. rst-class:: api-entry
-
-het_svc_settings_get_int
-^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. code-block:: c
-
-   het_status_t het_svc_settings_get_int(const char *key, int32_t *out_value);
-
-.. index:: single: het_svc_settings_set_int
-
-.. rst-class:: api-entry
-
-het_svc_settings_set_int
-^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. code-block:: c
-
-   het_status_t het_svc_settings_set_int(const char *key, int32_t value);
-
-het_svc_input.h
----------------
-
-Keep the callback context alive until the final callback returns.
-
-.. index:: single: het_svc_input_observe
-
-.. rst-class:: api-entry
-
-het_svc_input_observe
-^^^^^^^^^^^^^^^^^^^^^
-
-.. code-block:: c
-
-   het_status_t het_svc_input_observe(
-       het_svc_target_t target,
-       const het_svc_input_watch_t *watch,
-       const het_svc_async_t *async,
-       het_svc_request_t *out_request);
-
-het_svc_sensor.h
-----------------
-
-On X1, instance 0 maps to LIS2DH12. A valid sample contains three acceleration values in ``HET_SVC_UNIT_MPS2`` and a timestamp in milliseconds.
-
-.. index:: single: het_svc_sensor_read
-
-.. rst-class:: api-entry
-
-het_svc_sensor_read
-^^^^^^^^^^^^^^^^^^^
-
-.. code-block:: c
-
-   het_status_t het_svc_sensor_read(
-       het_svc_target_t target,
-       uint32_t max_age_ms,
-       het_svc_measurement_t *out_measurement,
-       uint32_t timeout_ms);
-
-.. index:: single: het_svc_sensor_observe
-
-.. rst-class:: api-entry
-
-het_svc_sensor_observe
-^^^^^^^^^^^^^^^^^^^^^^
-
-.. code-block:: c
-
-   het_status_t het_svc_sensor_observe(
-       het_svc_target_t target,
-       const het_svc_sensor_watch_t *watch,
-       const het_svc_async_t *async,
-       het_svc_request_t *out_request);
-
-het_svc_actuator.h
-------------------
-
-Verify the load, supply and safe state on a test board before issuing an action.
-
-.. index:: single: het_svc_actuator_apply
-
-.. rst-class:: api-entry
-
-het_svc_actuator_apply
-^^^^^^^^^^^^^^^^^^^^^^
-
-.. code-block:: c
-
-   het_status_t het_svc_actuator_apply(
-       het_svc_target_t target,
-       const het_svc_actuator_target_t *goal);
-
-het_svc_runtime.h
------------------
-
-A successful query retrieves the status. Wait for a terminal state even after successful cancellation.
+**Declaration only**
 
 .. index:: single: het_svc_request_get
 
@@ -233,8 +119,184 @@ het_svc_request_release
 
    het_status_t het_svc_request_release(het_svc_request_t *request);
 
-het_svc_light.h
----------------
+.. index:: single: het_svc_runtime_deinit
+
+.. rst-class:: api-entry
+
+het_svc_runtime_deinit
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_runtime_deinit(void);
+
+**Declaration only**
+
+.. _svc-display:
+
+.. _het-svc-display-h:
+
+Display (het_svc_display.h)
+---------------------------
+
+.. index:: single: het_svc_display_set_brightness
+
+.. rst-class:: api-entry
+
+het_svc_display_set_brightness
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_display_set_brightness(het_svc_target_t target, uint8_t percent);
+
+.. index:: single: het_svc_display_get_snapshot
+
+.. rst-class:: api-entry
+
+het_svc_display_get_snapshot
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_display_get_snapshot(
+       het_svc_target_t target,
+       het_svc_display_snapshot_t *out_snapshot);
+
+.. _svc-device:
+
+.. _het-svc-device-h:
+
+Device information (het_svc_device.h)
+-------------------------------------
+
+.. index:: single: het_svc_device_get_snapshot
+
+.. rst-class:: api-entry
+
+het_svc_device_get_snapshot
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_device_get_snapshot(het_svc_device_snapshot_t *out_snapshot);
+
+.. _svc-settings:
+
+.. _het-svc-settings-h:
+
+Settings (het_svc_settings.h)
+-----------------------------
+
+.. index:: single: het_svc_settings_get_int
+
+.. rst-class:: api-entry
+
+het_svc_settings_get_int
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_settings_get_int(const char *key, int32_t *out_value);
+
+.. index:: single: het_svc_settings_set_int
+
+.. rst-class:: api-entry
+
+het_svc_settings_set_int
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_settings_set_int(const char *key, int32_t value);
+
+.. _svc-input:
+
+.. _het-svc-input-h:
+
+Input (het_svc_input.h)
+-----------------------
+
+.. index:: single: het_svc_input_observe
+
+.. rst-class:: api-entry
+
+het_svc_input_observe
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_input_observe(
+       het_svc_target_t target,
+       const het_svc_input_watch_t *watch,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. _svc-sensor:
+
+.. _het-svc-sensor-h:
+
+Sensors (het_svc_sensor.h)
+--------------------------
+
+.. index:: single: het_svc_sensor_read
+
+.. rst-class:: api-entry
+
+het_svc_sensor_read
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_sensor_read(
+       het_svc_target_t target,
+       uint32_t max_age_ms,
+       het_svc_measurement_t *out_measurement,
+       uint32_t timeout_ms);
+
+.. index:: single: het_svc_sensor_observe
+
+.. rst-class:: api-entry
+
+het_svc_sensor_observe
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_sensor_observe(
+       het_svc_target_t target,
+       const het_svc_sensor_watch_t *watch,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. _svc-actuator:
+
+.. _het-svc-actuator-h:
+
+Actuators (het_svc_actuator.h)
+------------------------------
+
+Check the load, power supply and stop behavior before testing outputs on a board.
+
+.. index:: single: het_svc_actuator_apply
+
+.. rst-class:: api-entry
+
+het_svc_actuator_apply
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_actuator_apply(
+       het_svc_target_t target,
+       const het_svc_actuator_target_t *goal);
+
+.. _svc-light:
+
+.. _het-svc-light-h:
+
+Lighting (het_svc_light.h)
+--------------------------
 
 .. index:: single: het_svc_light_apply
 
@@ -249,8 +311,12 @@ het_svc_light_apply
        het_svc_target_t target,
        const het_svc_light_state_t *state);
 
-het_svc_log.h
--------------
+.. _svc-log:
+
+.. _het-svc-log-h:
+
+Logging (het_svc_log.h)
+-----------------------
 
 .. index:: single: het_svc_log_write
 
@@ -266,10 +332,14 @@ het_svc_log_write
        const char *tag,
        const char *message);
 
-het_svc_store.h
----------------
+.. _svc-store:
 
-Initialize storage first. Check buffer capacity and process only the returned byte count.
+.. _het-svc-store-h:
+
+Object storage (het_svc_store.h)
+--------------------------------
+
+X1 requires FlashDB. Use the returned length for binary objects and do not assume a trailing NUL.
 
 .. index:: single: het_svc_store_read
 
@@ -308,8 +378,14 @@ het_svc_store_remove
 
    het_status_t het_svc_store_remove(const char *key);
 
-het_svc_power.h
----------------
+.. _svc-power:
+
+.. _het-svc-power-h:
+
+Power management (het_svc_power.h)
+----------------------------------
+
+System actions depend on board support. Persist state before shutdown or reset.
 
 .. index:: single: het_svc_power_request
 
@@ -341,10 +417,14 @@ het_svc_power_hold_awake
        const het_svc_async_t *async,
        het_svc_request_t *out_request);
 
-het_svc_usb.h
--------------
+.. _svc-usb:
 
-The low-level reader is a placeholder. Add board detection before testing plug and unplug events.
+.. _het-svc-usb-h:
+
+USB discovery (het_svc_usb.h)
+-----------------------------
+
+Provide board-level USB state detection. The X1 request dispatcher only handles input and sensor observations. Check how the USB adapter stops and reclaims watches before use.
 
 .. index:: single: het_svc_usb_observe
 
@@ -361,46 +441,467 @@ het_svc_usb_observe
        const het_svc_async_t *async,
        het_svc_request_t *out_request);
 
+.. _svc-media:
 
-Additional service declarations
+.. _het-svc-media-h:
+
+Remote media (het_svc_media.h)
+------------------------------
+
+**Declaration only**　No definition was found in the current X1 service sources.
+
+.. index:: single: het_svc_remote_media_control
+
+.. rst-class:: api-entry
+
+het_svc_remote_media_control
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_remote_media_control(
+       het_svc_target_t target,
+       const het_svc_remote_command_t *command,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. index:: single: het_svc_remote_media_get_snapshot
+
+.. rst-class:: api-entry
+
+het_svc_remote_media_get_snapshot
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_remote_media_get_snapshot(
+       het_svc_target_t target,
+       const het_svc_peer_t *peer,
+       het_svc_remote_snapshot_t *out_snapshot);
+
+.. _svc-audio:
+
+.. _het-svc-audio-h:
+
+Local audio (het_svc_audio.h)
+-----------------------------
+
+**Declaration only**　No definition was found in the current X1 service sources.
+
+.. index:: single: het_svc_audio_play
+
+.. rst-class:: api-entry
+
+het_svc_audio_play
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_audio_play(
+       het_svc_target_t target,
+       const het_svc_resource_t *resource,
+       const het_svc_play_options_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. index:: single: het_svc_audio_record
+
+.. rst-class:: api-entry
+
+het_svc_audio_record
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_audio_record(
+       het_svc_target_t target,
+       const het_svc_record_options_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. index:: single: het_svc_audio_record_finish
+
+.. rst-class:: api-entry
+
+het_svc_audio_record_finish
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_audio_record_finish(het_svc_request_t recording);
+
+.. index:: single: het_svc_audio_set_output
+
+.. rst-class:: api-entry
+
+het_svc_audio_set_output
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_audio_set_output(
+       het_svc_target_t target,
+       const het_svc_audio_output_t *output);
+
+.. index:: single: het_svc_audio_set_paused
+
+.. rst-class:: api-entry
+
+het_svc_audio_set_paused
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_audio_set_paused(het_svc_request_t playback, bool paused);
+
+.. _svc-camera:
+
+.. _het-svc-camera-h:
+
+Camera (het_svc_camera.h)
+-------------------------
+
+**Declaration only**　No definition was found in the current X1 service sources.
+
+.. index:: single: het_svc_camera_capture_into
+
+.. rst-class:: api-entry
+
+het_svc_camera_capture_into
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_camera_capture_into(
+       het_svc_target_t target,
+       const het_svc_capture_options_t *options,
+       het_svc_image_buffer_t *image,
+       uint32_t timeout_ms);
+
+.. index:: single: het_svc_camera_preview
+
+.. rst-class:: api-entry
+
+het_svc_camera_preview
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_camera_preview(
+       het_svc_target_t target,
+       const het_svc_preview_options_t *options,
+       const het_svc_frame_sink_t *sink,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. _svc-update:
+
+.. _het-svc-update-h:
+
+Updates (het_svc_update.h)
+--------------------------
+
+**Declaration only**　No definition was found in the current X1 service sources.
+
+.. index:: single: het_svc_update_start
+
+.. rst-class:: api-entry
+
+het_svc_update_start
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_update_start(
+       het_svc_target_t target,
+       const het_svc_update_plan_t *plan,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. index:: single: het_svc_update_get_task
+
+.. rst-class:: api-entry
+
+het_svc_update_get_task
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_update_get_task(
+       const char *task_key,
+       het_svc_update_task_t *out_task);
+
+.. _svc-bt:
+
+.. _het-svc-bt-h:
+
+Bluetooth (het_svc_bt.h)
+------------------------
+
+**Declaration only**　No definition was found in the current X1 service sources.
+
+.. index:: single: het_svc_bt_discover
+
+.. rst-class:: api-entry
+
+het_svc_bt_discover
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_bt_discover(
+       het_svc_target_t target,
+       const het_svc_bt_discovery_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. index:: single: het_svc_bt_connect
+
+.. rst-class:: api-entry
+
+het_svc_bt_connect
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_bt_connect(
+       het_svc_target_t target,
+       const het_svc_bt_connect_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. index:: single: het_svc_bt_disconnect
+
+.. rst-class:: api-entry
+
+het_svc_bt_disconnect
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_bt_disconnect(
+       het_svc_target_t target,
+       const het_svc_peer_t *peer,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. index:: single: het_svc_bt_pairing_reply
+
+.. rst-class:: api-entry
+
+het_svc_bt_pairing_reply
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_bt_pairing_reply(
+       het_svc_target_t target,
+       const het_svc_bt_pairing_reply_t *reply);
+
+.. _svc-ble:
+
+.. _het-svc-ble-h:
+
+BLE channels (het_svc_ble.h)
+----------------------------
+
+**Declaration only**　No definition was found in the current X1 service sources.
+
+.. index:: single: het_svc_ble_channel_open
+
+.. rst-class:: api-entry
+
+het_svc_ble_channel_open
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_ble_channel_open(
+       het_svc_target_t target,
+       const het_svc_ble_channel_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_channel);
+
+.. index:: single: het_svc_ble_channel_send
+
+.. rst-class:: api-entry
+
+het_svc_ble_channel_send
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_ble_channel_send(
+       het_svc_request_t channel,
+       const uint8_t *data,
+       size_t length,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. _svc-network:
+
+.. _het-svc-network-h:
+
+Networks and Wi-Fi (het_svc_network.h)
+--------------------------------------
+
+**Declaration only**　No definition was found in the current X1 service sources.
+
+.. index:: single: het_svc_wifi_scan
+
+.. rst-class:: api-entry
+
+het_svc_wifi_scan
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_wifi_scan(
+       het_svc_target_t target,
+       const het_svc_wifi_scan_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. index:: single: het_svc_network_connect
+
+.. rst-class:: api-entry
+
+het_svc_network_connect
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_network_connect(
+       het_svc_target_t target,
+       const het_svc_network_connect_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. index:: single: het_svc_network_disconnect
+
+.. rst-class:: api-entry
+
+het_svc_network_disconnect
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_network_disconnect(
+       het_svc_target_t target,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. index:: single: het_svc_network_get_snapshot
+
+.. rst-class:: api-entry
+
+het_svc_network_get_snapshot
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_network_get_snapshot(
+       het_svc_target_t target,
+       het_svc_network_snapshot_t *out_snapshot);
+
+.. _svc-voice:
+
+.. _het-svc-voice-h:
+
+Voice (het_svc_voice.h)
+-----------------------
+
+**Declaration only**　No definition was found in the current X1 service sources.
+
+.. index:: single: het_svc_voice_set_enabled
+
+.. rst-class:: api-entry
+
+het_svc_voice_set_enabled
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_voice_set_enabled(
+       het_svc_target_t target,
+       bool enabled,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. index:: single: het_svc_voice_listen
+
+.. rst-class:: api-entry
+
+het_svc_voice_listen
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_voice_listen(
+       het_svc_target_t target,
+       const het_svc_voice_listen_t *options,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. index:: single: het_svc_voice_speak
+
+.. rst-class:: api-entry
+
+het_svc_voice_speak
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_voice_speak(
+       het_svc_target_t target,
+       const char *text_utf8,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. _svc-inference:
+
+.. _het-svc-inference-h:
+
+Inference (het_svc_inference.h)
 -------------------------------
 
-Use this directory to locate additional shared declarations when porting. These entry points are unverified on X1. A vendor driver may still need a service adapter.
+**Declaration only**　No definition was found in the current X1 service sources.
 
-.. list-table::
-   :header-rows: 1
-   :widths: 24 32 44
+.. index:: single: het_svc_inference_run
 
-   * - Capability
-     - Header
-     - Example declaration
-   * - Remote media
-     - ``het_svc_media.h``
-     - ``het_svc_remote_media_control``
-   * - Audio
-     - ``het_svc_audio.h``
-     - ``het_svc_audio_play``
-   * - Camera
-     - ``het_svc_camera.h``
-     - ``het_svc_camera_capture_into``
-   * - Update
-     - ``het_svc_update.h``
-     - ``het_svc_update_start``
-   * - Bluetooth
-     - ``het_svc_bt.h``
-     - ``het_svc_bt_discover``
-   * - BLE channel
-     - ``het_svc_ble.h``
-     - ``het_svc_ble_channel_open``
-   * - Networking
-     - ``het_svc_network.h``
-     - ``het_svc_wifi_scan``
-   * - Voice
-     - ``het_svc_voice.h``
-     - ``het_svc_voice_set_enabled``
-   * - Inference
-     - ``het_svc_inference.h``
-     - ``het_svc_inference_run``
-   * - HTTP
-     - ``het_svc_http.h``
-     - ``het_svc_http_request``
+.. rst-class:: api-entry
+
+het_svc_inference_run
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_inference_run(
+       het_svc_target_t target,
+       const het_svc_infer_request_t *input,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);
+
+.. _svc-http:
+
+.. _het-svc-http-h:
+
+HTTP requests (het_svc_http.h)
+------------------------------
+
+**Declaration only**　No definition was found in the current X1 service sources.
+
+.. index:: single: het_svc_http_request
+
+.. rst-class:: api-entry
+
+het_svc_http_request
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_svc_http_request(
+       het_svc_target_t target,
+       const het_svc_http_request_t *request,
+       const het_svc_async_t *async,
+       het_svc_request_t *out_request);

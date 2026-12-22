@@ -21,8 +21,8 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Unified service API" href="services.html" />
-    <link rel="prev" title="CBB API" href="cbb.html" />
+    <link rel="next" title="het_arc arc component" href="../widgets/arc.html" />
+    <link rel="prev" title="Service API" href="services.html" />
 </head>
 
 <body class="wy-body-for-nav">
@@ -51,11 +51,27 @@
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">Developer Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">Peripheral HAL</a></li>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html">Middleware API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB API</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html">Unified service API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html">Service API</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">UI API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/arc.html">het_arc arc component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/bar.html">het_bar progress bar component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/button.html">het_button button component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/checkbox.html">het_checkbox checkbox component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/dropdown.html">het_dropdown drop-down list</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/flex.html">het_flex flexible layout container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/grid.html">het_grid grid layout container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/image.html">het_image picture component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/keyboard.html">het_keyboard keyboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/label.html">het_label text label component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/led.html">het_led LED indicator component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/roller.html">het_roller wheel selector component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/slider.html">het_slider slider component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/switch.html">het_switch toggle switch component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../widgets/textarea.html">het_textarea text input box component</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
@@ -104,15 +120,34 @@
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">het_ui_types.h</span></code> defines the default rectangle fields <code class="docutils literal notranslate"><span class="pre">x/y/wid/hei</span></code>. Where native types already exist, configure <code class="docutils literal notranslate"><span class="pre">HET_UI_PLATFORM_TYPES_HEADER</span></code> for the platform bridge. Avoid mixing same-named private and public widget headers.</p>
-<p>See <a class="reference internal" href="../widgets/index.html"><span class="doc">UI components</span></a> for signatures and <a class="reference internal" href="../tools/gui-tools.html"><span class="doc">HET-IDE UI design and simulation</span></a> for design, generation and simulation.</p>
+<p>The 15 widget groups expose 240 functions. Create the page or form first. Keep the pool, page and external text buffers alive while the widget is in use. For design and simulation see <a class="reference internal" href="../tools/gui-tools.html"><span class="doc">HET-IDE UI design and simulation</span></a>.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/arc.html">het_arc arc component</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/bar.html">het_bar progress bar component</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/button.html">het_button button component</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/checkbox.html">het_checkbox checkbox component</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/dropdown.html">het_dropdown drop-down list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/flex.html">het_flex flexible layout container</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/grid.html">het_grid grid layout container</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/image.html">het_image picture component</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/keyboard.html">het_keyboard keyboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/label.html">het_label text label component</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/led.html">het_led LED indicator component</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/roller.html">het_roller wheel selector component</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/slider.html">het_slider slider component</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/switch.html">het_switch toggle switch component</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../widgets/textarea.html">het_textarea text input box component</a></li>
+</ul>
+</div>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="cbb.html" class="btn btn-neutral float-left" title="CBB API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="services.html" class="btn btn-neutral float-right" title="Unified service API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="services.html" class="btn btn-neutral float-left" title="Service API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../widgets/arc.html" class="btn btn-neutral float-right" title="het_arc arc component" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

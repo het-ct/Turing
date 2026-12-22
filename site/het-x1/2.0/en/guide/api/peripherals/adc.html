@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="DAC digital-to-analog conversion (het_dac.h)" href="dac.html" />
-    <link rel="prev" title="Peripheral HAL" href="index.html" />
+    <link rel="prev" title="HAL API" href="index.html" />
 </head>
 
 <body class="wy-body-for-nav">
@@ -51,7 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">Developer Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">API Reference</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">Peripheral HAL</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">HAL API</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">ADC analog-to-digital conversion (het_adc.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#configuration">Configuration</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#functions-and-parameters">Functions and parameters</a></li>
@@ -68,10 +68,9 @@
 <li class="toctree-l3"><a class="reference internal" href="uart.html">UART asynchronous serial port (het_uart.h)</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../middleware.html">Middleware API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../services.html">Unified service API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
@@ -96,7 +95,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">API Reference</a></li>
-          <li class="breadcrumb-item"><a href="index.html">Peripheral HAL</a></li>
+          <li class="breadcrumb-item"><a href="index.html">HAL API</a></li>
       <li class="breadcrumb-item active">ADC analog-to-digital conversion (het_adc.h)</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -109,26 +108,13 @@
   <section id="adc-analog-to-digital-conversion-het-adc-h">
 <h1>ADC analog-to-digital conversion (het_adc.h)<a class="headerlink" href="#adc-analog-to-digital-conversion-het-adc-h" title="Link to this heading"></a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">sdk/include/hal_api/het_adc.h</span></code></p>
-<p>Use <code class="docutils literal notranslate"><span class="pre">HET_ADC_ID_0</span></code>. Initialize, enable and start conversion, then read the same channel. <code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_BUSY</span></code> means data is pending. A successful read clears readiness.</p>
-<p>X1 status calls return <code class="docutils literal notranslate"><span class="pre">HET_OK</span></code> (0) on success. Configuration factories return a structure.</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"het_err.h"</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"het_adc.h"</span>
-
-<span class="kt">int</span><span class="w"> </span><span class="nf">start_sample</span><span class="p">(</span><span class="n">het_adc_ch_t</span><span class="w"> </span><span class="n">channel</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">het_adc_config_t</span><span class="w"> </span><span class="n">cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_adc_def_cfg</span><span class="p">();</span>
-<span class="w">    </span><span class="n">cfg</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HET_ADC_ID_0</span><span class="p">;</span>
-<span class="w">    </span><span class="n">cfg</span><span class="p">.</span><span class="n">ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">channel</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_adc_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cfg</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HET_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">rc</span><span class="p">;</span>
-<span class="w">    </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_adc_enable</span><span class="p">(</span><span class="n">cfg</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HET_OK</span><span class="p">)</span><span class="w"> </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">het_adc_start</span><span class="p">(</span><span class="n">cfg</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">channel</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HET_OK</span><span class="p">)</span><span class="w"> </span><span class="n">het_adc_deinit</span><span class="p">(</span><span class="n">cfg</span><span class="p">.</span><span class="n">id</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">rc</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>After conversion, read the result with <code class="docutils literal notranslate"><span class="pre">het_adc_read</span></code>. Finish with <code class="docutils literal notranslate"><span class="pre">het_adc_enable(id,</span> <span class="pre">0)</span></code> and <code class="docutils literal notranslate"><span class="pre">het_adc_deinit(id)</span></code>.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">HET_ADC_ID_0</span></code> on X1. Functions that return a status code report success with <code class="docutils literal notranslate"><span class="pre">HET_OK</span></code> (0).</p>
+<ol class="arabic simple">
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">het_adc_def_cfg()</span></code> to obtain the default configuration. Set the instance and channel, then call <code class="docutils literal notranslate"><span class="pre">het_adc_init</span></code>.</p></li>
+<li><p>Enable the ADC with <code class="docutils literal notranslate"><span class="pre">het_adc_enable(id,</span> <span class="pre">1)</span></code> and start conversion with <code class="docutils literal notranslate"><span class="pre">het_adc_start(id,</span> <span class="pre">ch)</span></code>.</p></li>
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">het_adc_read</span></code> for the same channel. Retry later if it returns <code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_BUSY</span></code>. A successful read clears the ready flag.</p></li>
+<li><p>When sampling is complete, call <code class="docutils literal notranslate"><span class="pre">het_adc_enable(id,</span> <span class="pre">0)</span></code> followed by <code class="docutils literal notranslate"><span class="pre">het_adc_deinit(id)</span></code>.</p></li>
+</ol>
 <section id="configuration">
 <h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span>
@@ -185,7 +171,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="Peripheral HAL" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="index.html" class="btn btn-neutral float-left" title="HAL API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="dac.html" class="btn btn-neutral float-right" title="DAC digital-to-analog conversion (het_dac.h)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

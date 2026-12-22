@@ -1,0 +1,75 @@
+堆内存 (het_os_memory.h)
+========================
+
+``sdk/include/osal_api/het_os_memory.h``
+
+使用 ``het_os_free`` 释放本组接口分配的内存。调整大小时先用临时指针接收返回值。X1 在分配失败或新大小为 0 时返回 ``NULL``，原内存仍由调用方持有。
+
+函数原型与参数
+--------------
+
+.. index:: single: het_os_malloc
+
+.. rst-class:: api-entry
+
+het_os_malloc
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void *het_os_malloc(size_t size);
+
+分配普通堆内存
+
+* ``size`` （输入）普通堆分配字节数，0 按当前公共约定返回 NULL。
+* **返回值** 成功返回可由 het_os_free 释放的内存指针。size=0 或分配失败返回 NULL。
+
+.. index:: single: het_os_free
+
+.. rst-class:: api-entry
+
+het_os_free
+^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_os_free(void *ptr);
+
+释放配对分配的内存
+
+* ``ptr`` （输入）由公共普通堆分配接口取得且尚未释放的指针。NULL 为无操作。
+* **返回值** 无返回值。禁止重复释放、跨分配器释放或释放栈内存。
+
+.. index:: single: het_os_calloc
+
+.. rst-class:: api-entry
+
+het_os_calloc
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void *het_os_calloc(size_t count, size_t size);
+
+分配并清零
+
+* ``count`` （输入）元素个数。
+* ``size`` （输入）每个元素字节数。乘积需检查溢出。
+* **返回值** 成功返回已清零、可由 het_os_free 释放的普通堆指针。任一尺寸为 0、乘积溢出或分配失败返回 NULL。
+
+.. index:: single: het_os_realloc
+
+.. rst-class:: api-entry
+
+het_os_realloc
+^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void *het_os_realloc(void *ptr, size_t size);
+
+调整内存大小
+
+* ``ptr`` （输入）公共普通堆分配所得指针，可为 NULL。成功可能移动地址。
+* ``size`` （输入）期望新字节数，必须大于 0。X1 拒绝 size=0 且保留原块。
+* **返回值** 成功返回新地址，原地址不可再使用。失败返回 NULL 并保留原块。ptr=NULL 且 size>0 等价分配。

@@ -10,7 +10,7 @@ X1 status calls return ``HET_OK`` (0) on success. Configuration factories return
 .. code-block:: c
 
    #include "het_err.h"
-   #include "het_iic.h"
+   #include "hal_api/het_iic.h"
 
    int read_product_id(uint8_t id[4])
    {
@@ -25,8 +25,6 @@ X1 status calls return ``HET_OK`` (0) on success. Configuration factories return
 
 Configuration
 -------------
-
-
 
 .. code-block:: c
 

@@ -23,5 +23,7 @@ This chapter explains the layering, configuration and module access methods of H
 .. toctree::
    :hidden:
 
+   ../api/middleware
+   ../api/cbb
    ../cbb/index
    ../widgets/index

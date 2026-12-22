@@ -175,4 +175,4 @@ het_switch_get_checked
 获取 switch 当前选中状态
 
 * ``obj`` switch 对象指针（const）
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 开关打开时返回 true，否则返回 false。

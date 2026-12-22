@@ -65,17 +65,12 @@
 <li class="toctree-l3"><a class="reference internal" href="#id1">线程和定时器</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id2">消息队列示例</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#x1">X1 限制</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#het-os-thread-h">het_os_thread.h</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#het-os-mutex-h">het_os_mutex.h</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#het-os-sem-h">het_os_sem.h</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#het-os-queue-h">het_os_queue.h</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#het-os-time-h">het_os_time.h</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#het-os-timer-h">het_os_timer.h</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#het-os-memory-h">het_os_memory.h</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="power-management.html">低功耗与电源管理</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ota.html">OTA 升级</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/middleware.html">中间件 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/cbb.html">CBB API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB 能力组件</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI 组件</a></li>
 </ul>
@@ -145,141 +140,28 @@
 <section id="x1">
 <h2>X1 限制<a class="headerlink" href="#x1" title="Link to this heading"></a></h2>
 <p>下列声明中，静态线程与 IPC 对象、线程 detach 和 yield、定时器 overrun、条件变量、OSAL 文件与目录、实时时钟和阻塞式队列发送等返回 <code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NOT_SUPPORTED</span></code>。<code class="docutils literal notranslate"><span class="pre">het_os_queue_send_wait</span></code> 仅支持零等待。板测用例位于 <code class="docutils literal notranslate"><span class="pre">sdk/het_os/test/</span></code>。</p>
-</section>
-<section id="het-os-thread-h">
-<h2>het_os_thread.h<a class="headerlink" href="#het-os-thread-h" title="Link to this heading"></a></h2>
-<div class="highlight-c notranslate" id="index-16"><span id="index-15"></span><span id="index-14"></span><span id="index-13"></span><span id="index-12"></span><span id="index-11"></span><span id="index-10"></span><span id="index-9"></span><span id="index-8"></span><span id="index-7"></span><span id="index-6"></span><span id="index-5"></span><span id="index-4"></span><span id="index-3"></span><span id="index-2"></span><span id="index-1"></span><span id="index-0"></span><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_create</span><span class="p">(</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_os_thread_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_os_thread_entry_t</span><span class="w"> </span><span class="n">entry</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_thread</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_self</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_thread</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">het_os_thread_exit</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_join</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="o">*</span><span class="kr">thread</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_init</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_os_thread_storage_t</span><span class="w"> </span><span class="o">*</span><span class="n">storage</span><span class="p">,</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_os_thread_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_os_thread_entry_t</span><span class="w"> </span><span class="n">entry</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">stack_start</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">stack_bytes</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_thread</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_startup</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="kr">thread</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_suspend</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="kr">thread</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_resume</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="kr">thread</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_detach</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="o">*</span><span class="kr">thread</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_equal</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="n">lhs</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="n">rhs</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="o">*</span><span class="n">out_equal</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_config_init</span><span class="p">(</span><span class="n">het_os_thread_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_config_deinit</span><span class="p">(</span><span class="n">het_os_thread_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_config_set_sched</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_os_thread_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_os_sched_policy_t</span><span class="w"> </span><span class="n">policy</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">priority</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_yield</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_get_stack_free</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="kr">thread</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_bytes</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_get_stack_used</span><span class="p">(</span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="kr">thread</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_bytes</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_thread_get_stack_max_used</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_os_thread_t</span><span class="w"> </span><span class="kr">thread</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_bytes</span><span class="p">);</span>
-</pre></div>
-</div>
-</section>
-<section id="het-os-mutex-h">
-<h2>het_os_mutex.h<a class="headerlink" href="#het-os-mutex-h" title="Link to this heading"></a></h2>
-<div class="highlight-c notranslate" id="index-22"><span id="index-21"></span><span id="index-20"></span><span id="index-19"></span><span id="index-18"></span><span id="index-17"></span><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_mutex_create</span><span class="p">(</span><span class="n">het_os_mutex_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_mutex</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_mutex_lock</span><span class="p">(</span><span class="n">het_os_mutex_t</span><span class="w"> </span><span class="n">mutex</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_mutex_unlock</span><span class="p">(</span><span class="n">het_os_mutex_t</span><span class="w"> </span><span class="n">mutex</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_mutex_destroy</span><span class="p">(</span><span class="n">het_os_mutex_t</span><span class="w"> </span><span class="o">*</span><span class="n">mutex</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_mutex_init</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_os_mutex_storage_t</span><span class="w"> </span><span class="o">*</span><span class="n">storage</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_os_mutex_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_mutex</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_mutex_create_ex</span><span class="p">(</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_os_mutex_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_os_mutex_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_mutex</span><span class="p">);</span>
-</pre></div>
-</div>
-</section>
-<section id="het-os-sem-h">
-<h2>het_os_sem.h<a class="headerlink" href="#het-os-sem-h" title="Link to this heading"></a></h2>
-<div class="highlight-c notranslate" id="index-28"><span id="index-27"></span><span id="index-26"></span><span id="index-25"></span><span id="index-24"></span><span id="index-23"></span><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_sem_create</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">initial_count</span><span class="p">,</span><span class="w"> </span><span class="n">het_os_sem_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_sem</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_sem_wait</span><span class="p">(</span><span class="n">het_os_sem_t</span><span class="w"> </span><span class="n">sem</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_sem_post</span><span class="p">(</span><span class="n">het_os_sem_t</span><span class="w"> </span><span class="n">sem</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_sem_destroy</span><span class="p">(</span><span class="n">het_os_sem_t</span><span class="w"> </span><span class="o">*</span><span class="n">sem</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_sem_init</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_os_sem_storage_t</span><span class="w"> </span><span class="o">*</span><span class="n">storage</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">initial_count</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_os_sem_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_sem</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_sem_get_count</span><span class="p">(</span><span class="n">het_os_sem_t</span><span class="w"> </span><span class="n">sem</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_count</span><span class="p">);</span>
-</pre></div>
-</div>
-</section>
-<section id="het-os-queue-h">
-<h2>het_os_queue.h<a class="headerlink" href="#het-os-queue-h" title="Link to this heading"></a></h2>
-<div class="highlight-c notranslate" id="index-35"><span id="index-34"></span><span id="index-33"></span><span id="index-32"></span><span id="index-31"></span><span id="index-30"></span><span id="index-29"></span><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_create</span><span class="p">(</span>
-<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">message_size</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">capacity</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_queue</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_send</span><span class="p">(</span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="n">queue</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">message</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_recv</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="n">queue</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">message</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">buffer_capacity</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_destroy</span><span class="p">(</span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="o">*</span><span class="n">queue</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_init</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_os_queue_storage_t</span><span class="w"> </span><span class="o">*</span><span class="n">storage</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">pool</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">pool_bytes</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">message_size</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">capacity</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_queue</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_send_wait</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="n">queue</span><span class="p">,</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">message</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_queue_get_info</span><span class="p">(</span><span class="n">het_os_queue_t</span><span class="w"> </span><span class="n">queue</span><span class="p">,</span><span class="w"> </span><span class="n">het_os_queue_info_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_info</span><span class="p">);</span>
-</pre></div>
-</div>
-</section>
-<section id="het-os-time-h">
-<h2>het_os_time.h<a class="headerlink" href="#het-os-time-h" title="Link to this heading"></a></h2>
-<div class="highlight-c notranslate" id="index-38"><span id="index-37"></span><span id="index-36"></span><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_sleep_ms</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">delay_ms</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_now_ms</span><span class="p">(</span><span class="kt">uint64_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_ms</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_clock_get_resolution</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_os_clock_t</span><span class="w"> </span><span class="n">clock</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_resolution_ns</span><span class="p">);</span>
-</pre></div>
-</div>
-</section>
-<section id="het-os-timer-h">
-<h2>het_os_timer.h<a class="headerlink" href="#het-os-timer-h" title="Link to this heading"></a></h2>
-<div class="highlight-c notranslate" id="index-44"><span id="index-43"></span><span id="index-42"></span><span id="index-41"></span><span id="index-40"></span><span id="index-39"></span><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_timer_create</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_os_timer_cb_t</span><span class="w"> </span><span class="n">callback</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">user</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_os_timer_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_timer</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_timer_start</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_os_timer_t</span><span class="w"> </span><span class="n">timer</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">first_ms</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">period_ms</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_timer_stop</span><span class="p">(</span><span class="n">het_os_timer_t</span><span class="w"> </span><span class="n">timer</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_timer_destroy</span><span class="p">(</span><span class="n">het_os_timer_t</span><span class="w"> </span><span class="o">*</span><span class="n">timer</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_timer_get_info</span><span class="p">(</span><span class="n">het_os_timer_t</span><span class="w"> </span><span class="n">timer</span><span class="p">,</span><span class="w"> </span><span class="n">het_os_timer_info_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_info</span><span class="p">);</span>
-<span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_timer_get_overrun</span><span class="p">(</span><span class="n">het_os_timer_t</span><span class="w"> </span><span class="n">timer</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_overrun</span><span class="p">);</span>
-</pre></div>
-</div>
-</section>
-<section id="het-os-memory-h">
-<h2>het_os_memory.h<a class="headerlink" href="#het-os-memory-h" title="Link to this heading"></a></h2>
-<div class="highlight-c notranslate" id="index-48"><span id="index-47"></span><span id="index-46"></span><span id="index-45"></span><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">het_os_malloc</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">het_os_free</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">ptr</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">het_os_calloc</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">het_os_realloc</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">ptr</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
-</pre></div>
-</div>
+<p>各函数的参数、返回值和 X1 限制见 <a class="reference internal" href="../api/osal/index.html"><span class="doc">OSAL API</span></a>。</p>
+<ul class="simple" id="het-os-thread-h">
+<li><p><a class="reference internal" href="../api/osal/thread.html"><span class="doc">线程与调度</span></a></p></li>
+</ul>
+<ul class="simple" id="het-os-time-h">
+<li><p><a class="reference internal" href="../api/osal/time.html"><span class="doc">时间与时钟</span></a></p></li>
+</ul>
+<ul class="simple" id="het-os-mutex-h">
+<li><p><a class="reference internal" href="../api/osal/mutex.html"><span class="doc">互斥锁</span></a></p></li>
+</ul>
+<ul class="simple" id="het-os-sem-h">
+<li><p><a class="reference internal" href="../api/osal/sem.html"><span class="doc">信号量</span></a></p></li>
+</ul>
+<ul class="simple" id="het-os-queue-h">
+<li><p><a class="reference internal" href="../api/osal/queue.html"><span class="doc">消息队列</span></a></p></li>
+</ul>
+<ul class="simple" id="het-os-timer-h">
+<li><p><a class="reference internal" href="../api/osal/timer.html"><span class="doc">软件定时器</span></a></p></li>
+</ul>
+<ul class="simple" id="het-os-memory-h">
+<li><p><a class="reference internal" href="../api/osal/memory.html"><span class="doc">堆内存</span></a></p></li>
+</ul>
 </section>
 </section>
 

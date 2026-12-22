@@ -22,8 +22,8 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="片内外设 HAL" href="peripherals/index.html" />
-    <link rel="prev" title="het_textarea 文本输入框组件" href="../widgets/textarea.html" />
+    <link rel="next" title="HAL API" href="peripherals/index.html" />
+    <link rel="prev" title="UI 组件" href="../widgets/index.html" />
 </head>
 
 <body class="wy-body-for-nav">
@@ -52,11 +52,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">API接口</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">片内外设 HAL</a></li>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html">中间件 API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html">Service API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui.html">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html">统一服务 API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
@@ -91,71 +90,50 @@
 
   <section id="api">
 <h1>API接口<a class="headerlink" href="#api" title="Link to this heading"></a></h1>
-<p>图灵、智灵共用同一套 C 接口声明。下列路径相对 <code class="docutils literal notranslate"><span class="pre">sdk/include/</span></code>。本页按图灵 X1 的实现说明可用范围，移植到智灵时需核对对应平台库和设备映射。</p>
-<p>跨平台 HAL 统一范围为 <strong>ADC、UART、IIC、SPI、GPIO、PWM</strong> 六类。DAC、LCD、QDEC 和 Timer 在本手册中按 X1 扩展说明。跨平台复用时还要核对配置结构、板级实例、超时和返回值。</p>
-<ul class="simple">
-<li><p><strong>Common</strong> — <code class="docutils literal notranslate"><span class="pre">common_api/het_types.h</span></code>、<code class="docutils literal notranslate"><span class="pre">common_api/het_err.h</span></code>。状态和 <a class="reference internal" href="../reference/errror.html"><span class="doc">统一错误码</span></a>。</p></li>
-<li><p><strong>HAL</strong> — <code class="docutils literal notranslate"><span class="pre">hal_api/het_api_hal.h</span></code>。按实例控制外设，DAC 与 QDEC 需单独包含对应头文件。</p></li>
-<li><p><strong>OSAL</strong> — <code class="docutils literal notranslate"><span class="pre">osal_api/het_api_osal.h</span></code>。管理线程、同步、时间和内存，见 <a class="reference internal" href="../developer-guide/os.html"><span class="doc">OSAL 线程、队列与定时器</span></a>。</p></li>
-<li><p><strong>Service</strong> — <code class="docutils literal notranslate"><span class="pre">service_api/het_api_service.h</span></code>。使用逻辑目标、快照和请求句柄，见 <a class="reference internal" href="services.html"><span class="doc">统一服务 API</span></a>。</p></li>
-<li><p><strong>UI</strong> — <code class="docutils literal notranslate"><span class="pre">ui_api/het_api_ui.h</span></code>。定义组件、布局和事件，见 <a class="reference internal" href="ui.html"><span class="doc">UI API</span></a>。</p></li>
-</ul>
-<p>本文对应 SDK <code class="docutils literal notranslate"><span class="pre">2c74758</span></code> 与接口子模块 <code class="docutils literal notranslate"><span class="pre">a1cc124</span></code>。头文件提供声明，链接时还需要所选平台实现。检查 <code class="docutils literal notranslate"><span class="pre">sdk/sdk.mk</span></code>、产品开关和板级资源后再启用功能。</p>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="peripherals/index.html">片内外设 HAL</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/adc.html">ADC 模数转换（het_adc.h）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/dac.html">DAC 数模转换（het_dac.h）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/gpio.html">GPIO 通用输入输出（het_gpio.h）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/iic.html">IIC 总线（het_iic.h）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/lcd.html">LCD 显示控制器（het_lcd.h）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/pwm.html">PWM 脉宽调制（het_pwm.h）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/qdec.html">QDEC 正交解码器（het_qdec.h）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/spi.html">SPI 串行外设接口（het_spi.h）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/timer.html">Timer 定时器（het_timer.h）</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/uart.html">UART 异步串口（het_uart.h）</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="middleware.html">中间件 API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html#sdk-middlewares-fs-het-fs-h">sdk/middlewares/fs/het_fs.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html#sdk-middlewares-sensor-include-het-camera-h">sdk/middlewares/sensor/include/het_camera.h</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="cbb.html">CBB API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="cbb.html#id1">调用组件</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="ui.html">UI API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="services.html">统一服务 API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="services.html#id1">选择调用方式</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#id2">读取显示亮度</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#id3">观察请求与释放</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#x1">X1 接口范围</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-display-h">het_svc_display.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-device-h">het_svc_device.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-settings-h">het_svc_settings.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-input-h">het_svc_input.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-sensor-h">het_svc_sensor.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-actuator-h">het_svc_actuator.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-runtime-h">het_svc_runtime.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-light-h">het_svc_light.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-log-h">het_svc_log.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-store-h">het_svc_store.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-power-h">het_svc_power.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-usb-h">het_svc_usb.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#id4">其他平台服务的声明</a></li>
-</ul>
-</li>
-</ul>
-</div>
+<p>从使用场景选择接口层。下表中的头文件路径相对 <code class="docutils literal notranslate"><span class="pre">sdk/include/</span></code>。只使用一个模块时，也可以直接包含该模块的头文件。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 44.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>接口层</p></th>
+<th class="head"><p>使用场景</p></th>
+<th class="head"><p>聚合头文件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="peripherals/index.html"><span class="doc">HAL API</span></a></p></td>
+<td><p>控制 GPIO、串口、总线和定时器等外设</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hal_api/het_api_hal.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="osal/index.html"><span class="doc">OSAL API</span></a></p></td>
+<td><p>创建线程、同步任务、收发消息和管理内存</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">osal_api/het_api_osal.h</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="services.html"><span class="doc">Service API</span></a></p></td>
+<td><p>读取设备状态，控制亮度，订阅传感器数据</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">service_api/het_api_service.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui.html"><span class="doc">UI API</span></a></p></td>
+<td><p>创建控件，设置布局、文本和交互事件</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ui_api/het_api_ui.h</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>例如，设置产品的亮度偏好用 <a class="reference internal" href="services.html#svc-display"><span class="std std-ref">显示服务</span></a>，调试面板驱动用 <a class="reference internal" href="peripherals/lcd.html"><span class="doc">LCD 显示控制器（het_lcd.h）</span></a>。使用 DAC 或 QDEC 时需单独包含 <code class="docutils literal notranslate"><span class="pre">hal_api/het_dac.h</span></code> 或 <code class="docutils literal notranslate"><span class="pre">hal_api/het_qdec.h</span></code>。</p>
+<p>返回 <code class="docutils literal notranslate"><span class="pre">het_status_t</span></code> 的函数用 <code class="docutils literal notranslate"><span class="pre">HET_OK</span></code> （0）表示成功。异步请求受理后还需等待终态。其他返回类型请按函数说明判断。公共类型见 <code class="docutils literal notranslate"><span class="pre">common_api/het_types.h</span></code>，错误码见 <a class="reference internal" href="../reference/errror.html"><span class="doc">统一错误码</span></a>。</p>
+<p>本章依据图灵 X1 SDK <code class="docutils literal notranslate"><span class="pre">2c74758</span></code> 和接口子仓库 <code class="docutils literal notranslate"><span class="pre">a1cc124</span></code>。图灵、智灵共用接口声明，具体功能由对应平台库实现。跨平台移植时请核对实例、配置和链接库。</p>
+
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../widgets/textarea.html" class="btn btn-neutral float-left" title="het_textarea 文本输入框组件" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="peripherals/index.html" class="btn btn-neutral float-right" title="片内外设 HAL" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../widgets/index.html" class="btn btn-neutral float-left" title="UI 组件" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="peripherals/index.html" class="btn btn-neutral float-right" title="HAL API" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

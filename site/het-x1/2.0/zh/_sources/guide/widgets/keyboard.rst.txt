@@ -72,7 +72,7 @@ het_keyboard_get_geometry
 
 * ``obj`` 键盘对象指针
 * ``geometry`` 输出参数，返回键盘的几何信息
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** X1 实现返回 1。请传入可写的 geometry 地址以接收结果。
 
 .. index:: single: het_keyboard_set_bg_color
 
@@ -85,10 +85,10 @@ het_keyboard_set_bg_color
 
    void het_keyboard_set_bg_color(void *obj, uint16_t color);
 
-设置键盘按键的文本颜色
+设置键盘按键的背景颜色
 
 * ``obj`` 键盘对象指针
-* ``color`` 按键的文本颜色
+* ``color`` 按键的背景颜色
 
 .. index:: single: het_keyboard_set_bg_alpha
 
@@ -101,10 +101,10 @@ het_keyboard_set_bg_alpha
 
    void het_keyboard_set_bg_alpha(void *obj, uint8_t alpha);
 
-设置键盘按键的背景颜色
+设置键盘按键的背景透明度
 
 * ``obj`` 键盘对象指针
-* ``alpha`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``alpha`` 按键背景的透明度参数。
 
 .. index:: single: het_keyboard_set_bg_radius
 
@@ -133,7 +133,7 @@ het_keyboard_set_text_color
 
    void het_keyboard_set_text_color(void *obj, uint16_t color);
 
-设置键盘按键的文本属性
+设置键盘按键的文本颜色
 
 * ``obj`` 键盘对象指针
 * ``color`` 按键的文本颜色

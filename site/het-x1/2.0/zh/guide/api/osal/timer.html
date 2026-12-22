@@ -1,0 +1,230 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>软件定时器 (het_os_timer.h) &mdash; Turing SDK开发手册 2.0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e891653f" />
+
+
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8ba3eb92"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/translations.js?v=beaddf03"></script>
+      <script src="../../../_static/language-switch.js?v=a682b188"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="堆内存 (het_os_memory.h)" href="memory.html" />
+    <link rel="prev" title="消息队列 (het_os_queue.h)" href="queue.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+          <a href="../../../index.html" class="icon icon-home">
+            Turing SDK开发手册
+              <img src="../../../_static/het_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div class="sdk-doc-selectors"><label class="sdk-chip-switch sdk-navigation-select"><span class="fa fa-cube" aria-hidden="true"></span><span class="sr-only">选择芯片</span><select aria-label="选择芯片"><option value="../../../../../../het-x1/2.0/zh/guide/api/osal/timer.html" selected>HET-X1</option></select></label><label class="sdk-version-switch sdk-navigation-select"><span class="fa fa-code-fork" aria-hidden="true"></span><span class="sr-only">选择版本</span><select aria-label="选择版本"><option value="../../../../../2.0/zh/guide/api/osal/timer.html" selected>v2.0</option><option value="../../../../../1.0/zh/guide/developer-guide/os.html">v1.0</option></select></label></div><div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start/index.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">开始使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">开发者指南</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API接口</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">OSAL API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="thread.html">线程与调度 (het_os_thread.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="time.html">时间与时钟 (het_os_time.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html">互斥锁 (het_os_mutex.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sem.html">信号量 (het_os_sem.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queue.html">消息队列 (het_os_queue.h)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">软件定时器 (het_os_timer.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">函数原型与参数</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="memory.html">堆内存 (het_os_memory.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file.html">文件与目录 (het_os_file.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cond.html">条件变量 (het_os_cond.h)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../demo-projects/index.html">演示工程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform/index.html">硬件平台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/index.html">工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">支持与参考</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Turing SDK开发手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API接口</a></li>
+          <li class="breadcrumb-item"><a href="index.html">OSAL API</a></li>
+      <li class="breadcrumb-item active">软件定时器 (het_os_timer.h)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../../en/guide/api/osal/timer.html">English</option><option value="../../../../zh/guide/api/osal/timer.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="het-os-timer-h">
+<h1>软件定时器 (het_os_timer.h)<a class="headerlink" href="#het-os-timer-h" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">sdk/include/osal_api/het_os_timer.h</span></code></p>
+<p>X1 共享 4 个软件定时器槽，回调由 GUI 主循环处理。首次延时必须大于 0，周期为 0 时只触发一次。回调中避免阻塞。微秒级硬件定时见 <a class="reference internal" href="../peripherals/timer.html"><span class="doc">Timer 定时器（het_timer.h）</span></a>。</p>
+<section id="id1">
+<h2>函数原型与参数<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-os-timer-create">
+<span id="index-0"></span><span id="c.het_os_timer_create"></span><h3>het_os_timer_create<a class="headerlink" href="#het-os-timer-create" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_timer_create</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_timer_cb_t</span><span class="w"> </span><span class="n">callback</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">user</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_timer_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_timer</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>创建未启动定时器</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">callback</span></code> （输入）非空业务回调，类型为 void (*)(void *)，在约定的任务上下文执行。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">user</span></code> （输入）回调用户参数，可为 NULL。在所有在途回调结束前保持有效。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_timer</span></code> （输出）非空输出地址，成功得到尚未启动的拥有句柄，失败置空。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码，如参数错误、资源不足或后端不支持。创建本身不启动计时。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-timer-start">
+<span id="index-1"></span><span id="c.het_os_timer_start"></span><h3>het_os_timer_start<a class="headerlink" href="#het-os-timer-start" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_timer_start</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_timer_t</span><span class="w"> </span><span class="n">timer</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">first_ms</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">period_ms</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>启动/重设首次到期和周期</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">timer</span></code> （输入）有效定时器句柄。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">first_ms</span></code> （输入）首次到期的相对毫秒数，必须大于 0。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">period_ms</span></code> （输入）后续周期毫秒数，0 为单次，大于 0 为周期。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。重复启动按重新设置计时处理，旧代次在途通知由适配器隔离。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-timer-stop">
+<span id="index-2"></span><span id="c.het_os_timer_stop"></span><h3>het_os_timer_stop<a class="headerlink" href="#het-os-timer-stop" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_timer_stop</span><span class="p">(</span><span class="n">het_os_timer_t</span><span class="w"> </span><span class="n">timer</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>停止后续到期</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">timer</span></code> （输入）有效定时器句柄。停止后续业务回调的启动，已进入的回调可完成。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。停止不等于已同步等待全部在途回调结束。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-timer-destroy">
+<span id="index-3"></span><span id="c.het_os_timer_destroy"></span><h3>het_os_timer_destroy<a class="headerlink" href="#het-os-timer-destroy" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_timer_destroy</span><span class="p">(</span><span class="n">het_os_timer_t</span><span class="w"> </span><span class="o">*</span><span class="n">timer</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>销毁定时器</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">timer</span></code> （输入/输出）拥有定时器句柄的地址。成功停止并回收后置空，失败保留。调用方不得在本定时器回调内同步销毁并等待自身。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。成功返回前处理完或安全隔离全部在途回调，使其不再访问 user。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-timer-get-info">
+<span id="index-4"></span><span id="c.het_os_timer_get_info"></span><h3>het_os_timer_get_info<a class="headerlink" href="#het-os-timer-get-info" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_timer_get_info</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_timer_t</span><span class="w"> </span><span class="n">timer</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_timer_info_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_info</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>读取定时器的运行状态、剩余时间和周期</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">timer</span></code> （输入）有效定时器句柄。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_info</span></code> （输出）公共信息结构，包含剩余毫秒数与周期毫秒数，查询不是同步屏障。</p></li>
+<li><p><strong>返回值</strong> 0 表示成功。失败返回统一错误码。无法提供相应信息时返回不支持。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-timer-get-overrun">
+<span id="index-5"></span><span id="c.het_os_timer_get_overrun"></span><h3>het_os_timer_get_overrun<a class="headerlink" href="#het-os-timer-get-overrun" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_timer_get_overrun</span><span class="p">(</span><span class="n">het_os_timer_t</span><span class="w"> </span><span class="n">timer</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_overrun</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>X1 暂不支持</strong>　有效参数下返回 <code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NOT_SUPPORTED</span></code>。</p>
+<p>查询定时器通知超限次数</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">timer</span></code> （输入）支持通知超限统计的定时器。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_overrun</span></code> （输出）成功返回原生通知模型的超限次数，不等同遗漏业务回调次数。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。后端无同等统计模型时返回不支持。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="queue.html" class="btn btn-neutral float-left" title="消息队列 (het_os_queue.h)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="memory.html" class="btn btn-neutral float-right" title="堆内存 (het_os_memory.h)" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。
+      <span class="lastupdated">最后更新于 2026-12-22.
+      </span></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

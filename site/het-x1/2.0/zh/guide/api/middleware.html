@@ -23,7 +23,7 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="CBB API" href="cbb.html" />
-    <link rel="prev" title="UART 异步串口（het_uart.h）" href="peripherals/uart.html" />
+    <link rel="prev" title="OTA 升级" href="../developer-guide/ota.html" />
 </head>
 
 <body class="wy-body-for-nav">
@@ -50,19 +50,31 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">API接口</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">片内外设 HAL</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/architecture.html">软件架构与分层</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/security.html">系统安全</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/board-config.html">板级配置 config.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/memory.html">内存与存储管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/hal.html">HAL 外设</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/drivers.html">驱动与 BSP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/middleware.html">中间件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/cbb.html">CBB 能力组件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/ui-widgets.html">UI 控件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/ui-effects.html">UI 特效</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/os.html">OSAL 线程、队列与定时器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/power-management.html">低功耗与电源管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/ota.html">OTA 升级</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">中间件 API</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#sdk-middlewares-fs-het-fs-h">sdk/middlewares/fs/het_fs.h</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#sdk-middlewares-sensor-include-het-camera-h">sdk/middlewares/sensor/include/het_camera.h</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ui.html">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html">统一服务 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB 能力组件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI 组件</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">硬件平台</a></li>
@@ -84,7 +96,7 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">API接口</a></li>
+          <li class="breadcrumb-item"><a href="../developer-guide/index.html">开发者指南</a></li>
       <li class="breadcrumb-item active">中间件 API</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -96,7 +108,7 @@
 
   <section id="api">
 <h1>中间件 API<a class="headerlink" href="#api" title="Link to this heading"></a></h1>
-<p>以下为 X1 中间件入口。移植业务代码时先核对 <a class="reference internal" href="services.html"><span class="doc">统一服务 API</span></a>，避免把平台文件系统或摄像头驱动当作通用服务。</p>
+<p>以下为 X1 中间件入口。移植业务代码时先核对 <a class="reference internal" href="services.html"><span class="doc">Service API</span></a>，避免把平台文件系统或摄像头驱动当作通用服务。</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">sdk/middlewares/het_list.h</span></code> — 链表。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sdk/middlewares/het_ringbuf.h</span></code> — 环形缓冲区。</p></li>
@@ -156,7 +168,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="peripherals/uart.html" class="btn btn-neutral float-left" title="UART 异步串口（het_uart.h）" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../developer-guide/ota.html" class="btn btn-neutral float-left" title="OTA 升级" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
         <a href="cbb.html" class="btn btn-neutral float-right" title="CBB API" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

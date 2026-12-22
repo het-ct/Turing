@@ -1,0 +1,324 @@
+线程与调度 (het_os_thread.h)
+============================
+
+``sdk/include/osal_api/het_os_thread.h``
+
+先调用 ``het_os_thread_config_init``，再设置名称和栈大小。X1 默认栈为 1024 字节，显式指定时范围为 256–65535 字节。只支持 ``HET_OS_SCHED_NORMAL`` 和 ``HET_OS_THREAD_JOINABLE``。入口可能在创建函数返回前执行，先准备好用户参数。
+
+X1 逻辑优先级为 −7 至 7，默认 0，数值越大优先级越高。适配层按 ``22 - priority`` 映射到原生优先级。不要将头文件中 15 至 29 的原生档位直接填入 ``config.priority``。
+
+函数原型与参数
+--------------
+
+.. index:: single: het_os_thread_create
+
+.. rst-class:: api-entry
+
+het_os_thread_create
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_create(
+       const het_os_thread_config_t *config,
+       het_os_thread_entry_t entry,
+       void *arg,
+       het_os_thread_t *out_thread);
+
+创建并启动线程
+
+* ``config`` （输入）非空线程配置，包含名称、栈容量（字节）、逻辑优先级等。
+* ``entry`` （输入）非空入口，类型为 void (\*)(void \*)。入口正常返回表示结束。
+* ``arg`` （输入）透传给入口的用户参数，可为 NULL。在线程使用期间有效。
+* ``out_thread`` （输出）非空输出地址。成功获得拥有回收责任的句柄，失败置空。
+* **返回值** 0 表示成功。失败返回统一错误码，如参数错误、资源不足、不支持或创建/启动失败。入口可能在本函数返回前运行。
+
+.. index:: single: het_os_thread_self
+
+.. rst-class:: api-entry
+
+het_os_thread_self
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_self(het_os_thread_t *out_thread);
+
+获取当前线程标识
+
+* ``out_thread`` （输出）非空输出地址，获得当前线程的借用标识，不取得 join/释放权。失败置空。
+* **返回值** 0 表示成功。失败返回统一错误码。未纳入适配层管理的线程无法取得有效公共标识时返回不支持。
+
+.. index:: single: het_os_thread_exit
+
+.. rst-class:: api-entry
+
+het_os_thread_exit
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_os_thread_exit(void);
+
+退出调用线程
+
+* **返回值** 无返回值，调用后不返回。不表示可强制终止其他线程。
+
+.. index:: single: het_os_thread_join
+
+.. rst-class:: api-entry
+
+het_os_thread_join
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_join(het_os_thread_t *thread);
+
+等待结束并回收
+
+* ``thread`` （输入/输出）指向拥有回收责任的 joinable 线程句柄。成功回收后置空，失败保留。
+* **返回值** 0 表示成功。失败返回统一错误码。永久等待，禁止自 join、重复 join 或并发 join 同一线程。
+
+.. index:: single: het_os_thread_init
+
+.. rst-class:: api-entry
+
+het_os_thread_init
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_init(
+       het_os_thread_storage_t *storage,
+       const het_os_thread_config_t *config,
+       het_os_thread_entry_t entry,
+       void *arg,
+       void *stack_start,
+       size_t stack_bytes,
+       het_os_thread_t *out_thread);
+
+**X1 暂不支持**　有效参数下返回 ``HET_ERR_COMMON_NOT_SUPPORTED``。
+
+使用调用方存储初始化线程
+
+* ``storage`` （输入/输出）调用方提供的静态控制块存储，大小/对齐由公共存储类型定义，使用期间不得释放。
+* ``config`` （输入）非空配置。静态栈以本函数 stack_start/stack_bytes 为准。
+* ``entry`` （输入）非空 void (\*)(void \*) 入口。
+* ``arg`` （输入）透传参数，可为 NULL。
+* ``stack_start`` （输入）调用方提供的非空栈起始地址。
+* ``stack_bytes`` （输入）栈字节数，满足目标下限/对齐。
+* ``out_thread`` （输出）成功得到尚未 startup 的静态线程句柄，失败置空。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。
+
+.. index:: single: het_os_thread_startup
+
+.. rst-class:: api-entry
+
+het_os_thread_startup
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_startup(het_os_thread_t thread);
+
+**X1 暂不支持**　有效参数下返回 ``HET_ERR_COMMON_NOT_SUPPORTED``。
+
+单独启动已创建线程
+
+* ``thread`` （输入）由 het_os_thread_init 初始化且尚未启动的线程。不能用于已由 create 启动的线程。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。重复启动或对象状态不符报错，后端无法延迟启动时返回不支持。
+
+.. index:: single: het_os_thread_suspend
+
+.. rst-class:: api-entry
+
+het_os_thread_suspend
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_suspend(het_os_thread_t thread);
+
+挂起指定线程
+
+* ``thread`` （输入）待挂起线程句柄。平台专有扩展，调用前须处理锁与资源风险。
+* **返回值** 0 表示成功。失败返回统一错误码。目标平台无法安全挂起线程时返回不支持。
+
+.. index:: single: het_os_thread_resume
+
+.. rst-class:: api-entry
+
+het_os_thread_resume
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_resume(het_os_thread_t thread);
+
+恢复被挂起线程
+
+* ``thread`` （输入）先前通过受支持挂起操作暂停的线程句柄。
+* **返回值** 0 表示成功。失败返回统一错误码。无对应能力返回不支持，状态不符返回状态错误。
+
+.. index:: single: het_os_thread_detach
+
+.. rst-class:: api-entry
+
+het_os_thread_detach
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_detach(het_os_thread_t *thread);
+
+**X1 暂不支持**　有效参数下返回 ``HET_ERR_COMMON_NOT_SUPPORTED``。
+
+移交线程回收责任
+
+* ``thread`` （输入/输出）拥有回收责任且尚未 join 的线程句柄地址。成功将回收权交给适配器并置空，失败保留。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。与 join 互斥，后端须在线程实际结束后回收，不因置空提前释放运行资源。
+
+.. index:: single: het_os_thread_equal
+
+.. rst-class:: api-entry
+
+het_os_thread_equal
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_equal(
+       het_os_thread_t lhs,
+       het_os_thread_t rhs,
+       bool *out_equal);
+
+比较线程标识
+
+* ``lhs`` （输入）有效拥有句柄或借用标识。
+* ``rhs`` （输入）有效拥有句柄或借用标识。
+* ``out_equal`` （输出）非空输出地址，成功写入是否标识同一原生线程。
+* **返回值** 0 表示成功。失败返回统一错误码。不能仅比较不同包装对象的地址，失效标识应报告错误。
+
+.. index:: single: het_os_thread_config_init
+
+.. rst-class:: api-entry
+
+het_os_thread_config_init
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_config_init(het_os_thread_config_t *config);
+
+初始化线程配置
+
+* ``config`` （输出）调用方配置对象，初始化名称、栈容量、逻辑优先级、可回收模式等默认项。
+* **返回值** 0 表示成功。失败返回统一错误码。
+
+.. index:: single: het_os_thread_config_deinit
+
+.. rst-class:: api-entry
+
+het_os_thread_config_deinit
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_config_deinit(het_os_thread_config_t *config);
+
+清理线程配置
+
+* ``config`` （输入/输出）曾成功初始化的配置对象。仅清理配置资源，不终止已创建线程。
+* **返回值** 0 表示成功。失败返回统一错误码。字段布局和是否拥有临时资源须在类型定义中明确。
+
+.. index:: single: het_os_thread_config_set_sched
+
+.. rst-class:: api-entry
+
+het_os_thread_config_set_sched
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_config_set_sched(
+       het_os_thread_config_t *config,
+       het_os_sched_policy_t policy,
+       int32_t priority);
+
+配置策略和优先级
+
+* ``config`` （输入/输出）已初始化且尚未用于创建的线程配置。
+* ``policy`` （输入）公共调度策略枚举。请使用 HET_OS_SCHED_NORMAL 等公共枚举值。
+* ``priority`` （输入）公共逻辑优先级档位，不直接使用图灵或 POSIX 优先级值。
+* **返回值** 0 表示成功。失败返回统一错误码。无对应策略、档位或权限时返回不支持/权限错误，不能静默降级。
+
+.. index:: single: het_os_thread_yield
+
+.. rst-class:: api-entry
+
+het_os_thread_yield
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_yield(void);
+
+**X1 暂不支持**　有效参数下返回 ``HET_ERR_COMMON_NOT_SUPPORTED``。
+
+主动让出处理器
+
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。没有可支持的后端实现时返回不支持，不能与 sleep_ms(0) 混同。
+
+.. index:: single: het_os_thread_get_stack_free
+
+.. rst-class:: api-entry
+
+het_os_thread_get_stack_free
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_get_stack_free(het_os_thread_t thread, size_t *out_bytes);
+
+查询剩余栈空间
+
+* ``thread`` （输入）有效线程标识。
+* ``out_bytes`` （输出）非空输出地址，成功返回剩余栈字节数。失败无有效结果。
+* **返回值** 0 表示成功。失败返回统一错误码。须先核实图灵原始返回单位，无可靠实现则返回不支持。
+
+.. index:: single: het_os_thread_get_stack_used
+
+.. rst-class:: api-entry
+
+het_os_thread_get_stack_used
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_get_stack_used(het_os_thread_t thread, size_t *out_bytes);
+
+查询已用栈空间
+
+* ``thread`` （输入）有效线程标识。
+* ``out_bytes`` （输出）非空输出地址，成功返回已用栈字节数。失败无有效结果。
+* **返回值** 0 表示成功。失败返回统一错误码。是诊断快照，不以配置栈容量代替实际使用量，无可靠实现返回不支持。
+
+.. index:: single: het_os_thread_get_stack_max_used
+
+.. rst-class:: api-entry
+
+het_os_thread_get_stack_max_used
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_get_stack_max_used(
+       het_os_thread_t thread,
+       size_t *out_bytes);
+
+查询历史最大栈深度
+
+* ``thread`` （输入）有效线程标识。
+* ``out_bytes`` （输出）非空输出地址，成功返回历史最大已用栈字节数。失败无有效结果。
+* **返回值** 0 表示成功。失败返回统一错误码。统计起点和精度需说明，无可靠高水位统计返回不支持。

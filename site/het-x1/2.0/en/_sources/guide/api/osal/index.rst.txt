@@ -1,0 +1,21 @@
+OSAL API
+========
+
+Include ``osal_api/het_api_osal.h`` for 71 functions in nine groups. Shared types are in ``osal_api/het_os_types.h``. The X1 adapter lives in ``sdk/het_os/``. Start with the :doc:`queue example <../../developer-guide/os>`.
+
+* **Timeouts**　Mutex, semaphore and queue receive waits use milliseconds. Use ``HET_OS_NO_WAIT`` to poll, 1 through ``INT32_MAX`` for a bounded wait or ``HET_OS_WAIT_FOREVER`` to wait indefinitely.
+* **Ownership**　Stop concurrent operations and waiters before passing the address of an owned handle to its matching ``join`` or ``destroy`` call. Never reclaim a borrowed thread ID.
+* **X1 support**　Use dynamic objects. Files, directories, condition variables and some static operations are unavailable. See the individual pages for restrictions.
+
+.. toctree::
+   :maxdepth: 1
+
+   thread
+   time
+   mutex
+   sem
+   queue
+   timer
+   memory
+   file
+   cond

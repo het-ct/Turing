@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unified service API &mdash; Turing SDK Development Manual 2.0</title>
+  <title>Service API &mdash; Turing SDK Development Manual 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
@@ -21,8 +21,8 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Examples" href="../examples/index.html" />
-    <link rel="prev" title="UI API" href="ui.html" />
+    <link rel="next" title="UI API" href="ui.html" />
+    <link rel="prev" title="Condition variables (het_os_cond.h)" href="osal/cond.html" />
 </head>
 
 <body class="wy-body-for-nav">
@@ -51,74 +51,130 @@
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">Developer Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">API Reference</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">Peripheral HAL</a></li>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html">Middleware API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ui.html">UI API</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Unified service API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="osal/index.html">OSAL API</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Service API</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#choose-a-call-pattern">Choose a call pattern</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#read-display-brightness">Read display brightness</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#observe-and-release">Observe and release</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#x1-coverage">X1 coverage</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-display-h">het_svc_display.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#runtime-and-requests-het-svc-runtime-h">Runtime and requests (het_svc_runtime.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-runtime-init">het_svc_runtime_init</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-get-info">het_svc_get_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-get">het_svc_request_get</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-cancel">het_svc_request_cancel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-release">het_svc_request_release</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-runtime-deinit">het_svc_runtime_deinit</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#display-het-svc-display-h">Display (het_svc_display.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-display-set-brightness">het_svc_display_set_brightness</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-display-get-snapshot">het_svc_display_get_snapshot</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-device-h">het_svc_device.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#device-information-het-svc-device-h">Device information (het_svc_device.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-device-get-snapshot">het_svc_device_get_snapshot</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-settings-h">het_svc_settings.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#settings-het-svc-settings-h">Settings (het_svc_settings.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-settings-get-int">het_svc_settings_get_int</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-settings-set-int">het_svc_settings_set_int</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-input-h">het_svc_input.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#input-het-svc-input-h">Input (het_svc_input.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-input-observe">het_svc_input_observe</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-sensor-h">het_svc_sensor.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#sensors-het-svc-sensor-h">Sensors (het_svc_sensor.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-sensor-read">het_svc_sensor_read</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-sensor-observe">het_svc_sensor_observe</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-actuator-h">het_svc_actuator.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#actuators-het-svc-actuator-h">Actuators (het_svc_actuator.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-actuator-apply">het_svc_actuator_apply</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-runtime-h">het_svc_runtime.h</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-get">het_svc_request_get</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-cancel">het_svc_request_cancel</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-release">het_svc_request_release</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-light-h">het_svc_light.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#lighting-het-svc-light-h">Lighting (het_svc_light.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-light-apply">het_svc_light_apply</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-log-h">het_svc_log.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#logging-het-svc-log-h">Logging (het_svc_log.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-log-write">het_svc_log_write</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-store-h">het_svc_store.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#object-storage-het-svc-store-h">Object storage (het_svc_store.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-store-read">het_svc_store_read</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-store-write">het_svc_store_write</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-store-remove">het_svc_store_remove</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-power-h">het_svc_power.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#power-management-het-svc-power-h">Power management (het_svc_power.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-power-request">het_svc_power_request</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-power-hold-awake">het_svc_power_hold_awake</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-usb-h">het_svc_usb.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#usb-discovery-het-svc-usb-h">USB discovery (het_svc_usb.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-usb-observe">het_svc_usb_observe</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#additional-service-declarations">Additional service declarations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#remote-media-het-svc-media-h">Remote media (het_svc_media.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-remote-media-control">het_svc_remote_media_control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-remote-media-get-snapshot">het_svc_remote_media_get_snapshot</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#local-audio-het-svc-audio-h">Local audio (het_svc_audio.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-audio-play">het_svc_audio_play</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-audio-record">het_svc_audio_record</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-audio-record-finish">het_svc_audio_record_finish</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-audio-set-output">het_svc_audio_set_output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-audio-set-paused">het_svc_audio_set_paused</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#camera-het-svc-camera-h">Camera (het_svc_camera.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-camera-capture-into">het_svc_camera_capture_into</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-camera-preview">het_svc_camera_preview</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#updates-het-svc-update-h">Updates (het_svc_update.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-update-start">het_svc_update_start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-update-get-task">het_svc_update_get_task</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#bluetooth-het-svc-bt-h">Bluetooth (het_svc_bt.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-bt-discover">het_svc_bt_discover</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-bt-connect">het_svc_bt_connect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-bt-disconnect">het_svc_bt_disconnect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-bt-pairing-reply">het_svc_bt_pairing_reply</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#ble-channels-het-svc-ble-h">BLE channels (het_svc_ble.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-ble-channel-open">het_svc_ble_channel_open</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-ble-channel-send">het_svc_ble_channel_send</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#networks-and-wi-fi-het-svc-network-h">Networks and Wi-Fi (het_svc_network.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-wifi-scan">het_svc_wifi_scan</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-network-connect">het_svc_network_connect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-network-disconnect">het_svc_network_disconnect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-network-get-snapshot">het_svc_network_get_snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#voice-het-svc-voice-h">Voice (het_svc_voice.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-voice-set-enabled">het_svc_voice_set_enabled</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-voice-listen">het_svc_voice_listen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-voice-speak">het_svc_voice_speak</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#inference-het-svc-inference-h">Inference (het_svc_inference.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-inference-run">het_svc_inference_run</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#http-requests-het-svc-http-h">HTTP requests (het_svc_http.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-http-request">het_svc_http_request</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ui.html">UI API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
@@ -143,7 +199,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">API Reference</a></li>
-      <li class="breadcrumb-item active">Unified service API</li>
+      <li class="breadcrumb-item active">Service API</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">Switch language</span><select aria-label="Switch language"><option value="../../../en/guide/api/services.html" selected>English</option><option value="../../../zh/guide/api/services.html">简体中文</option></select></label></li></ul>
@@ -152,13 +208,18 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
 
-  <section id="unified-service-api">
-<h1>Unified service API<a class="headerlink" href="#unified-service-api" title="Link to this heading"></a></h1>
+  <section id="service-api">
+<h1>Service API<a class="headerlink" href="#service-api" title="Link to this heading"></a></h1>
 <p>Use <code class="docutils literal notranslate"><span class="pre">sdk/include/service_api/het_api_service.h</span></code> and the types in <code class="docutils literal notranslate"><span class="pre">het_svc_types.h</span></code>. A <code class="docutils literal notranslate"><span class="pre">het_svc_target_t</span></code> combines a service kind with a registered logical instance. Do not pass a native pointer, file descriptor or pin number.</p>
+<p>The headers declare 43 operations across 21 services plus six runtime functions. X1 sources in <code class="docutils literal notranslate"><span class="pre">sdk/services/</span></code> define 20 of these functions. Check build options and board resources. For groups marked <strong>Declaration only</strong>, verify the target library before linking.</p>
+<ul class="simple">
+<li><p><strong>Defined in X1 sources</strong>　<a class="reference internal" href="#svc-display"><span class="std std-ref">Display</span></a> · <a class="reference internal" href="#svc-device"><span class="std std-ref">Device information</span></a> · <a class="reference internal" href="#svc-settings"><span class="std std-ref">Settings</span></a> · <a class="reference internal" href="#svc-input"><span class="std std-ref">Input</span></a> · <a class="reference internal" href="#svc-sensor"><span class="std std-ref">Sensors</span></a> · <a class="reference internal" href="#svc-actuator"><span class="std std-ref">Actuators</span></a> · <a class="reference internal" href="#svc-light"><span class="std std-ref">Lighting</span></a> · <a class="reference internal" href="#svc-log"><span class="std std-ref">Logging</span></a> · <a class="reference internal" href="#svc-store"><span class="std std-ref">Object storage</span></a> · <a class="reference internal" href="#svc-power"><span class="std std-ref">Power management</span></a> · <a class="reference internal" href="#svc-usb"><span class="std std-ref">USB discovery</span></a></p></li>
+<li><p><strong>Partial support</strong>　<a class="reference internal" href="#svc-runtime"><span class="std std-ref">Runtime and requests</span></a></p></li>
+<li><p><strong>Declaration only</strong>　<a class="reference internal" href="#svc-media"><span class="std std-ref">Remote media</span></a> · <a class="reference internal" href="#svc-audio"><span class="std std-ref">Local audio</span></a> · <a class="reference internal" href="#svc-camera"><span class="std std-ref">Camera</span></a> · <a class="reference internal" href="#svc-update"><span class="std std-ref">Updates</span></a> · <a class="reference internal" href="#svc-bt"><span class="std std-ref">Bluetooth</span></a> · <a class="reference internal" href="#svc-ble"><span class="std std-ref">BLE channels</span></a> · <a class="reference internal" href="#svc-network"><span class="std std-ref">Networks and Wi-Fi</span></a> · <a class="reference internal" href="#svc-voice"><span class="std std-ref">Voice</span></a> · <a class="reference internal" href="#svc-inference"><span class="std std-ref">Inference</span></a> · <a class="reference internal" href="#svc-http"><span class="std std-ref">HTTP requests</span></a></p></li>
+</ul>
 <section id="choose-a-call-pattern">
 <h2>Choose a call pattern<a class="headerlink" href="#choose-a-call-pattern" title="Link to this heading"></a></h2>
-<p>For synchronous operations such as reading settings, check the status and output. For asynchronous operations, retain the accepted request handle and wait for events. A playback action targets a logical player while the adapter handles Bluetooth protocol objects.</p>
-<p>The common design also covers media, audio, cameras, updates, Bluetooth, BLE, networking, voice, inference and HTTP. These contracts describe how the APIs work across platforms. Verify backend availability separately.</p>
+<p>For synchronous calls check status before reading valid fields. For asynchronous calls, <code class="docutils literal notranslate"><span class="pre">HET_OK</span></code> usually indicates acceptance. Keep the token from <code class="docutils literal notranslate"><span class="pre">out_request</span></code> and wait for a terminal event before reporting the result.</p>
 </section>
 <section id="read-display-brightness">
 <h2>Read display brightness<a class="headerlink" href="#read-display-brightness" title="Link to this heading"></a></h2>
@@ -192,20 +253,61 @@
 <li><p><strong>Timeouts</strong>　For service async options and sensor reads, <code class="docutils literal notranslate"><span class="pre">timeout_ms=0</span></code> selects the action default. In OSAL waits it means poll immediately. Use <code class="docutils literal notranslate"><span class="pre">UINT32_MAX</span></code> for indefinite service waits only where explicitly supported.</p></li>
 </ul>
 </section>
-<section id="x1-coverage">
-<h2>X1 coverage<a class="headerlink" href="#x1-coverage" title="Link to this heading"></a></h2>
-<p>The following entries match X1 sources. USB detection needs a board state reader, power actions need board hooks, and storage needs FlashDB. For other declarations such as audio, media, networking and updates, check that the target library supplies the symbols.</p>
+<section id="runtime-and-requests-het-svc-runtime-h">
+<span id="het-svc-runtime-h"></span><span id="svc-runtime"></span><h2>Runtime and requests (het_svc_runtime.h)<a class="headerlink" href="#runtime-and-requests-het-svc-runtime-h" title="Link to this heading"></a></h2>
+<p>X1 implements only <code class="docutils literal notranslate"><span class="pre">het_svc_request_get</span></code>, <code class="docutils literal notranslate"><span class="pre">het_svc_request_cancel</span></code> and <code class="docutils literal notranslate"><span class="pre">het_svc_request_release</span></code> for input and sensor observations. The other three are declarations only.</p>
+<section class="api-entry" id="het-svc-runtime-init">
+<span id="index-0"></span><span id="c.het_svc_runtime_init"></span><h3>het_svc_runtime_init<a class="headerlink" href="#het-svc-runtime-init" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_runtime_init</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_runtime_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>Declaration only</strong></p>
 </section>
-<section id="het-svc-display-h">
-<h2>het_svc_display.h<a class="headerlink" href="#het-svc-display-h" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-svc-get-info">
+<span id="index-1"></span><span id="c.het_svc_get_info"></span><h3>het_svc_get_info<a class="headerlink" href="#het-svc-get-info" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_get_info</span><span class="p">(</span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="n">het_svc_info_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_info</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>Declaration only</strong></p>
+</section>
+<section class="api-entry" id="het-svc-request-get">
+<span id="index-2"></span><span id="c.het_svc_request_get"></span><h3>het_svc_request_get<a class="headerlink" href="#het-svc-request-get" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_get</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">request</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_status_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_status</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-request-cancel">
+<span id="index-3"></span><span id="c.het_svc_request_cancel"></span><h3>het_svc_request_cancel<a class="headerlink" href="#het-svc-request-cancel" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_cancel</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-request-release">
+<span id="index-4"></span><span id="c.het_svc_request_release"></span><h3>het_svc_request_release<a class="headerlink" href="#het-svc-request-release" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_release</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-runtime-deinit">
+<span id="index-5"></span><span id="c.het_svc_runtime_deinit"></span><h3>het_svc_runtime_deinit<a class="headerlink" href="#het-svc-runtime-deinit" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_runtime_deinit</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>Declaration only</strong></p>
+</section>
+</section>
+<section id="display-het-svc-display-h">
+<span id="het-svc-display-h"></span><span id="svc-display"></span><h2>Display (het_svc_display.h)<a class="headerlink" href="#display-het-svc-display-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-display-set-brightness">
-<span id="index-0"></span><span id="c.het_svc_display_set_brightness"></span><h3>het_svc_display_set_brightness<a class="headerlink" href="#het-svc-display-set-brightness" title="Link to this heading"></a></h3>
+<span id="index-6"></span><span id="c.het_svc_display_set_brightness"></span><h3>het_svc_display_set_brightness<a class="headerlink" href="#het-svc-display-set-brightness" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_display_set_brightness</span><span class="p">(</span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">percent</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
 <section class="api-entry" id="het-svc-display-get-snapshot">
-<span id="index-1"></span><span id="c.het_svc_display_get_snapshot"></span><h3>het_svc_display_get_snapshot<a class="headerlink" href="#het-svc-display-get-snapshot" title="Link to this heading"></a></h3>
+<span id="index-7"></span><span id="c.het_svc_display_get_snapshot"></span><h3>het_svc_display_get_snapshot<a class="headerlink" href="#het-svc-display-get-snapshot" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_display_get_snapshot</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="n">het_svc_display_snapshot_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_snapshot</span><span class="p">);</span>
@@ -213,37 +315,34 @@
 </div>
 </section>
 </section>
-<section id="het-svc-device-h">
-<h2>het_svc_device.h<a class="headerlink" href="#het-svc-device-h" title="Link to this heading"></a></h2>
-<p>Read each field only when its validity flag is set.</p>
+<section id="device-information-het-svc-device-h">
+<span id="het-svc-device-h"></span><span id="svc-device"></span><h2>Device information (het_svc_device.h)<a class="headerlink" href="#device-information-het-svc-device-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-device-get-snapshot">
-<span id="index-2"></span><span id="c.het_svc_device_get_snapshot"></span><h3>het_svc_device_get_snapshot<a class="headerlink" href="#het-svc-device-get-snapshot" title="Link to this heading"></a></h3>
+<span id="index-8"></span><span id="c.het_svc_device_get_snapshot"></span><h3>het_svc_device_get_snapshot<a class="headerlink" href="#het-svc-device-get-snapshot" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_device_get_snapshot</span><span class="p">(</span><span class="n">het_svc_device_snapshot_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_snapshot</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
 </section>
-<section id="het-svc-settings-h">
-<h2>het_svc_settings.h<a class="headerlink" href="#het-svc-settings-h" title="Link to this heading"></a></h2>
-<p>Use a registered key and its allowed range. Read and write integer settings with the same key.</p>
+<section id="settings-het-svc-settings-h">
+<span id="het-svc-settings-h"></span><span id="svc-settings"></span><h2>Settings (het_svc_settings.h)<a class="headerlink" href="#settings-het-svc-settings-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-settings-get-int">
-<span id="index-3"></span><span id="c.het_svc_settings_get_int"></span><h3>het_svc_settings_get_int<a class="headerlink" href="#het-svc-settings-get-int" title="Link to this heading"></a></h3>
+<span id="index-9"></span><span id="c.het_svc_settings_get_int"></span><h3>het_svc_settings_get_int<a class="headerlink" href="#het-svc-settings-get-int" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_settings_get_int</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_value</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
 <section class="api-entry" id="het-svc-settings-set-int">
-<span id="index-4"></span><span id="c.het_svc_settings_set_int"></span><h3>het_svc_settings_set_int<a class="headerlink" href="#het-svc-settings-set-int" title="Link to this heading"></a></h3>
+<span id="index-10"></span><span id="c.het_svc_settings_set_int"></span><h3>het_svc_settings_set_int<a class="headerlink" href="#het-svc-settings-set-int" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_settings_set_int</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
 </section>
-<section id="het-svc-input-h">
-<h2>het_svc_input.h<a class="headerlink" href="#het-svc-input-h" title="Link to this heading"></a></h2>
-<p>Keep the callback context alive until the final callback returns.</p>
+<section id="input-het-svc-input-h">
+<span id="het-svc-input-h"></span><span id="svc-input"></span><h2>Input (het_svc_input.h)<a class="headerlink" href="#input-het-svc-input-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-input-observe">
-<span id="index-5"></span><span id="c.het_svc_input_observe"></span><h3>het_svc_input_observe<a class="headerlink" href="#het-svc-input-observe" title="Link to this heading"></a></h3>
+<span id="index-11"></span><span id="c.het_svc_input_observe"></span><h3>het_svc_input_observe<a class="headerlink" href="#het-svc-input-observe" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_input_observe</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_input_watch_t</span><span class="w"> </span><span class="o">*</span><span class="n">watch</span><span class="p">,</span>
@@ -253,11 +352,10 @@
 </div>
 </section>
 </section>
-<section id="het-svc-sensor-h">
-<h2>het_svc_sensor.h<a class="headerlink" href="#het-svc-sensor-h" title="Link to this heading"></a></h2>
-<p>On X1, instance 0 maps to LIS2DH12. A valid sample contains three acceleration values in <code class="docutils literal notranslate"><span class="pre">HET_SVC_UNIT_MPS2</span></code> and a timestamp in milliseconds.</p>
+<section id="sensors-het-svc-sensor-h">
+<span id="het-svc-sensor-h"></span><span id="svc-sensor"></span><h2>Sensors (het_svc_sensor.h)<a class="headerlink" href="#sensors-het-svc-sensor-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-sensor-read">
-<span id="index-6"></span><span id="c.het_svc_sensor_read"></span><h3>het_svc_sensor_read<a class="headerlink" href="#het-svc-sensor-read" title="Link to this heading"></a></h3>
+<span id="index-12"></span><span id="c.het_svc_sensor_read"></span><h3>het_svc_sensor_read<a class="headerlink" href="#het-svc-sensor-read" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_sensor_read</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">max_age_ms</span><span class="p">,</span>
@@ -267,7 +365,7 @@
 </div>
 </section>
 <section class="api-entry" id="het-svc-sensor-observe">
-<span id="index-7"></span><span id="c.het_svc_sensor_observe"></span><h3>het_svc_sensor_observe<a class="headerlink" href="#het-svc-sensor-observe" title="Link to this heading"></a></h3>
+<span id="index-13"></span><span id="c.het_svc_sensor_observe"></span><h3>het_svc_sensor_observe<a class="headerlink" href="#het-svc-sensor-observe" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_sensor_observe</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_sensor_watch_t</span><span class="w"> </span><span class="o">*</span><span class="n">watch</span><span class="p">,</span>
@@ -277,11 +375,11 @@
 </div>
 </section>
 </section>
-<section id="het-svc-actuator-h">
-<h2>het_svc_actuator.h<a class="headerlink" href="#het-svc-actuator-h" title="Link to this heading"></a></h2>
-<p>Verify the load, supply and safe state on a test board before issuing an action.</p>
+<section id="actuators-het-svc-actuator-h">
+<span id="het-svc-actuator-h"></span><span id="svc-actuator"></span><h2>Actuators (het_svc_actuator.h)<a class="headerlink" href="#actuators-het-svc-actuator-h" title="Link to this heading"></a></h2>
+<p>Check the load, power supply and stop behavior before testing outputs on a board.</p>
 <section class="api-entry" id="het-svc-actuator-apply">
-<span id="index-8"></span><span id="c.het_svc_actuator_apply"></span><h3>het_svc_actuator_apply<a class="headerlink" href="#het-svc-actuator-apply" title="Link to this heading"></a></h3>
+<span id="index-14"></span><span id="c.het_svc_actuator_apply"></span><h3>het_svc_actuator_apply<a class="headerlink" href="#het-svc-actuator-apply" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_actuator_apply</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_actuator_target_t</span><span class="w"> </span><span class="o">*</span><span class="n">goal</span><span class="p">);</span>
@@ -289,34 +387,10 @@
 </div>
 </section>
 </section>
-<section id="het-svc-runtime-h">
-<h2>het_svc_runtime.h<a class="headerlink" href="#het-svc-runtime-h" title="Link to this heading"></a></h2>
-<p>A successful query retrieves the status. Wait for a terminal state even after successful cancellation.</p>
-<section class="api-entry" id="het-svc-request-get">
-<span id="index-9"></span><span id="c.het_svc_request_get"></span><h3>het_svc_request_get<a class="headerlink" href="#het-svc-request-get" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_get</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">request</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_svc_request_status_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_status</span><span class="p">);</span>
-</pre></div>
-</div>
-</section>
-<section class="api-entry" id="het-svc-request-cancel">
-<span id="index-10"></span><span id="c.het_svc_request_cancel"></span><h3>het_svc_request_cancel<a class="headerlink" href="#het-svc-request-cancel" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_cancel</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">request</span><span class="p">);</span>
-</pre></div>
-</div>
-</section>
-<section class="api-entry" id="het-svc-request-release">
-<span id="index-11"></span><span id="c.het_svc_request_release"></span><h3>het_svc_request_release<a class="headerlink" href="#het-svc-request-release" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_release</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">request</span><span class="p">);</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="het-svc-light-h">
-<h2>het_svc_light.h<a class="headerlink" href="#het-svc-light-h" title="Link to this heading"></a></h2>
+<section id="lighting-het-svc-light-h">
+<span id="het-svc-light-h"></span><span id="svc-light"></span><h2>Lighting (het_svc_light.h)<a class="headerlink" href="#lighting-het-svc-light-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-light-apply">
-<span id="index-12"></span><span id="c.het_svc_light_apply"></span><h3>het_svc_light_apply<a class="headerlink" href="#het-svc-light-apply" title="Link to this heading"></a></h3>
+<span id="index-15"></span><span id="c.het_svc_light_apply"></span><h3>het_svc_light_apply<a class="headerlink" href="#het-svc-light-apply" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_light_apply</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_light_state_t</span><span class="w"> </span><span class="o">*</span><span class="n">state</span><span class="p">);</span>
@@ -324,10 +398,10 @@
 </div>
 </section>
 </section>
-<section id="het-svc-log-h">
-<h2>het_svc_log.h<a class="headerlink" href="#het-svc-log-h" title="Link to this heading"></a></h2>
+<section id="logging-het-svc-log-h">
+<span id="het-svc-log-h"></span><span id="svc-log"></span><h2>Logging (het_svc_log.h)<a class="headerlink" href="#logging-het-svc-log-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-log-write">
-<span id="index-13"></span><span id="c.het_svc_log_write"></span><h3>het_svc_log_write<a class="headerlink" href="#het-svc-log-write" title="Link to this heading"></a></h3>
+<span id="index-16"></span><span id="c.het_svc_log_write"></span><h3>het_svc_log_write<a class="headerlink" href="#het-svc-log-write" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_log_write</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_log_level_t</span><span class="w"> </span><span class="n">level</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">tag</span><span class="p">,</span>
@@ -336,11 +410,11 @@
 </div>
 </section>
 </section>
-<section id="het-svc-store-h">
-<h2>het_svc_store.h<a class="headerlink" href="#het-svc-store-h" title="Link to this heading"></a></h2>
-<p>Initialize storage first. Check buffer capacity and process only the returned byte count.</p>
+<section id="object-storage-het-svc-store-h">
+<span id="het-svc-store-h"></span><span id="svc-store"></span><h2>Object storage (het_svc_store.h)<a class="headerlink" href="#object-storage-het-svc-store-h" title="Link to this heading"></a></h2>
+<p>X1 requires FlashDB. Use the returned length for binary objects and do not assume a trailing NUL.</p>
 <section class="api-entry" id="het-svc-store-read">
-<span id="index-14"></span><span id="c.het_svc_store_read"></span><h3>het_svc_store_read<a class="headerlink" href="#het-svc-store-read" title="Link to this heading"></a></h3>
+<span id="index-17"></span><span id="c.het_svc_store_read"></span><h3>het_svc_store_read<a class="headerlink" href="#het-svc-store-read" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_store_read</span><span class="p">(</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span>
 <span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">buffer</span><span class="p">,</span>
@@ -350,22 +424,23 @@
 </div>
 </section>
 <section class="api-entry" id="het-svc-store-write">
-<span id="index-15"></span><span id="c.het_svc_store_write"></span><h3>het_svc_store_write<a class="headerlink" href="#het-svc-store-write" title="Link to this heading"></a></h3>
+<span id="index-18"></span><span id="c.het_svc_store_write"></span><h3>het_svc_store_write<a class="headerlink" href="#het-svc-store-write" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_store_write</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
 <section class="api-entry" id="het-svc-store-remove">
-<span id="index-16"></span><span id="c.het_svc_store_remove"></span><h3>het_svc_store_remove<a class="headerlink" href="#het-svc-store-remove" title="Link to this heading"></a></h3>
+<span id="index-19"></span><span id="c.het_svc_store_remove"></span><h3>het_svc_store_remove<a class="headerlink" href="#het-svc-store-remove" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_store_remove</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
 </section>
-<section id="het-svc-power-h">
-<h2>het_svc_power.h<a class="headerlink" href="#het-svc-power-h" title="Link to this heading"></a></h2>
+<section id="power-management-het-svc-power-h">
+<span id="het-svc-power-h"></span><span id="svc-power"></span><h2>Power management (het_svc_power.h)<a class="headerlink" href="#power-management-het-svc-power-h" title="Link to this heading"></a></h2>
+<p>System actions depend on board support. Persist state before shutdown or reset.</p>
 <section class="api-entry" id="het-svc-power-request">
-<span id="index-17"></span><span id="c.het_svc_power_request"></span><h3>het_svc_power_request<a class="headerlink" href="#het-svc-power-request" title="Link to this heading"></a></h3>
+<span id="index-20"></span><span id="c.het_svc_power_request"></span><h3>het_svc_power_request<a class="headerlink" href="#het-svc-power-request" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_power_request</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="n">het_svc_power_action_t</span><span class="w"> </span><span class="n">action</span><span class="p">,</span>
@@ -375,7 +450,7 @@
 </div>
 </section>
 <section class="api-entry" id="het-svc-power-hold-awake">
-<span id="index-18"></span><span id="c.het_svc_power_hold_awake"></span><h3>het_svc_power_hold_awake<a class="headerlink" href="#het-svc-power-hold-awake" title="Link to this heading"></a></h3>
+<span id="index-21"></span><span id="c.het_svc_power_hold_awake"></span><h3>het_svc_power_hold_awake<a class="headerlink" href="#het-svc-power-hold-awake" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_power_hold_awake</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_wake_options_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
@@ -385,11 +460,11 @@
 </div>
 </section>
 </section>
-<section id="het-svc-usb-h">
-<h2>het_svc_usb.h<a class="headerlink" href="#het-svc-usb-h" title="Link to this heading"></a></h2>
-<p>The low-level reader is a placeholder. Add board detection before testing plug and unplug events.</p>
+<section id="usb-discovery-het-svc-usb-h">
+<span id="het-svc-usb-h"></span><span id="svc-usb"></span><h2>USB discovery (het_svc_usb.h)<a class="headerlink" href="#usb-discovery-het-svc-usb-h" title="Link to this heading"></a></h2>
+<p>Provide board-level USB state detection. The X1 request dispatcher only handles input and sensor observations. Check how the USB adapter stops and reclaims watches before use.</p>
 <section class="api-entry" id="het-svc-usb-observe">
-<span id="index-19"></span><span id="c.het_svc_usb_observe"></span><h3>het_svc_usb_observe<a class="headerlink" href="#het-svc-usb-observe" title="Link to this heading"></a></h3>
+<span id="index-22"></span><span id="c.het_svc_usb_observe"></span><h3>het_svc_usb_observe<a class="headerlink" href="#het-svc-usb-observe" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_usb_observe</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_usb_watch_t</span><span class="w"> </span><span class="o">*</span><span class="n">watch</span><span class="p">,</span>
@@ -399,64 +474,290 @@
 </div>
 </section>
 </section>
-<section id="additional-service-declarations">
-<h2>Additional service declarations<a class="headerlink" href="#additional-service-declarations" title="Link to this heading"></a></h2>
-<p>Use this directory to locate additional shared declarations when porting. These entry points are unverified on X1. A vendor driver may still need a service adapter.</p>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 24.0%" />
-<col style="width: 32.0%" />
-<col style="width: 44.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Capability</p></th>
-<th class="head"><p>Header</p></th>
-<th class="head"><p>Example declaration</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Remote media</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_media.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_remote_media_control</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Audio</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_audio.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_audio_play</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Camera</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_camera.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_camera_capture_into</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Update</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_update.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_update_start</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Bluetooth</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_bt.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_bt_discover</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>BLE channel</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_ble.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_ble_channel_open</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Networking</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_network.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_wifi_scan</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Voice</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_voice.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_voice_set_enabled</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Inference</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_inference.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_inference_run</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>HTTP</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_http.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_http_request</span></code></p></td>
-</tr>
-</tbody>
-</table>
+<section id="remote-media-het-svc-media-h">
+<span id="het-svc-media-h"></span><span id="svc-media"></span><h2>Remote media (het_svc_media.h)<a class="headerlink" href="#remote-media-het-svc-media-h" title="Link to this heading"></a></h2>
+<p><strong>Declaration only</strong>　No definition was found in the current X1 service sources.</p>
+<section class="api-entry" id="het-svc-remote-media-control">
+<span id="index-23"></span><span id="c.het_svc_remote_media_control"></span><h3>het_svc_remote_media_control<a class="headerlink" href="#het-svc-remote-media-control" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_remote_media_control</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_remote_command_t</span><span class="w"> </span><span class="o">*</span><span class="n">command</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-remote-media-get-snapshot">
+<span id="index-24"></span><span id="c.het_svc_remote_media_get_snapshot"></span><h3>het_svc_remote_media_get_snapshot<a class="headerlink" href="#het-svc-remote-media-get-snapshot" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_remote_media_get_snapshot</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_peer_t</span><span class="w"> </span><span class="o">*</span><span class="n">peer</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_remote_snapshot_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_snapshot</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="local-audio-het-svc-audio-h">
+<span id="het-svc-audio-h"></span><span id="svc-audio"></span><h2>Local audio (het_svc_audio.h)<a class="headerlink" href="#local-audio-het-svc-audio-h" title="Link to this heading"></a></h2>
+<p><strong>Declaration only</strong>　No definition was found in the current X1 service sources.</p>
+<section class="api-entry" id="het-svc-audio-play">
+<span id="index-25"></span><span id="c.het_svc_audio_play"></span><h3>het_svc_audio_play<a class="headerlink" href="#het-svc-audio-play" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_audio_play</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_resource_t</span><span class="w"> </span><span class="o">*</span><span class="n">resource</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_play_options_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-audio-record">
+<span id="index-26"></span><span id="c.het_svc_audio_record"></span><h3>het_svc_audio_record<a class="headerlink" href="#het-svc-audio-record" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_audio_record</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_record_options_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-audio-record-finish">
+<span id="index-27"></span><span id="c.het_svc_audio_record_finish"></span><h3>het_svc_audio_record_finish<a class="headerlink" href="#het-svc-audio-record-finish" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_audio_record_finish</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">recording</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-audio-set-output">
+<span id="index-28"></span><span id="c.het_svc_audio_set_output"></span><h3>het_svc_audio_set_output<a class="headerlink" href="#het-svc-audio-set-output" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_audio_set_output</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_audio_output_t</span><span class="w"> </span><span class="o">*</span><span class="n">output</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-audio-set-paused">
+<span id="index-29"></span><span id="c.het_svc_audio_set_paused"></span><h3>het_svc_audio_set_paused<a class="headerlink" href="#het-svc-audio-set-paused" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_audio_set_paused</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">playback</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">paused</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="camera-het-svc-camera-h">
+<span id="het-svc-camera-h"></span><span id="svc-camera"></span><h2>Camera (het_svc_camera.h)<a class="headerlink" href="#camera-het-svc-camera-h" title="Link to this heading"></a></h2>
+<p><strong>Declaration only</strong>　No definition was found in the current X1 service sources.</p>
+<section class="api-entry" id="het-svc-camera-capture-into">
+<span id="index-30"></span><span id="c.het_svc_camera_capture_into"></span><h3>het_svc_camera_capture_into<a class="headerlink" href="#het-svc-camera-capture-into" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_camera_capture_into</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_capture_options_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_image_buffer_t</span><span class="w"> </span><span class="o">*</span><span class="n">image</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-camera-preview">
+<span id="index-31"></span><span id="c.het_svc_camera_preview"></span><h3>het_svc_camera_preview<a class="headerlink" href="#het-svc-camera-preview" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_camera_preview</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_preview_options_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_frame_sink_t</span><span class="w"> </span><span class="o">*</span><span class="n">sink</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="updates-het-svc-update-h">
+<span id="het-svc-update-h"></span><span id="svc-update"></span><h2>Updates (het_svc_update.h)<a class="headerlink" href="#updates-het-svc-update-h" title="Link to this heading"></a></h2>
+<p><strong>Declaration only</strong>　No definition was found in the current X1 service sources.</p>
+<section class="api-entry" id="het-svc-update-start">
+<span id="index-32"></span><span id="c.het_svc_update_start"></span><h3>het_svc_update_start<a class="headerlink" href="#het-svc-update-start" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_update_start</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_update_plan_t</span><span class="w"> </span><span class="o">*</span><span class="n">plan</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-update-get-task">
+<span id="index-33"></span><span id="c.het_svc_update_get_task"></span><h3>het_svc_update_get_task<a class="headerlink" href="#het-svc-update-get-task" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_update_get_task</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">task_key</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_update_task_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_task</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="bluetooth-het-svc-bt-h">
+<span id="het-svc-bt-h"></span><span id="svc-bt"></span><h2>Bluetooth (het_svc_bt.h)<a class="headerlink" href="#bluetooth-het-svc-bt-h" title="Link to this heading"></a></h2>
+<p><strong>Declaration only</strong>　No definition was found in the current X1 service sources.</p>
+<section class="api-entry" id="het-svc-bt-discover">
+<span id="index-34"></span><span id="c.het_svc_bt_discover"></span><h3>het_svc_bt_discover<a class="headerlink" href="#het-svc-bt-discover" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_bt_discover</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_bt_discovery_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-bt-connect">
+<span id="index-35"></span><span id="c.het_svc_bt_connect"></span><h3>het_svc_bt_connect<a class="headerlink" href="#het-svc-bt-connect" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_bt_connect</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_bt_connect_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-bt-disconnect">
+<span id="index-36"></span><span id="c.het_svc_bt_disconnect"></span><h3>het_svc_bt_disconnect<a class="headerlink" href="#het-svc-bt-disconnect" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_bt_disconnect</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_peer_t</span><span class="w"> </span><span class="o">*</span><span class="n">peer</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-bt-pairing-reply">
+<span id="index-37"></span><span id="c.het_svc_bt_pairing_reply"></span><h3>het_svc_bt_pairing_reply<a class="headerlink" href="#het-svc-bt-pairing-reply" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_bt_pairing_reply</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_bt_pairing_reply_t</span><span class="w"> </span><span class="o">*</span><span class="n">reply</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ble-channels-het-svc-ble-h">
+<span id="het-svc-ble-h"></span><span id="svc-ble"></span><h2>BLE channels (het_svc_ble.h)<a class="headerlink" href="#ble-channels-het-svc-ble-h" title="Link to this heading"></a></h2>
+<p><strong>Declaration only</strong>　No definition was found in the current X1 service sources.</p>
+<section class="api-entry" id="het-svc-ble-channel-open">
+<span id="index-38"></span><span id="c.het_svc_ble_channel_open"></span><h3>het_svc_ble_channel_open<a class="headerlink" href="#het-svc-ble-channel-open" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_ble_channel_open</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_ble_channel_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_channel</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-ble-channel-send">
+<span id="index-39"></span><span id="c.het_svc_ble_channel_send"></span><h3>het_svc_ble_channel_send<a class="headerlink" href="#het-svc-ble-channel-send" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_ble_channel_send</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">channel</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="networks-and-wi-fi-het-svc-network-h">
+<span id="het-svc-network-h"></span><span id="svc-network"></span><h2>Networks and Wi-Fi (het_svc_network.h)<a class="headerlink" href="#networks-and-wi-fi-het-svc-network-h" title="Link to this heading"></a></h2>
+<p><strong>Declaration only</strong>　No definition was found in the current X1 service sources.</p>
+<section class="api-entry" id="het-svc-wifi-scan">
+<span id="index-40"></span><span id="c.het_svc_wifi_scan"></span><h3>het_svc_wifi_scan<a class="headerlink" href="#het-svc-wifi-scan" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_wifi_scan</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_wifi_scan_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-network-connect">
+<span id="index-41"></span><span id="c.het_svc_network_connect"></span><h3>het_svc_network_connect<a class="headerlink" href="#het-svc-network-connect" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_network_connect</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_network_connect_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-network-disconnect">
+<span id="index-42"></span><span id="c.het_svc_network_disconnect"></span><h3>het_svc_network_disconnect<a class="headerlink" href="#het-svc-network-disconnect" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_network_disconnect</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-network-get-snapshot">
+<span id="index-43"></span><span id="c.het_svc_network_get_snapshot"></span><h3>het_svc_network_get_snapshot<a class="headerlink" href="#het-svc-network-get-snapshot" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_network_get_snapshot</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_network_snapshot_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_snapshot</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="voice-het-svc-voice-h">
+<span id="het-svc-voice-h"></span><span id="svc-voice"></span><h2>Voice (het_svc_voice.h)<a class="headerlink" href="#voice-het-svc-voice-h" title="Link to this heading"></a></h2>
+<p><strong>Declaration only</strong>　No definition was found in the current X1 service sources.</p>
+<section class="api-entry" id="het-svc-voice-set-enabled">
+<span id="index-44"></span><span id="c.het_svc_voice_set_enabled"></span><h3>het_svc_voice_set_enabled<a class="headerlink" href="#het-svc-voice-set-enabled" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_voice_set_enabled</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-voice-listen">
+<span id="index-45"></span><span id="c.het_svc_voice_listen"></span><h3>het_svc_voice_listen<a class="headerlink" href="#het-svc-voice-listen" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_voice_listen</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_voice_listen_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section class="api-entry" id="het-svc-voice-speak">
+<span id="index-46"></span><span id="c.het_svc_voice_speak"></span><h3>het_svc_voice_speak<a class="headerlink" href="#het-svc-voice-speak" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_voice_speak</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">text_utf8</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="inference-het-svc-inference-h">
+<span id="het-svc-inference-h"></span><span id="svc-inference"></span><h2>Inference (het_svc_inference.h)<a class="headerlink" href="#inference-het-svc-inference-h" title="Link to this heading"></a></h2>
+<p><strong>Declaration only</strong>　No definition was found in the current X1 service sources.</p>
+<section class="api-entry" id="het-svc-inference-run">
+<span id="index-47"></span><span id="c.het_svc_inference_run"></span><h3>het_svc_inference_run<a class="headerlink" href="#het-svc-inference-run" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_inference_run</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_infer_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">input</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="http-requests-het-svc-http-h">
+<span id="het-svc-http-h"></span><span id="svc-http"></span><h2>HTTP requests (het_svc_http.h)<a class="headerlink" href="#http-requests-het-svc-http-h" title="Link to this heading"></a></h2>
+<p><strong>Declaration only</strong>　No definition was found in the current X1 service sources.</p>
+<section class="api-entry" id="het-svc-http-request">
+<span id="index-48"></span><span id="c.het_svc_http_request"></span><h3>het_svc_http_request<a class="headerlink" href="#het-svc-http-request" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_http_request</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_http_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">request</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
 </section>
 </section>
 
@@ -464,8 +765,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="ui.html" class="btn btn-neutral float-left" title="UI API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../examples/index.html" class="btn btn-neutral float-right" title="Examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="osal/cond.html" class="btn btn-neutral float-left" title="Condition variables (het_os_cond.h)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ui.html" class="btn btn-neutral float-right" title="UI API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

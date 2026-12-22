@@ -106,3 +106,68 @@ het_lcd_te_isr
 .. code-block:: c
 
    void het_lcd_te_isr(void);
+
+.. index:: single: het_frame_count_get
+
+.. rst-class:: api-entry
+
+het_frame_count_get
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   uint32_t het_frame_count_get(void);
+
+Returns the cumulative TE refresh count since boot. Subtract two readings to count frames in a sampling interval. Check the linked library as the X1 HAL sources do not define this function.
+
+Panel transfers and frame boundaries
+------------------------------------
+
+These helpers are for panel drivers. Bracket each frame with ``het_lcd_frame_start`` and ``het_lcd_frame_end``. Supply the buffer, width and height for block transfers. The header defines the ``static inline`` wrappers.
+
+.. index:: single: het_tft_get_cb
+.. index:: single: het_tft_send_byte
+.. index:: single: het_tft_send
+.. index:: single: het_lcd_frame_start
+.. index:: single: het_lcd_frame_end
+.. index:: single: het_tft_write_data_start
+.. index:: single: het_tft_write_cmd
+.. index:: single: het_tft_write_cmd_type
+.. index:: single: het_tft_write_data
+.. index:: single: het_tft_write_end
+.. index:: single: het_tft_cs_out
+.. index:: single: het_tft_dc_out
+
+.. code-block:: c
+
+   tft_cb_t *het_tft_get_cb(void);
+   static inline void het_tft_send_byte(u8 val);
+   static inline void het_tft_send(void *buf, uint wid, uint hei);
+   static inline void het_lcd_frame_start(void);
+   static inline void het_lcd_frame_end(void);
+   void het_tft_write_data_start(void);
+   void het_tft_write_cmd(u8 cmd);
+   void het_tft_write_cmd_type(u8 cmd, tft_cmd_type type);
+   void het_tft_write_data(u8 data);
+   void het_tft_write_end(void);
+   void het_tft_cs_out(bool is_high);
+   void het_tft_dc_out(bool is_high);
+
+External library hooks
+----------------------
+
+The external library provides SPI transfers and calls the frame hooks supplied by the driver. Applications normally use the higher-level controls.
+
+.. index:: single: tft_spi_sendbyte
+.. index:: single: tft_spi_send
+.. index:: single: tft_spi_getbyte
+.. index:: single: tft_frame_start
+.. index:: single: tft_frame_end
+
+.. code-block:: c
+
+   extern void tft_spi_sendbyte(u8 val);
+   extern void tft_spi_send(void *buf, uint wid, uint hei);
+   extern u32 tft_spi_getbyte(void);
+   void tft_frame_start(void);
+   void tft_frame_end(void);

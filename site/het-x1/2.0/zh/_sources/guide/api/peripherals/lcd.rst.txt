@@ -65,7 +65,8 @@ het_lcd_set_brightness
 
 设置 LCD 亮度
 
-* ``brightness`` 亮度值
+* ``brightness`` 传给面板驱动的亮度值。
+* **返回值** 成功时返回 ``HET_OK``。未注册面板驱动或亮度回调时返回 ``HET_ERR_LCD_INVALID_PARAM``。
 
 .. index:: single: het_lcd_set_temode
 
@@ -93,7 +94,7 @@ het_lcd_bglight_en
 
    void het_lcd_bglight_en(void);
 
-开启背光电源门控
+开启背光电源门控。使用 PWM 控制背光时此函数不生效。
 
 .. index:: single: het_lcd_set_baud
 
@@ -136,3 +137,68 @@ het_lcd_te_isr
    void het_lcd_te_isr(void);
 
 LCD TE 中断服务函数
+
+.. index:: single: het_frame_count_get
+
+.. rst-class:: api-entry
+
+het_frame_count_get
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   uint32_t het_frame_count_get(void);
+
+返回开机以来的 TE 刷新累计次数。两次读数之差可用于计算采样期间的刷新帧数。当前 X1 的 HAL 源码中未找到此函数的定义，使用前请检查链接库。
+
+面板传输与帧边界
+----------------
+
+以下为面板驱动使用的低层辅助函数。``het_lcd_frame_start`` 和 ``het_lcd_frame_end`` 标记帧边界。发送像素块时传入缓冲区、宽度和高度。带 ``static inline`` 的函数由头文件直接定义。
+
+.. index:: single: het_tft_get_cb
+.. index:: single: het_tft_send_byte
+.. index:: single: het_tft_send
+.. index:: single: het_lcd_frame_start
+.. index:: single: het_lcd_frame_end
+.. index:: single: het_tft_write_data_start
+.. index:: single: het_tft_write_cmd
+.. index:: single: het_tft_write_cmd_type
+.. index:: single: het_tft_write_data
+.. index:: single: het_tft_write_end
+.. index:: single: het_tft_cs_out
+.. index:: single: het_tft_dc_out
+
+.. code-block:: c
+
+   tft_cb_t *het_tft_get_cb(void);
+   static inline void het_tft_send_byte(u8 val);
+   static inline void het_tft_send(void *buf, uint wid, uint hei);
+   static inline void het_lcd_frame_start(void);
+   static inline void het_lcd_frame_end(void);
+   void het_tft_write_data_start(void);
+   void het_tft_write_cmd(u8 cmd);
+   void het_tft_write_cmd_type(u8 cmd, tft_cmd_type type);
+   void het_tft_write_data(u8 data);
+   void het_tft_write_end(void);
+   void het_tft_cs_out(bool is_high);
+   void het_tft_dc_out(bool is_high);
+
+外部库与驱动对接
+----------------
+
+外部库提供 SPI 传输函数，并调用驱动的帧开始和结束函数。应用层通常无需直接调用。
+
+.. index:: single: tft_spi_sendbyte
+.. index:: single: tft_spi_send
+.. index:: single: tft_spi_getbyte
+.. index:: single: tft_frame_start
+.. index:: single: tft_frame_end
+
+.. code-block:: c
+
+   extern void tft_spi_sendbyte(u8 val);
+   extern void tft_spi_send(void *buf, uint wid, uint hei);
+   extern u32 tft_spi_getbyte(void);
+   void tft_frame_start(void);
+   void tft_frame_end(void);

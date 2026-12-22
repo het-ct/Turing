@@ -1,0 +1,81 @@
+Mutexes (het_os_mutex.h)
+========================
+
+``sdk/include/osal_api/het_os_mutex.h``
+
+Unlock from the owning thread. For recursive use, select ``HET_OS_MUTEX_RECURSIVE`` with ``het_os_mutex_create_ex`` and match every lock with an unlock. X1 requires ``HET_OS_MUTEX_PRIO_INHERIT`` in the extended configuration.
+
+Function reference
+------------------
+
+.. index:: single: het_os_mutex_create
+
+.. rst-class:: api-entry
+
+het_os_mutex_create
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_mutex_create(het_os_mutex_t *out_mutex);
+
+.. index:: single: het_os_mutex_lock
+
+.. rst-class:: api-entry
+
+het_os_mutex_lock
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_mutex_lock(het_os_mutex_t mutex, uint32_t timeout_ms);
+
+.. index:: single: het_os_mutex_unlock
+
+.. rst-class:: api-entry
+
+het_os_mutex_unlock
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_mutex_unlock(het_os_mutex_t mutex);
+
+.. index:: single: het_os_mutex_destroy
+
+.. rst-class:: api-entry
+
+het_os_mutex_destroy
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_mutex_destroy(het_os_mutex_t *mutex);
+
+.. index:: single: het_os_mutex_init
+
+.. rst-class:: api-entry
+
+het_os_mutex_init
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_mutex_init(
+       het_os_mutex_storage_t *storage,
+       het_os_mutex_t *out_mutex);
+
+**Unavailable on X1**　Valid arguments return ``HET_ERR_COMMON_NOT_SUPPORTED``.
+
+.. index:: single: het_os_mutex_create_ex
+
+.. rst-class:: api-entry
+
+het_os_mutex_create_ex
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_mutex_create_ex(
+       const het_os_mutex_config_t *config,
+       het_os_mutex_t *out_mutex);

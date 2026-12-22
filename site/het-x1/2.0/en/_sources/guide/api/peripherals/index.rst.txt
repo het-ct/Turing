@@ -1,5 +1,5 @@
-Peripheral HAL
-==============
+HAL API
+========
 
 The shared HAL scope covers **ADC, UART, IIC, SPI, GPIO and PWM**. This guide documents DAC, LCD, QDEC and timers as X1 extensions. Check configuration structures, board instances, timeouts and return values on each platform.
 
@@ -8,7 +8,7 @@ Each page lists the declarations in ``sdk/include/hal_api/`` and X1-specific con
 See :doc:`../../developer-guide/hal` for migration and :doc:`../../developer-guide/board-config` for wiring.
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
 
    adc
    dac

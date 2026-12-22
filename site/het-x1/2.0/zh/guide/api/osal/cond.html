@@ -1,0 +1,227 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>条件变量 (het_os_cond.h) &mdash; Turing SDK开发手册 2.0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e891653f" />
+
+
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8ba3eb92"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/translations.js?v=beaddf03"></script>
+      <script src="../../../_static/language-switch.js?v=a682b188"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="Service API" href="../services.html" />
+    <link rel="prev" title="文件与目录 (het_os_file.h)" href="file.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+          <a href="../../../index.html" class="icon icon-home">
+            Turing SDK开发手册
+              <img src="../../../_static/het_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div class="sdk-doc-selectors"><label class="sdk-chip-switch sdk-navigation-select"><span class="fa fa-cube" aria-hidden="true"></span><span class="sr-only">选择芯片</span><select aria-label="选择芯片"><option value="../../../../../../het-x1/2.0/zh/guide/api/osal/cond.html" selected>HET-X1</option></select></label><label class="sdk-version-switch sdk-navigation-select"><span class="fa fa-code-fork" aria-hidden="true"></span><span class="sr-only">选择版本</span><select aria-label="选择版本"><option value="../../../../../2.0/zh/guide/api/osal/cond.html" selected>v2.0</option><option value="../../../../../1.0/zh/guide/developer-guide/os.html">v1.0</option></select></label></div><div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">文档目录</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../quick-start/index.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">开始使用</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">开发者指南</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">API接口</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">OSAL API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="thread.html">线程与调度 (het_os_thread.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="time.html">时间与时钟 (het_os_time.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mutex.html">互斥锁 (het_os_mutex.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sem.html">信号量 (het_os_sem.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="queue.html">消息队列 (het_os_queue.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timer.html">软件定时器 (het_os_timer.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory.html">堆内存 (het_os_memory.h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file.html">文件与目录 (het_os_file.h)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">条件变量 (het_os_cond.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">函数原型与参数</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">示例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../demo-projects/index.html">演示工程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../platform/index.html">硬件平台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools/index.html">工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/index.html">支持与参考</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Turing SDK开发手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">API接口</a></li>
+          <li class="breadcrumb-item"><a href="index.html">OSAL API</a></li>
+      <li class="breadcrumb-item active">条件变量 (het_os_cond.h)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../../en/guide/api/osal/cond.html">English</option><option value="../../../../zh/guide/api/osal/cond.html" selected>简体中文</option></select></label></li></ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="het-os-cond-h">
+<h1>条件变量 (het_os_cond.h)<a class="headerlink" href="#het-os-cond-h" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">sdk/include/osal_api/het_os_cond.h</span></code></p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>本页全部接口在 X1 上均返回 <code class="docutils literal notranslate"><span class="pre">HET_ERR_COMMON_NOT_SUPPORTED</span></code>。</p>
+</div>
+<p>支持此功能的平台上，等待线程应持有互斥锁并在循环中检查共享条件。唤醒后需再次检查条件。</p>
+<section id="id1">
+<h2>函数原型与参数<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section class="api-entry" id="het-os-cond-create">
+<span id="index-0"></span><span id="c.het_os_cond_create"></span><h3>het_os_cond_create<a class="headerlink" href="#het-os-cond-create" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_cond_create</span><span class="p">(</span><span class="n">het_os_cond_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_cond</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>创建条件变量</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">out_cond</span></code> （输出）非空输出地址，成功得到拥有条件变量句柄，失败置空。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。创建时钟能力不可满足时明确返回不支持。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-cond-destroy">
+<span id="index-1"></span><span id="c.het_os_cond_destroy"></span><h3>het_os_cond_destroy<a class="headerlink" href="#het-os-cond-destroy" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_cond_destroy</span><span class="p">(</span><span class="n">het_os_cond_t</span><span class="w"> </span><span class="o">*</span><span class="n">cond</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>销毁条件变量</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cond</span></code> （输入/输出）拥有条件变量句柄的地址。成功置空，失败保留。销毁前无等待者或并发使用。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。不以销毁操作取消仍在进行的条件等待。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-cond-wait">
+<span id="index-2"></span><span id="c.het_os_cond_wait"></span><h3>het_os_cond_wait<a class="headerlink" href="#het-os-cond-wait" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_cond_wait</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_os_cond_t</span><span class="w"> </span><span class="n">cond</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_mutex_t</span><span class="w"> </span><span class="n">mutex</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>等待状态变化</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cond</span></code> （输入）有效条件变量。与保护共享谓词的同一把公共普通锁配套。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mutex</span></code> （输入）调用线程已持有的普通锁。等待时原子释放，正常唤醒/超时返回前重新获得。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">timeout_ms</span></code> （输入）等待时间，单位 ms，0 立即尝试，1..INT32_MAX 有限等待，UINT32_MAX 永久等待，其余值非法。0 立即返回暂不可用，不释放锁。业务用 while 重查共享谓词。唤醒不保证条件已经成立。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。有限等待超时和立即不可用分开表达，虚假唤醒允许成功返回。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-cond-signal">
+<span id="index-3"></span><span id="c.het_os_cond_signal"></span><h3>het_os_cond_signal<a class="headerlink" href="#het-os-cond-signal" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_cond_signal</span><span class="p">(</span><span class="n">het_os_cond_t</span><span class="w"> </span><span class="n">cond</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>唤醒一个等待者</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cond</span></code> （输入）有效条件变量。通知一个等待者，无等待者时不累计通知。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。与共享谓词的锁保护协议配套，不等同信号量 post。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-cond-broadcast">
+<span id="index-4"></span><span id="c.het_os_cond_broadcast"></span><h3>het_os_cond_broadcast<a class="headerlink" href="#het-os-cond-broadcast" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_cond_broadcast</span><span class="p">(</span><span class="n">het_os_cond_t</span><span class="w"> </span><span class="n">cond</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>唤醒全部等待者</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cond</span></code> （输入）有效条件变量。通知全部当前等待者，醒来仍需竞争锁和检查谓词。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。不表示全部等待者已经运行或完成。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-os-cond-create-ex">
+<span id="index-5"></span><span id="c.het_os_cond_create_ex"></span><h3>het_os_cond_create_ex<a class="headerlink" href="#het-os-cond-create-ex" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_os_cond_create_ex</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_os_cond_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_os_cond_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_cond</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>按指定时钟创建条件变量</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">config</span></code> （输入）非空扩展配置，选择公共单调/实时时钟策略。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_cond</span></code> （输出）成功得到拥有句柄，失败置空。配对 cond_destroy。</p></li>
+<li><p><strong>公共接口返回值</strong> 0 表示成功。失败返回统一错误码。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="file.html" class="btn btn-neutral float-left" title="文件与目录 (het_os_file.h)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../services.html" class="btn btn-neutral float-right" title="Service API" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。
+      <span class="lastupdated">最后更新于 2026-12-22.
+      </span></p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

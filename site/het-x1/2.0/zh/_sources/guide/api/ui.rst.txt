@@ -18,4 +18,23 @@ UI API
 
 公共类型位于 ``het_ui_types.h``，默认矩形字段为 ``x/y/wid/hei``。已有原生类型时，按平台约定用 ``HET_UI_PLATFORM_TYPES_HEADER`` 引入桥接定义。避免同时包含同名的私有和公共组件头。
 
-组件签名和参数见 :doc:`../widgets/index`。设计、生成和仿真见 :doc:`../tools/gui-tools`。
+以下 15 类组件共提供 240 个接口。先创建所属页面或窗体，再创建组件。对象池、页面和外部文本缓冲区需要在组件使用期间保持有效。UI 设计和仿真见 :doc:`../tools/gui-tools`。
+
+.. toctree::
+   :maxdepth: 1
+
+   ../widgets/arc
+   ../widgets/bar
+   ../widgets/button
+   ../widgets/checkbox
+   ../widgets/dropdown
+   ../widgets/flex
+   ../widgets/grid
+   ../widgets/image
+   ../widgets/keyboard
+   ../widgets/label
+   ../widgets/led
+   ../widgets/roller
+   ../widgets/slider
+   ../widgets/switch
+   ../widgets/textarea

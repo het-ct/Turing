@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>统一服务 API &mdash; Turing SDK开发手册 2.0</title>
+  <title>Service API &mdash; Turing SDK开发手册 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e891653f" />
@@ -22,8 +22,8 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="示例" href="../examples/index.html" />
-    <link rel="prev" title="UI API" href="ui.html" />
+    <link rel="next" title="UI API" href="ui.html" />
+    <link rel="prev" title="条件变量 (het_os_cond.h)" href="osal/cond.html" />
 </head>
 
 <body class="wy-body-for-nav">
@@ -52,74 +52,130 @@
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">API接口</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">片内外设 HAL</a></li>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html">中间件 API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ui.html">UI API</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">统一服务 API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="osal/index.html">OSAL API</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Service API</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#id1">选择调用方式</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id2">读取显示亮度</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#id3">观察请求与释放</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#x1">X1 接口范围</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-display-h">het_svc_display.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-runtime-h">运行时与请求 (het_svc_runtime.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-runtime-init">het_svc_runtime_init</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-get-info">het_svc_get_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-get">het_svc_request_get</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-cancel">het_svc_request_cancel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-release">het_svc_request_release</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-runtime-deinit">het_svc_runtime_deinit</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-display-h">显示与亮度 (het_svc_display.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-display-set-brightness">het_svc_display_set_brightness</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-display-get-snapshot">het_svc_display_get_snapshot</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-device-h">het_svc_device.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-device-h">设备信息 (het_svc_device.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-device-get-snapshot">het_svc_device_get_snapshot</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-settings-h">het_svc_settings.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-settings-h">设置 (het_svc_settings.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-settings-get-int">het_svc_settings_get_int</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-settings-set-int">het_svc_settings_set_int</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-input-h">het_svc_input.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-input-h">输入 (het_svc_input.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-input-observe">het_svc_input_observe</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-sensor-h">het_svc_sensor.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-sensor-h">传感器 (het_svc_sensor.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-sensor-read">het_svc_sensor_read</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-sensor-observe">het_svc_sensor_observe</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-actuator-h">het_svc_actuator.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-actuator-h">执行器 (het_svc_actuator.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-actuator-apply">het_svc_actuator_apply</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-runtime-h">het_svc_runtime.h</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-get">het_svc_request_get</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-cancel">het_svc_request_cancel</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#het-svc-request-release">het_svc_request_release</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-light-h">het_svc_light.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-light-h">灯光 (het_svc_light.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-light-apply">het_svc_light_apply</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-log-h">het_svc_log.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-log-h">日志 (het_svc_log.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-log-write">het_svc_log_write</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-store-h">het_svc_store.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-store-h">对象存储 (het_svc_store.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-store-read">het_svc_store_read</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-store-write">het_svc_store_write</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-store-remove">het_svc_store_remove</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-power-h">het_svc_power.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-power-h">电源管理 (het_svc_power.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-power-request">het_svc_power_request</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-power-hold-awake">het_svc_power_hold_awake</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#het-svc-usb-h">het_svc_usb.h</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#usb-het-svc-usb-h">USB 外设发现 (het_svc_usb.h)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#het-svc-usb-observe">het_svc_usb_observe</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#id4">其他平台服务的声明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-media-h">远端媒体 (het_svc_media.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-remote-media-control">het_svc_remote_media_control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-remote-media-get-snapshot">het_svc_remote_media_get_snapshot</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-audio-h">本地音频 (het_svc_audio.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-audio-play">het_svc_audio_play</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-audio-record">het_svc_audio_record</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-audio-record-finish">het_svc_audio_record_finish</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-audio-set-output">het_svc_audio_set_output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-audio-set-paused">het_svc_audio_set_paused</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-camera-h">图像采集 (het_svc_camera.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-camera-capture-into">het_svc_camera_capture_into</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-camera-preview">het_svc_camera_preview</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-update-h">升级 (het_svc_update.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-update-start">het_svc_update_start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-update-get-task">het_svc_update_get_task</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-bt-h">蓝牙连接 (het_svc_bt.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-bt-discover">het_svc_bt_discover</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-bt-connect">het_svc_bt_connect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-bt-disconnect">het_svc_bt_disconnect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-bt-pairing-reply">het_svc_bt_pairing_reply</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#ble-het-svc-ble-h">BLE 数据通道 (het_svc_ble.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-ble-channel-open">het_svc_ble_channel_open</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-ble-channel-send">het_svc_ble_channel_send</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#wi-fi-het-svc-network-h">网络与 Wi-Fi (het_svc_network.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-wifi-scan">het_svc_wifi_scan</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-network-connect">het_svc_network_connect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-network-disconnect">het_svc_network_disconnect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-network-get-snapshot">het_svc_network_get_snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-voice-h">语音 (het_svc_voice.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-voice-set-enabled">het_svc_voice_set_enabled</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-voice-listen">het_svc_voice_listen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-voice-speak">het_svc_voice_speak</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#het-svc-inference-h">推理 (het_svc_inference.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-inference-run">het_svc_inference_run</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#http-het-svc-http-h">HTTP 请求 (het_svc_http.h)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#het-svc-http-request">het_svc_http_request</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ui.html">UI API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
@@ -144,7 +200,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">API接口</a></li>
-      <li class="breadcrumb-item active">统一服务 API</li>
+      <li class="breadcrumb-item active">Service API</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../en/guide/api/services.html">English</option><option value="../../../zh/guide/api/services.html" selected>简体中文</option></select></label></li></ul>
@@ -153,13 +209,18 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
 
-  <section id="api">
-<h1>统一服务 API<a class="headerlink" href="#api" title="Link to this heading"></a></h1>
+  <section id="service-api">
+<h1>Service API<a class="headerlink" href="#service-api" title="Link to this heading"></a></h1>
 <p>公共入口为 <code class="docutils literal notranslate"><span class="pre">sdk/include/service_api/het_api_service.h</span></code>，类型见 <code class="docutils literal notranslate"><span class="pre">het_svc_types.h</span></code>。<code class="docutils literal notranslate"><span class="pre">het_svc_target_t</span></code> 组合服务种类和产品登记的实例编号。业务层不要传入原生指针、文件描述符或管脚号。</p>
+<p>公共头声明 21 类服务的 43 个业务接口和 6 个运行时接口。当前 X1 的 <code class="docutils literal notranslate"><span class="pre">sdk/services/</span></code> 中可找到其中 20 个函数的定义，实际可用性还取决于构建配置和板级资源。标为 <strong>仅有公共声明</strong> 的接口需先确认目标库提供实现。</p>
+<ul class="simple">
+<li><p><strong>X1 源码中有实现</strong>　<a class="reference internal" href="#svc-display"><span class="std std-ref">显示与亮度</span></a> · <a class="reference internal" href="#svc-device"><span class="std std-ref">设备信息</span></a> · <a class="reference internal" href="#svc-settings"><span class="std std-ref">设置</span></a> · <a class="reference internal" href="#svc-input"><span class="std std-ref">输入</span></a> · <a class="reference internal" href="#svc-sensor"><span class="std std-ref">传感器</span></a> · <a class="reference internal" href="#svc-actuator"><span class="std std-ref">执行器</span></a> · <a class="reference internal" href="#svc-light"><span class="std std-ref">灯光</span></a> · <a class="reference internal" href="#svc-log"><span class="std std-ref">日志</span></a> · <a class="reference internal" href="#svc-store"><span class="std std-ref">对象存储</span></a> · <a class="reference internal" href="#svc-power"><span class="std std-ref">电源管理</span></a> · <a class="reference internal" href="#svc-usb"><span class="std std-ref">USB 外设发现</span></a></p></li>
+<li><p><strong>部分实现</strong>　<a class="reference internal" href="#svc-runtime"><span class="std std-ref">运行时与请求</span></a></p></li>
+<li><p><strong>仅有公共声明</strong>　<a class="reference internal" href="#svc-media"><span class="std std-ref">远端媒体</span></a> · <a class="reference internal" href="#svc-audio"><span class="std std-ref">本地音频</span></a> · <a class="reference internal" href="#svc-camera"><span class="std std-ref">图像采集</span></a> · <a class="reference internal" href="#svc-update"><span class="std std-ref">升级</span></a> · <a class="reference internal" href="#svc-bt"><span class="std std-ref">蓝牙连接</span></a> · <a class="reference internal" href="#svc-ble"><span class="std std-ref">BLE 数据通道</span></a> · <a class="reference internal" href="#svc-network"><span class="std std-ref">网络与 Wi-Fi</span></a> · <a class="reference internal" href="#svc-voice"><span class="std std-ref">语音</span></a> · <a class="reference internal" href="#svc-inference"><span class="std std-ref">推理</span></a> · <a class="reference internal" href="#svc-http"><span class="std std-ref">HTTP 请求</span></a></p></li>
+</ul>
 <section id="id1">
 <h2>选择调用方式<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>读取设置等同步操作直接检查状态和输出。异步操作受理成功后保存请求句柄，等待状态或事件。业务层按能力调用，例如选择远端播放器后请求播放，由适配器处理蓝牙协议对象。</p>
-<p>统一方案还定义了媒体、音频、图像采集、升级、蓝牙、BLE、网络、语音、推理和 HTTP 等能力。以下行为是跨平台约定，具体能否调用以目标实现为准。</p>
+<p>同步调用先检查返回状态，再读取有效字段。异步调用返回 <code class="docutils literal notranslate"><span class="pre">HET_OK</span></code> 通常只表示请求已受理。保存 <code class="docutils literal notranslate"><span class="pre">out_request</span></code> 返回的令牌，等待终态事件后再判断业务结果。</p>
 </section>
 <section id="id2">
 <h2>读取显示亮度<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -193,26 +254,98 @@
 <li><p><strong>超时</strong>　服务异步选项和传感读取的 <code class="docutils literal notranslate"><span class="pre">timeout_ms=0</span></code> 使用动作默认期限。OSAL 等待的 0 表示立即尝试。服务仅在操作明确允许时接受 <code class="docutils literal notranslate"><span class="pre">UINT32_MAX</span></code> 表示无限等待。</p></li>
 </ul>
 </section>
-<section id="x1">
-<h2>X1 接口范围<a class="headerlink" href="#x1" title="Link to this heading"></a></h2>
-<p>以下按 X1 源码列出入口。USB 检测需要板级状态读取实现，电源操作依赖板级组件，存储依赖 FlashDB。统一头中另有音频、媒体、网络、升级等声明，接入前需确认目标库提供对应符号。</p>
+<section id="het-svc-runtime-h">
+<span id="svc-runtime"></span><h2>运行时与请求 (het_svc_runtime.h)<a class="headerlink" href="#het-svc-runtime-h" title="Link to this heading"></a></h2>
+<p>X1 只实现 <code class="docutils literal notranslate"><span class="pre">het_svc_request_get</span></code>、<code class="docutils literal notranslate"><span class="pre">het_svc_request_cancel</span></code> 和 <code class="docutils literal notranslate"><span class="pre">het_svc_request_release</span></code>，分派给输入和传感器观察。其余三个入口仅有公共声明。</p>
+<section class="api-entry" id="het-svc-runtime-init">
+<span id="index-0"></span><span id="c.het_svc_runtime_init"></span><h3>het_svc_runtime_init<a class="headerlink" href="#het-svc-runtime-init" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_runtime_init</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_runtime_config_t</span><span class="w"> </span><span class="o">*</span><span class="n">config</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>仅有公共声明</strong></p>
+<p>运行时初始化</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">config</span></code> （输入）运行时配置，包含默认事件回调及 user。可为 NULL，采用 SDK 已登记默认配置。</p></li>
+<li><p><strong>返回值</strong> 0 表示运行时初始化成功。失败返回统一错误码，例如配置无效、重复初始化或资源不足。不表示网络、远端或语音已就绪。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-get-info">
+<span id="index-1"></span><span id="c.het_svc_get_info"></span><h3>het_svc_get_info<a class="headerlink" href="#het-svc-get-info" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_get_info</span><span class="p">(</span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="n">het_svc_info_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_info</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>仅有公共声明</strong></p>
+<p>查询实例与能力</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）待查询能力的逻辑实例，包含服务种类和实例编号。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_info</span></code> （输出）非空输出地址，成功写入实例可用状态、支持动作/特性、profile 版本和并发上限。失败时结果无效。</p></li>
+<li><p><strong>返回值</strong> 0 表示查询成功。失败返回统一错误码，例如参数错误或实例不存在。暂未连接与永久不支持分别表达。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-request-get">
+<span id="index-2"></span><span id="c.het_svc_request_get"></span><h3>het_svc_request_get<a class="headerlink" href="#het-svc-request-get" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_get</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">request</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_status_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_status</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>查询请求状态</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">request</span></code> （输入）当前运行时中尚未释放的有效请求令牌。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_status</span></code> （输出）非空输出地址，成功写入请求状态、阶段、完成依据、错误及进度有效性。不包含业务大缓冲。</p></li>
+<li><p><strong>返回值</strong> 0 表示快照读取成功。失败返回统一错误码，例如无效、过期或已释放令牌。请求业务失败通过 out_status 表达，不等于本次查询失败。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-request-cancel">
+<span id="index-3"></span><span id="c.het_svc_request_cancel"></span><h3>het_svc_request_cancel<a class="headerlink" href="#het-svc-request-cancel" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_cancel</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>请求取消</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">request</span></code> （输入）拟取消的活动请求或长任务令牌。取消范围只限该请求及约定的子任务。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示取消意图已受理。失败返回统一错误码，例如不支持取消、状态不允许或已过可取消阶段。不生成新请求，仍须等待原请求终态。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-request-release">
+<span id="index-4"></span><span id="c.het_svc_request_release"></span><h3>het_svc_request_release<a class="headerlink" href="#het-svc-request-release" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_release</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>释放已终结请求</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">request</span></code> （输入/输出）非空令牌地址，必须指向已终结且尚未释放的请求。成功回收后置 0，失败保留原值。</p></li>
+<li><p><strong>返回值</strong> 0 表示请求记录已释放。失败返回统一错误码，例如参数无效、请求仍活动或已释放。释放不等于停止持久服务。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-runtime-deinit">
+<span id="index-5"></span><span id="c.het_svc_runtime_deinit"></span><h3>het_svc_runtime_deinit<a class="headerlink" href="#het-svc-runtime-deinit" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_runtime_deinit</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>仅有公共声明</strong></p>
+<p>退出运行时</p>
+<ul class="simple">
+<li><p><strong>返回值</strong> 0 表示运行时退出成功，且不再访问已注册的回调 user。失败返回统一错误码。存在活动请求/资源时返回忙，禁止在回调内同步调用。</p></li>
+</ul>
+</section>
 </section>
 <section id="het-svc-display-h">
-<h2>het_svc_display.h<a class="headerlink" href="#het-svc-display-h" title="Link to this heading"></a></h2>
+<span id="svc-display"></span><h2>显示与亮度 (het_svc_display.h)<a class="headerlink" href="#het-svc-display-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-display-set-brightness">
-<span id="index-0"></span><span id="c.het_svc_display_set_brightness"></span><h3>het_svc_display_set_brightness<a class="headerlink" href="#het-svc-display-set-brightness" title="Link to this heading"></a></h3>
+<span id="index-6"></span><span id="c.het_svc_display_set_brightness"></span><h3>het_svc_display_set_brightness<a class="headerlink" href="#het-svc-display-set-brightness" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_display_set_brightness</span><span class="p">(</span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">percent</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>设置持久亮度偏好</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> 由产品/BSP 登记的显示服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">percent</span></code> 用户持久亮度偏好，范围 0～100；不表示绕过自动亮度或距离灭屏策略。</p></li>
-<li><p><strong>返回值</strong> 0 表示用户偏好已提交并持久化；失败返回项目统一错误码，例如越界或持久化失败；最终物理输出可因策略不同。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的显示服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">percent</span></code> （输入）用户持久亮度偏好，范围 0～100。不表示绕过自动亮度或距离灭屏策略。</p></li>
+<li><p><strong>返回值</strong> 0 表示用户偏好已提交并持久化。失败返回统一错误码，例如越界或持久化失败。最终物理输出可因策略不同。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-svc-display-get-snapshot">
-<span id="index-1"></span><span id="c.het_svc_display_get_snapshot"></span><h3>het_svc_display_get_snapshot<a class="headerlink" href="#het-svc-display-get-snapshot" title="Link to this heading"></a></h3>
+<span id="index-7"></span><span id="c.het_svc_display_get_snapshot"></span><h3>het_svc_display_get_snapshot<a class="headerlink" href="#het-svc-display-get-snapshot" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_display_get_snapshot</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="n">het_svc_display_snapshot_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_snapshot</span><span class="p">);</span>
@@ -220,60 +353,57 @@
 </div>
 <p>读取显示快照</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> 由产品/BSP 登记的显示服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">out_snapshot</span></code> 非空输出地址，成功写入用户偏好、策略生效状态以及有依据的实际输出字段和各自有效位。</p></li>
-<li><p><strong>返回值</strong> 0 表示显示快照读取成功；失败返回项目统一错误码；没有实际输出证据时保持该字段无效，不能填成偏好值。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的显示服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_snapshot</span></code> （输出）非空输出地址，成功写入用户偏好、策略生效状态以及有依据的实际输出字段和各自有效位。</p></li>
+<li><p><strong>返回值</strong> 0 表示显示快照读取成功。失败返回统一错误码。没有实际输出证据时保持该字段无效，不能填成偏好值。</p></li>
 </ul>
 </section>
 </section>
 <section id="het-svc-device-h">
-<h2>het_svc_device.h<a class="headerlink" href="#het-svc-device-h" title="Link to this heading"></a></h2>
-<p>按快照有效位读取每个字段。</p>
+<span id="svc-device"></span><h2>设备信息 (het_svc_device.h)<a class="headerlink" href="#het-svc-device-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-device-get-snapshot">
-<span id="index-2"></span><span id="c.het_svc_device_get_snapshot"></span><h3>het_svc_device_get_snapshot<a class="headerlink" href="#het-svc-device-get-snapshot" title="Link to this heading"></a></h3>
+<span id="index-8"></span><span id="c.het_svc_device_get_snapshot"></span><h3>het_svc_device_get_snapshot<a class="headerlink" href="#het-svc-device-get-snapshot" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_device_get_snapshot</span><span class="p">(</span><span class="n">het_svc_device_snapshot_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_snapshot</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>读取设备快照</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">out_snapshot</span></code> 非空输出地址，成功写入有界固件版本、型号/身份及可选内存/存储信息；每个可选字段带有效性。</p></li>
-<li><p><strong>返回值</strong> 0 表示设备信息快照读取成功；失败返回项目统一错误码；部分字段无依据时可无效，不要求伪造 Linux 特有信息。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_snapshot</span></code> （输出）非空输出地址，成功写入有界固件版本、型号/身份及可选内存/存储信息。每个可选字段带有效性。</p></li>
+<li><p><strong>返回值</strong> 0 表示设备信息快照读取成功。失败返回统一错误码。部分字段可能无效，请按有效位读取。</p></li>
 </ul>
 </section>
 </section>
 <section id="het-svc-settings-h">
-<h2>het_svc_settings.h<a class="headerlink" href="#het-svc-settings-h" title="Link to this heading"></a></h2>
-<p>请先核对产品登记的键及取值范围。读写整数设置时使用同一个键。</p>
+<span id="svc-settings"></span><h2>设置 (het_svc_settings.h)<a class="headerlink" href="#het-svc-settings-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-settings-get-int">
-<span id="index-3"></span><span id="c.het_svc_settings_get_int"></span><h3>het_svc_settings_get_int<a class="headerlink" href="#het-svc-settings-get-int" title="Link to this heading"></a></h3>
+<span id="index-9"></span><span id="c.het_svc_settings_get_int"></span><h3>het_svc_settings_get_int<a class="headerlink" href="#het-svc-settings-get-int" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_settings_get_int</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_value</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>读取整数</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> 非空、以 NUL 结尾的公共配置键，必须符合已登记命名空间及整数键类型。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">out_value</span></code> 非空输出地址，成功写入 int32_t 配置值；失败时无有效结果，由应用按键规范选择默认值。</p></li>
-<li><p><strong>返回值</strong> 0 表示整数读取成功；键不存在返回 NOT_FOUND，其他失败返回项目统一错误码；不存在不与值 0 混同。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> （输入）非空、以 NUL 结尾的公共配置键，必须符合已登记命名空间及整数键类型。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_value</span></code> （输出）非空输出地址，成功写入 int32_t 配置值。失败时无有效结果，由应用按键规范选择默认值。</p></li>
+<li><p><strong>返回值</strong> 0 表示整数读取成功。键不存在返回 NOT_FOUND，其他失败返回项目统一错误码。不存在不与值 0 混同。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-svc-settings-set-int">
-<span id="index-4"></span><span id="c.het_svc_settings_set_int"></span><h3>het_svc_settings_set_int<a class="headerlink" href="#het-svc-settings-set-int" title="Link to this heading"></a></h3>
+<span id="index-10"></span><span id="c.het_svc_settings_set_int"></span><h3>het_svc_settings_set_int<a class="headerlink" href="#het-svc-settings-set-int" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_settings_set_int</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>保存整数</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> 非空公共整数配置键，受键表规定的命名空间和类型约束。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">value</span></code> 待保存的 int32_t 值，须满足该键的公共范围约束。</p></li>
-<li><p><strong>返回值</strong> 0 表示单个配置键已按约定持久化；失败返回项目统一错误码；保存成功不自动表示相关硬件已应用新偏好。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> （输入）非空公共整数配置键，受键表规定的命名空间和类型约束。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">value</span></code> （输入）待保存的 int32_t 值，须满足该键的公共范围约束。</p></li>
+<li><p><strong>返回值</strong> 0 表示单个配置键已按约定持久化。失败返回统一错误码。保存成功不自动表示相关硬件已应用新偏好。</p></li>
 </ul>
 </section>
 </section>
 <section id="het-svc-input-h">
-<h2>het_svc_input.h<a class="headerlink" href="#het-svc-input-h" title="Link to this heading"></a></h2>
-<p>请求受理后保留回调上下文，直到终态回调结束。</p>
+<span id="svc-input"></span><h2>输入 (het_svc_input.h)<a class="headerlink" href="#het-svc-input-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-input-observe">
-<span id="index-5"></span><span id="c.het_svc_input_observe"></span><h3>het_svc_input_observe<a class="headerlink" href="#het-svc-input-observe" title="Link to this heading"></a></h3>
+<span id="index-11"></span><span id="c.het_svc_input_observe"></span><h3>het_svc_input_observe<a class="headerlink" href="#het-svc-input-observe" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_input_observe</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_input_watch_t</span><span class="w"> </span><span class="o">*</span><span class="n">watch</span><span class="p">,</span>
@@ -283,19 +413,18 @@
 </div>
 <p>监听按键</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> 由产品/BSP 登记的输入服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">watch</span></code> 非空监听配置，包含逻辑键过滤、类型化 on_key 回调及 user；user 保持到该监听终态回调退出。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> 本请求的回调、user 和 timeout_ms 配置；可为 NULL，采用运行时默认处理；回调 user 保持到终态回调退出。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> 非空令牌输出地址；受理成功写入非零请求，提交失败置 0；终态后由持有者释放。</p></li>
-<li><p><strong>返回值</strong> 0 仅表示输入监听已受理；失败返回项目统一错误码，例如事件类型不支持或资源不足；取消终态后不再产生该监听的数据回调。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的输入服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">watch</span></code> （输入）非空监听配置，包含逻辑键过滤、类型化 on_key 回调及 user。user 保持到该监听终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示输入监听已受理。失败返回统一错误码，例如事件类型不支持或资源不足。取消终态后不再产生该监听的数据回调。</p></li>
 </ul>
 </section>
 </section>
 <section id="het-svc-sensor-h">
-<h2>het_svc_sensor.h<a class="headerlink" href="#het-svc-sensor-h" title="Link to this heading"></a></h2>
-<p>X1 实例 0 对应 LIS2DH12。成功读数包含三轴加速度、单位 <code class="docutils literal notranslate"><span class="pre">HET_SVC_UNIT_MPS2</span></code> 和毫秒时间戳。</p>
+<span id="svc-sensor"></span><h2>传感器 (het_svc_sensor.h)<a class="headerlink" href="#het-svc-sensor-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-sensor-read">
-<span id="index-6"></span><span id="c.het_svc_sensor_read"></span><h3>het_svc_sensor_read<a class="headerlink" href="#het-svc-sensor-read" title="Link to this heading"></a></h3>
+<span id="index-12"></span><span id="c.het_svc_sensor_read"></span><h3>het_svc_sensor_read<a class="headerlink" href="#het-svc-sensor-read" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_sensor_read</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">max_age_ms</span><span class="p">,</span>
@@ -305,15 +434,15 @@
 </div>
 <p>读取有效测量</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> 由产品/BSP 登记的传感服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">max_age_ms</span></code> 允许的测量最大年龄，单位 ms；缓存不满足新鲜度时等待有界新采样。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">out_measurement</span></code> 非空输出地址，成功写入测量类型、值/轴数、标准单位、有效性和采样时间；失败时结果无效。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">timeout_ms</span></code> 等待新测量的预算，单位 ms；0 使用动作默认值，无限等待仅在实例明确允许时使用 UINT32_MAX。</p></li>
-<li><p><strong>返回值</strong> 0 表示取得满足新鲜度且有效的测量；失败返回项目统一错误码，例如超时、未就绪或测量类型不支持；不能用无效缓存冒充成功。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的传感服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_age_ms</span></code> （输入）允许的测量最大年龄，单位 ms。缓存不满足新鲜度时等待有界新采样。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_measurement</span></code> （输出）非空输出地址，成功写入测量类型、值/轴数、标准单位、有效性和采样时间。失败时结果无效。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">timeout_ms</span></code> （输入）等待新测量的预算，单位 ms。0 使用动作默认值，无限等待仅在实例明确允许时使用 UINT32_MAX。</p></li>
+<li><p><strong>返回值</strong> 0 表示取得满足新鲜度且有效的测量。失败返回统一错误码，例如超时、未就绪或测量类型不支持。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-svc-sensor-observe">
-<span id="index-7"></span><span id="c.het_svc_sensor_observe"></span><h3>het_svc_sensor_observe<a class="headerlink" href="#het-svc-sensor-observe" title="Link to this heading"></a></h3>
+<span id="index-13"></span><span id="c.het_svc_sensor_observe"></span><h3>het_svc_sensor_observe<a class="headerlink" href="#het-svc-sensor-observe" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_sensor_observe</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_sensor_watch_t</span><span class="w"> </span><span class="o">*</span><span class="n">watch</span><span class="p">,</span>
@@ -323,19 +452,19 @@
 </div>
 <p>周期观察</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> 由产品/BSP 登记的传感服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">watch</span></code> 非空采样配置，包含周期 ms、批延迟及类型化采样回调和 user；user 保持到观察任务终态回调退出。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> 本请求的回调、user 和 timeout_ms 配置；可为 NULL，采用运行时默认处理；回调 user 保持到终态回调退出。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> 非空令牌输出地址；受理成功写入非零请求，提交失败置 0；终态后由持有者释放。</p></li>
-<li><p><strong>返回值</strong> 0 仅表示采样观察已受理；失败返回项目统一错误码；实际周期及丢样情况应反馈，终态后不再调用该采样回调。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的传感服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">watch</span></code> （输入）非空采样配置，包含周期 ms、批延迟及类型化采样回调和 user。user 保持到观察任务终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示采样观察已受理。失败返回统一错误码。实际周期及丢样情况应反馈，终态后不再调用该采样回调。</p></li>
 </ul>
 </section>
 </section>
 <section id="het-svc-actuator-h">
-<h2>het_svc_actuator.h<a class="headerlink" href="#het-svc-actuator-h" title="Link to this heading"></a></h2>
-<p>在专用测试板上核对负载、供电和安全状态后再执行动作。</p>
+<span id="svc-actuator"></span><h2>执行器 (het_svc_actuator.h)<a class="headerlink" href="#het-svc-actuator-h" title="Link to this heading"></a></h2>
+<p>先确认负载、供电和停止动作，再在测试板上验证输出。</p>
 <section class="api-entry" id="het-svc-actuator-apply">
-<span id="index-8"></span><span id="c.het_svc_actuator_apply"></span><h3>het_svc_actuator_apply<a class="headerlink" href="#het-svc-actuator-apply" title="Link to this heading"></a></h3>
+<span id="index-14"></span><span id="c.het_svc_actuator_apply"></span><h3>het_svc_actuator_apply<a class="headerlink" href="#het-svc-actuator-apply" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_actuator_apply</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_actuator_target_t</span><span class="w"> </span><span class="o">*</span><span class="n">goal</span><span class="p">);</span>
@@ -343,56 +472,16 @@
 </div>
 <p>应用输出目标</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> 由产品/BSP 登记的执行器服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">goal</span></code> 非空开环输出目标，包含 RUN/STOP、方向和 duty_permille（0～1000）；单位不是 RPM 或位置角度。</p></li>
-<li><p><strong>返回值</strong> 0 表示目标已按该实例的同步输出合同应用；失败返回项目统一错误码；STOP/0 输出未经验证的后端不得开放该能力，也不伪造实测反馈。</p></li>
-</ul>
-</section>
-</section>
-<section id="het-svc-runtime-h">
-<h2>het_svc_runtime.h<a class="headerlink" href="#het-svc-runtime-h" title="Link to this heading"></a></h2>
-<p>查询成功只表示拿到了状态。取消成功后仍应等待终态。</p>
-<section class="api-entry" id="het-svc-request-get">
-<span id="index-9"></span><span id="c.het_svc_request_get"></span><h3>het_svc_request_get<a class="headerlink" href="#het-svc-request-get" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_get</span><span class="p">(</span>
-<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">request</span><span class="p">,</span>
-<span class="w">    </span><span class="n">het_svc_request_status_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_status</span><span class="p">);</span>
-</pre></div>
-</div>
-<p>查询请求状态</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">request</span></code> 当前运行时中尚未释放的有效请求令牌。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">out_status</span></code> 非空输出地址，成功写入请求状态、阶段、完成依据、错误及进度有效性；不包含业务大缓冲。</p></li>
-<li><p><strong>返回值</strong> 0 表示快照读取成功；失败返回项目统一错误码，例如无效、过期或已释放令牌；请求业务失败通过 out_status 表达，不等于本次查询失败。</p></li>
-</ul>
-</section>
-<section class="api-entry" id="het-svc-request-cancel">
-<span id="index-10"></span><span id="c.het_svc_request_cancel"></span><h3>het_svc_request_cancel<a class="headerlink" href="#het-svc-request-cancel" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_cancel</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">request</span><span class="p">);</span>
-</pre></div>
-</div>
-<p>请求取消</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">request</span></code> 拟取消的活动请求或长任务令牌；取消范围只限该请求及合同约定的子任务。</p></li>
-<li><p><strong>返回值</strong> 0 仅表示取消意图已受理；失败返回项目统一错误码，例如不支持取消、状态不允许或已过可取消阶段；不生成新请求，仍须等待原请求终态。</p></li>
-</ul>
-</section>
-<section class="api-entry" id="het-svc-request-release">
-<span id="index-11"></span><span id="c.het_svc_request_release"></span><h3>het_svc_request_release<a class="headerlink" href="#het-svc-request-release" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_request_release</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">request</span><span class="p">);</span>
-</pre></div>
-</div>
-<p>释放已终结请求</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">request</span></code> 非空令牌地址，必须指向已终结且尚未释放的请求；成功回收后置 0，失败保留原值。</p></li>
-<li><p><strong>返回值</strong> 0 表示请求记录已释放；失败返回项目统一错误码，例如参数无效、请求仍活动或已释放；释放不等于停止持久服务。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的执行器服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">goal</span></code> （输入）非空开环输出目标，包含 RUN/STOP、方向和 duty_permille（0～1000）。单位不是 RPM 或位置角度。</p></li>
+<li><p><strong>返回值</strong> 0 表示目标已按该实例的同步输出约定应用。失败返回统一错误码。接入前确认停止或零输出动作有效。</p></li>
 </ul>
 </section>
 </section>
 <section id="het-svc-light-h">
-<h2>het_svc_light.h<a class="headerlink" href="#het-svc-light-h" title="Link to this heading"></a></h2>
+<span id="svc-light"></span><h2>灯光 (het_svc_light.h)<a class="headerlink" href="#het-svc-light-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-light-apply">
-<span id="index-12"></span><span id="c.het_svc_light_apply"></span><h3>het_svc_light_apply<a class="headerlink" href="#het-svc-light-apply" title="Link to this heading"></a></h3>
+<span id="index-15"></span><span id="c.het_svc_light_apply"></span><h3>het_svc_light_apply<a class="headerlink" href="#het-svc-light-apply" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_light_apply</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_light_state_t</span><span class="w"> </span><span class="o">*</span><span class="n">state</span><span class="p">);</span>
@@ -400,16 +489,16 @@
 </div>
 <p>应用灯光状态</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> 由产品/BSP 登记的灯光服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">state</span></code> 非空期望灯状态，包含有效字段掩码及所需开关、亮度 0～100、RGB/RGBW 颜色分量 0～255。</p></li>
-<li><p><strong>返回值</strong> 0 表示有效字段已按本实例的同步应用合同处理；失败返回项目统一错误码，例如范围错误、字段不支持或后端失败；不能将部分失败报告为全部应用成功。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的灯光服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">state</span></code> （输入）非空期望灯状态，包含有效字段掩码及所需开关、亮度 0～100、RGB/RGBW 颜色分量 0～255。</p></li>
+<li><p><strong>返回值</strong> 0 表示有效字段已按本实例的同步应用约定处理。失败返回统一错误码，例如范围错误、字段不支持或后端失败。不能将部分失败报告为全部应用成功。</p></li>
 </ul>
 </section>
 </section>
 <section id="het-svc-log-h">
-<h2>het_svc_log.h<a class="headerlink" href="#het-svc-log-h" title="Link to this heading"></a></h2>
+<span id="svc-log"></span><h2>日志 (het_svc_log.h)<a class="headerlink" href="#het-svc-log-h" title="Link to this heading"></a></h2>
 <section class="api-entry" id="het-svc-log-write">
-<span id="index-13"></span><span id="c.het_svc_log_write"></span><h3>het_svc_log_write<a class="headerlink" href="#het-svc-log-write" title="Link to this heading"></a></h3>
+<span id="index-16"></span><span id="c.het_svc_log_write"></span><h3>het_svc_log_write<a class="headerlink" href="#het-svc-log-write" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_log_write</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_log_level_t</span><span class="w"> </span><span class="n">level</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">tag</span><span class="p">,</span>
@@ -418,18 +507,18 @@
 </div>
 <p>记录日志</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">level</span></code> 公共日志级别，须在已定义范围内。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">tag</span></code> 非空、以 NUL 结尾的日志标签，长度受公共上限约束。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">message</span></code> 非空、合法且以 NUL 结尾的 UTF-8 消息，长度受单条日志上限约束。</p></li>
-<li><p><strong>返回值</strong> 0 表示日志已按 profile 接收入队或写入；失败返回项目统一错误码，例如参数超限或队列满；异步入队不等于已经持久化。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">level</span></code> （输入）公共日志级别，须在已定义范围内。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tag</span></code> （输入）非空、以 NUL 结尾的日志标签，长度受公共上限约束。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">message</span></code> （输入）非空、合法且以 NUL 结尾的 UTF-8 消息，长度受单条日志上限约束。</p></li>
+<li><p><strong>返回值</strong> 0 表示日志已按 profile 接收入队或写入。失败返回统一错误码，例如参数超限或队列满。异步入队不等于已经持久化。</p></li>
 </ul>
 </section>
 </section>
 <section id="het-svc-store-h">
-<h2>het_svc_store.h<a class="headerlink" href="#het-svc-store-h" title="Link to this heading"></a></h2>
-<p>确保存储后端已初始化。读取前检查容量，成功后按实际长度处理二进制数据。</p>
+<span id="svc-store"></span><h2>对象存储 (het_svc_store.h)<a class="headerlink" href="#het-svc-store-h" title="Link to this heading"></a></h2>
+<p>X1 依赖 FlashDB。按返回长度处理二进制对象，不要假定数据以 NUL 结尾。</p>
 <section class="api-entry" id="het-svc-store-read">
-<span id="index-14"></span><span id="c.het_svc_store_read"></span><h3>het_svc_store_read<a class="headerlink" href="#het-svc-store-read" title="Link to this heading"></a></h3>
+<span id="index-17"></span><span id="c.het_svc_store_read"></span><h3>het_svc_store_read<a class="headerlink" href="#het-svc-store-read" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_store_read</span><span class="p">(</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span>
 <span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">buffer</span><span class="p">,</span>
@@ -439,42 +528,43 @@
 </div>
 <p>完整读取对象</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> 非空逻辑对象键，受存储命名空间约束，不传后端绝对路径。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">buffer</span></code> 非空调用方接收缓冲，容量由 capacity 给出；返回 NO_SPACE 时数据不视为有效完整对象。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">capacity</span></code> buffer 可写容量，单位字节。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">out_length</span></code> 非空输出地址；成功写入完整对象长度，容量不足时写入所需字节数；其他失败时结果无效。</p></li>
-<li><p><strong>返回值</strong> 0 表示完整对象读取成功；容量不足返回 NO_SPACE 并填 out_length，不存在返回 NOT_FOUND；其他失败返回项目统一错误码。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> （输入）非空逻辑对象键，受存储命名空间约束，不传后端绝对路径。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">buffer</span></code> （输出）非空调用方接收缓冲，容量由 capacity 给出。返回 NO_SPACE 时数据不视为有效完整对象。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">capacity</span></code> （输入）buffer 可写容量，单位字节。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_length</span></code> （输出）非空输出地址。成功写入完整对象长度，容量不足时写入所需字节数。其他失败时结果无效。</p></li>
+<li><p><strong>返回值</strong> 0 表示完整对象读取成功。容量不足返回 NO_SPACE 并填 out_length，不存在返回 NOT_FOUND。其他失败返回项目统一错误码。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-svc-store-write">
-<span id="index-15"></span><span id="c.het_svc_store_write"></span><h3>het_svc_store_write<a class="headerlink" href="#het-svc-store-write" title="Link to this heading"></a></h3>
+<span id="index-18"></span><span id="c.het_svc_store_write"></span><h3>het_svc_store_write<a class="headerlink" href="#het-svc-store-write" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_store_write</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>保存完整对象</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> 非空逻辑对象键，须符合命名空间及对象大小规则。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">data</span></code> 非空待保存对象缓冲，在同步调用期间保持可读。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">length</span></code> 对象字节数，0 表示保存合法空对象而不是删除；不得超过实例最大对象限制。</p></li>
-<li><p><strong>返回值</strong> 0 表示完整对象已按约定写入并持久化；失败返回项目统一错误码；成功不自动承诺未经验证的掉电原子替换或多键事务。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> （输入）非空逻辑对象键，须符合命名空间及对象大小规则。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data</span></code> （输入）非空待保存对象缓冲，在同步调用期间保持可读。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">length</span></code> （输入）对象字节数，0 表示保存合法空对象而不是删除。不得超过实例最大对象限制。</p></li>
+<li><p><strong>返回值</strong> 0 表示完整对象已按约定写入并持久化。失败返回统一错误码。成功不自动承诺未经验证的掉电原子替换或多键事务。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-svc-store-remove">
-<span id="index-16"></span><span id="c.het_svc_store_remove"></span><h3>het_svc_store_remove<a class="headerlink" href="#het-svc-store-remove" title="Link to this heading"></a></h3>
+<span id="index-19"></span><span id="c.het_svc_store_remove"></span><h3>het_svc_store_remove<a class="headerlink" href="#het-svc-store-remove" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_store_remove</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>删除对象</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> 非空待删除逻辑对象键，只作用于该对象。</p></li>
-<li><p><strong>返回值</strong> 0 表示删除成功；对象不存在统一返回 NOT_FOUND，其他失败返回项目统一错误码。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> （输入）非空待删除逻辑对象键，只作用于该对象。</p></li>
+<li><p><strong>返回值</strong> 0 表示删除成功。对象不存在统一返回 NOT_FOUND，其他失败返回项目统一错误码。</p></li>
 </ul>
 </section>
 </section>
 <section id="het-svc-power-h">
-<h2>het_svc_power.h<a class="headerlink" href="#het-svc-power-h" title="Link to this heading"></a></h2>
+<span id="svc-power"></span><h2>电源管理 (het_svc_power.h)<a class="headerlink" href="#het-svc-power-h" title="Link to this heading"></a></h2>
+<p>系统动作依赖板级支持。断电或复位前先保存需要持久化的状态。</p>
 <section class="api-entry" id="het-svc-power-request">
-<span id="index-17"></span><span id="c.het_svc_power_request"></span><h3>het_svc_power_request<a class="headerlink" href="#het-svc-power-request" title="Link to this heading"></a></h3>
+<span id="index-20"></span><span id="c.het_svc_power_request"></span><h3>het_svc_power_request<a class="headerlink" href="#het-svc-power-request" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_power_request</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="n">het_svc_power_action_t</span><span class="w"> </span><span class="n">action</span><span class="p">,</span>
@@ -484,15 +574,15 @@
 </div>
 <p>请求系统电源动作</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> 由产品/BSP 登记的电源服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">action</span></code> 明确的系统电源动作 SUSPEND/REBOOT/SHUTDOWN，须由当前实例和产品策略允许。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> 本请求的回调、user 和 timeout_ms 配置；可为 NULL，采用运行时默认处理；回调 user 保持到终态回调退出。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> 非空令牌输出地址；受理成功写入非零请求，提交失败置 0；终态后由持有者释放。</p></li>
-<li><p><strong>返回值</strong> 0 仅表示系统动作请求已受理；失败返回项目统一错误码；挂起的完成点为恢复后，成功重启/关机按第 6.5 节的终态通知例外处理。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的电源服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">action</span></code> （输入）明确的系统电源动作 SUSPEND/REBOOT/SHUTDOWN，须由当前实例和产品策略允许。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示系统动作请求已受理。失败返回统一错误码。挂起的完成点为恢复后，成功重启/关机按第 6.5 节的终态通知例外处理。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-svc-power-hold-awake">
-<span id="index-18"></span><span id="c.het_svc_power_hold_awake"></span><h3>het_svc_power_hold_awake<a class="headerlink" href="#het-svc-power-hold-awake" title="Link to this heading"></a></h3>
+<span id="index-21"></span><span id="c.het_svc_power_hold_awake"></span><h3>het_svc_power_hold_awake<a class="headerlink" href="#het-svc-power-hold-awake" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_power_hold_awake</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_wake_options_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
@@ -502,19 +592,19 @@
 </div>
 <p>保持唤醒</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> 由产品/BSP 登记的电源服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">options</span></code> 非空保持唤醒配置，包含持有者标签及最长保持时长；时限和无限保持能力按 profile 明确。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> 本请求的回调、user 和 timeout_ms 配置；可为 NULL，采用运行时默认处理；回调 user 保持到终态回调退出。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> 非空令牌输出地址；受理成功写入非零请求，提交失败置 0；终态后由持有者释放。</p></li>
-<li><p><strong>返回值</strong> 0 仅表示保持唤醒任务已受理；失败返回项目统一错误码；ACQUIRED 是中间事件，期限结束或取消并释放实际锁后才终结。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的电源服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">options</span></code> （输入）非空保持唤醒配置，包含持有者标签及最长保持时长。时限和无限保持能力按 profile 明确。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示保持唤醒任务已受理。失败返回统一错误码。ACQUIRED 是中间事件，期限结束或取消并释放实际锁后才终结。</p></li>
 </ul>
 </section>
 </section>
-<section id="het-svc-usb-h">
-<h2>het_svc_usb.h<a class="headerlink" href="#het-svc-usb-h" title="Link to this heading"></a></h2>
-<p>默认底层读取为预留实现，接入板级检测后再验证插拔。</p>
+<section id="usb-het-svc-usb-h">
+<span id="svc-usb"></span><h2>USB 外设发现 (het_svc_usb.h)<a class="headerlink" href="#usb-het-svc-usb-h" title="Link to this heading"></a></h2>
+<p>需要板级 USB 状态读取实现。X1 当前的通用请求分派器只处理输入和传感器，接入 USB 前需确认观察的停止与回收路径。</p>
 <section class="api-entry" id="het-svc-usb-observe">
-<span id="index-19"></span><span id="c.het_svc_usb_observe"></span><h3>het_svc_usb_observe<a class="headerlink" href="#het-svc-usb-observe" title="Link to this heading"></a></h3>
+<span id="index-22"></span><span id="c.het_svc_usb_observe"></span><h3>het_svc_usb_observe<a class="headerlink" href="#het-svc-usb-observe" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_usb_observe</span><span class="p">(</span>
 <span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_usb_watch_t</span><span class="w"> </span><span class="o">*</span><span class="n">watch</span><span class="p">,</span>
@@ -524,72 +614,494 @@
 </div>
 <p>观察 USB 附件</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> 由产品/BSP 登记的外设发现服务逻辑实例；必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">watch</span></code> 非空 USB 附件观察配置，包含类型过滤、类型化设备回调和 user；user 保持到观察终态退出。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> 本请求的回调、user 和 timeout_ms 配置；可为 NULL，采用运行时默认处理；回调 user 保持到终态回调退出。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> 非空令牌输出地址；受理成功写入非零请求，提交失败置 0；终态后由持有者释放。</p></li>
-<li><p><strong>返回值</strong> 0 仅表示附件观察已受理；失败返回项目统一错误码；先交付当前快照，再交付带序号的变化，不包含设备打开/收发能力。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的外设发现服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">watch</span></code> （输入）非空 USB 附件观察配置，包含类型过滤、类型化设备回调和 user。user 保持到观察终态退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示附件观察已受理。失败返回统一错误码。先交付当前快照，再交付带序号的变化，不包含设备打开/收发能力。</p></li>
 </ul>
 </section>
 </section>
-<section id="id4">
-<h2>其他平台服务的声明<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>下表列出统一头文件中的其他能力，供跨平台移植时查找。当前 X1 工程未确认这些统一入口有可链接的实现。即使存在同名功能的厂商驱动，也需检查服务适配器。</p>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 24.0%" />
-<col style="width: 32.0%" />
-<col style="width: 44.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>能力</p></th>
-<th class="head"><p>头文件</p></th>
-<th class="head"><p>入口示例</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>远端媒体</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_media.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_remote_media_control</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>音频</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_audio.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_audio_play</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>图像采集</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_camera.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_camera_capture_into</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>升级</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_update.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_update_start</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>蓝牙连接</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_bt.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_bt_discover</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>BLE 通道</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_ble.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_ble_channel_open</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>网络</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_network.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_wifi_scan</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>语音</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_voice.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_voice_set_enabled</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>推理</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_inference.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_inference_run</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>HTTP</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_http.h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">het_svc_http_request</span></code></p></td>
-</tr>
-</tbody>
-</table>
+<section id="het-svc-media-h">
+<span id="svc-media"></span><h2>远端媒体 (het_svc_media.h)<a class="headerlink" href="#het-svc-media-h" title="Link to this heading"></a></h2>
+<p><strong>仅有公共声明</strong>　当前 X1 服务源码中未找到本组实现。</p>
+<section class="api-entry" id="het-svc-remote-media-control">
+<span id="index-23"></span><span id="c.het_svc_remote_media_control"></span><h3>het_svc_remote_media_control<a class="headerlink" href="#het-svc-remote-media-control" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_remote_media_control</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_remote_command_t</span><span class="w"> </span><span class="o">*</span><span class="n">command</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>播放／暂停／上一曲／下一曲</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的媒体服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">command</span></code> （输入）非空媒体命令，包含明确的远端 peer、PLAY/PAUSE/NEXT/PREVIOUS 动作及所需完成依据。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示命令已受理并生成请求。失败返回统一错误码，例如未连接、动作不支持、无法满足所需确认等级或资源忙。最终结果及证据由请求事件反馈。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-remote-media-get-snapshot">
+<span id="index-24"></span><span id="c.het_svc_remote_media_get_snapshot"></span><h3>het_svc_remote_media_get_snapshot<a class="headerlink" href="#het-svc-remote-media-get-snapshot" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_remote_media_get_snapshot</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_peer_t</span><span class="w"> </span><span class="o">*</span><span class="n">peer</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_remote_snapshot_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_snapshot</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>读取远端媒体快照</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的媒体服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">peer</span></code> （输入）非空远端设备标识。必须是该实例能够观察的目标，不能传原生指针。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_snapshot</span></code> （输出）非空输出地址，成功写入已观察的播放状态、曲目信息、有效位和观测时间。未知字段保持无效。</p></li>
+<li><p><strong>返回值</strong> 0 表示快照读取成功。失败返回统一错误码。查询不隐式配对，读取成功也不代表所有曲目信息均有效。</p></li>
+</ul>
+</section>
+</section>
+<section id="het-svc-audio-h">
+<span id="svc-audio"></span><h2>本地音频 (het_svc_audio.h)<a class="headerlink" href="#het-svc-audio-h" title="Link to this heading"></a></h2>
+<p><strong>仅有公共声明</strong>　当前 X1 服务源码中未找到本组实现。</p>
+<section class="api-entry" id="het-svc-audio-play">
+<span id="index-25"></span><span id="c.het_svc_audio_play"></span><h3>het_svc_audio_play<a class="headerlink" href="#het-svc-audio-play" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_audio_play</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_resource_t</span><span class="w"> </span><span class="o">*</span><span class="n">resource</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_play_options_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>播放一个音频资源</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的音频服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">resource</span></code> （输入）非空音频资源描述，指定逻辑资源 ID 或该实例支持的定位符。描述及定位符在受理前复制。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">options</span></code> （输入）播放用途、重复次数及资源冲突策略。可为 NULL，使用默认配置。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示播放任务已受理。失败返回统一错误码，例如资源不存在、格式不支持或输出忙。正常终态以本地输出排空为依据。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-audio-record">
+<span id="index-26"></span><span id="c.het_svc_audio_record"></span><h3>het_svc_audio_record<a class="headerlink" href="#het-svc-audio-record" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_audio_record</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_record_options_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>开始录音</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的音频服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">options</span></code> （输入）非空录音配置，包含输出目的地、采样/编码格式及最长时长或容量。目的地必须支持所选写入方式。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示录音任务已受理。失败返回统一错误码，例如输入忙、格式不支持或存储不可用。结果保存完毕后才报告成功终态。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-audio-record-finish">
+<span id="index-27"></span><span id="c.het_svc_audio_record_finish"></span><h3>het_svc_audio_record_finish<a class="headerlink" href="#het-svc-audio-record-finish" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_audio_record_finish</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">recording</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>正常结束并保存录音</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">recording</span></code> （输入）当前仍活动的录音请求令牌。不能传播放请求或已释放的请求。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示正常结束录音的控制已受理。失败返回统一错误码。文件封尾及提交结果继续通过原录音请求反馈，不新建请求。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-audio-set-output">
+<span id="index-28"></span><span id="c.het_svc_audio_set_output"></span><h3>het_svc_audio_set_output<a class="headerlink" href="#het-svc-audio-set-output" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_audio_set_output</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_audio_output_t</span><span class="w"> </span><span class="o">*</span><span class="n">output</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>设置输出状态</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的音频服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">output</span></code> （输入）非空输出状态，按有效字段设置逻辑音量 0～100 和静音状态。本方案默认仅运行期生效。</p></li>
+<li><p><strong>返回值</strong> 0 表示所请求逻辑输出状态已按同步约定提交。失败返回统一错误码，例如范围错误或功能不支持。不代表已测得实际声压。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-audio-set-paused">
+<span id="index-29"></span><span id="c.het_svc_audio_set_paused"></span><h3>het_svc_audio_set_paused<a class="headerlink" href="#het-svc-audio-set-paused" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_audio_set_paused</span><span class="p">(</span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">playback</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">paused</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>暂停／继续本地播放</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">playback</span></code> （输入）当前仍活动的本地资源播放请求令牌。不能使用 BT 远端媒体或录音请求。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">paused</span></code> （输入）true 请求暂停，false 请求继续原播放位置。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示暂停/继续控制已受理。失败返回统一错误码，例如请求失效、状态不允许或后端不支持。结果通过原播放请求事件反馈。</p></li>
+</ul>
+</section>
+</section>
+<section id="het-svc-camera-h">
+<span id="svc-camera"></span><h2>图像采集 (het_svc_camera.h)<a class="headerlink" href="#het-svc-camera-h" title="Link to this heading"></a></h2>
+<p><strong>仅有公共声明</strong>　当前 X1 服务源码中未找到本组实现。</p>
+<section class="api-entry" id="het-svc-camera-capture-into">
+<span id="index-30"></span><span id="c.het_svc_camera_capture_into"></span><h3>het_svc_camera_capture_into<a class="headerlink" href="#het-svc-camera-capture-into" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_camera_capture_into</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_capture_options_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_image_buffer_t</span><span class="w"> </span><span class="o">*</span><span class="n">image</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">timeout_ms</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>采集到调用方缓冲区</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的图像采集服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">options</span></code> （输入）输出尺寸及像素格式配置。可为 NULL，采用板级已登记默认配置。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">image</span></code> （输入/输出）非空图像缓冲描述。调用方填写 data 和 capacity，成功输出 required_bytes、used_bytes、宽高、格式、stride 和时间。容量不足时仅 required_bytes 有效且 used_bytes=0。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">timeout_ms</span></code> （输入）采集等待预算，单位 ms。0 使用本动作默认值，UINT32_MAX 仅在该实例明确允许无限等待时有效。</p></li>
+<li><p><strong>返回值</strong> 0 表示完整图像与元数据有效。容量不足返回 NO_SPACE 并填 image.required_bytes。其他失败返回项目统一错误码。函数返回前结束对调用方缓冲的写入。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-camera-preview">
+<span id="index-31"></span><span id="c.het_svc_camera_preview"></span><h3>het_svc_camera_preview<a class="headerlink" href="#het-svc-camera-preview" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_camera_preview</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_preview_options_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_frame_sink_t</span><span class="w"> </span><span class="o">*</span><span class="n">sink</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>连续预览帧</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的图像采集服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">options</span></code> （输入）非空预览配置，包含输出尺寸、像素格式和目标帧率。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sink</span></code> （输入）非空类型化帧回调及 user。描述在受理前复制，user 保持到预览终态回调退出。帧数据仅在帧回调内有效。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示连续预览任务已受理。失败返回统一错误码。READY 不代表已消费一帧，任务持续至取消、失败或约定期限结束。</p></li>
+</ul>
+</section>
+</section>
+<section id="het-svc-update-h">
+<span id="svc-update"></span><h2>升级 (het_svc_update.h)<a class="headerlink" href="#het-svc-update-h" title="Link to this heading"></a></h2>
+<p><strong>仅有公共声明</strong>　当前 X1 服务源码中未找到本组实现。</p>
+<section class="api-entry" id="het-svc-update-start">
+<span id="index-32"></span><span id="c.het_svc_update_start"></span><h3>het_svc_update_start<a class="headerlink" href="#het-svc-update-start" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_update_start</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_update_plan_t</span><span class="w"> </span><span class="o">*</span><span class="n">plan</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>启动升级流程</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的升级服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plan</span></code> （输入）非空升级计划，包含来源及对应包/接收 profile、目标组件和安装/重启策略。自动重启任务须有稳定 task_key，描述在受理前复制。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示升级任务已受理。失败返回统一错误码，例如来源不支持、重启策略无法满足或升级忙。接收就绪、下载完成、安装及启动确认按阶段分别反馈。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-update-get-task">
+<span id="index-33"></span><span id="c.het_svc_update_get_task"></span><h3>het_svc_update_get_task<a class="headerlink" href="#het-svc-update-get-task" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_update_get_task</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">task_key</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_update_task_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_task</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>读取持久升级任务</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">task_key</span></code> （输入）非空、稳定的跨重启升级任务键，不是本进程 request 令牌。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_task</span></code> （输出）非空输出地址，成功写入已持久记录的任务来源、目标版本/组件、阶段、证据与最后错误。</p></li>
+<li><p><strong>返回值</strong> 0 表示任务记录读取成功。不存在返回 NOT_FOUND，后端尚无持久任务能力时返回不支持，其他失败返回项目统一错误码。不凭安装成功推断 BOOT_CONFIRMED。</p></li>
+</ul>
+</section>
+</section>
+<section id="het-svc-bt-h">
+<span id="svc-bt"></span><h2>蓝牙连接 (het_svc_bt.h)<a class="headerlink" href="#het-svc-bt-h" title="Link to this heading"></a></h2>
+<p><strong>仅有公共声明</strong>　当前 X1 服务源码中未找到本组实现。</p>
+<section class="api-entry" id="het-svc-bt-discover">
+<span id="index-34"></span><span id="c.het_svc_bt_discover"></span><h3>het_svc_bt_discover<a class="headerlink" href="#het-svc-bt-discover" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_bt_discover</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_bt_discovery_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>发现设备</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的设备连接服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">options</span></code> （输入）非空发现配置，包含目标过滤、扫描时限和类型化设备结果回调及 user。user 保持到任务终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示发现任务已受理。失败返回统一错误码，例如主动扫描不支持或适配器忙。发现结果和结束通过相应回调反馈。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-bt-connect">
+<span id="index-35"></span><span id="c.het_svc_bt_connect"></span><h3>het_svc_bt_connect<a class="headerlink" href="#het-svc-bt-connect" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_bt_connect</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_bt_connect_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>连接并按需配对</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的设备连接服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">options</span></code> （输入）非空连接配置，包含明确的远端 peer、本机角色及配对策略。按需配对和角色初始化由服务内部完成。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示连接请求已受理。失败返回统一错误码，例如角色不支持、配对策略不可执行或资源忙。指定角色就绪才报告成功终态。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-bt-disconnect">
+<span id="index-36"></span><span id="c.het_svc_bt_disconnect"></span><h3>het_svc_bt_disconnect<a class="headerlink" href="#het-svc-bt-disconnect" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_bt_disconnect</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_peer_t</span><span class="w"> </span><span class="o">*</span><span class="n">peer</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>断开指定设备</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的设备连接服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">peer</span></code> （输入）非空远端标识，指定要断开的设备。作用范围按该连接实例的角色约定限定。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示断开请求已受理。失败返回统一错误码。断开成功不删除配对，也不关闭整个蓝牙适配器。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-bt-pairing-reply">
+<span id="index-37"></span><span id="c.het_svc_bt_pairing_reply"></span><h3>het_svc_bt_pairing_reply<a class="headerlink" href="#het-svc-bt-pairing-reply" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_bt_pairing_reply</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_bt_pairing_reply_t</span><span class="w"> </span><span class="o">*</span><span class="n">reply</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>答复交互式配对</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的设备连接服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reply</span></code> （输入）非空配对答复，包含当前 challenge ID、接受/拒绝以及该挑战所需 PIN/passkey。敏感内容不写日志。</p></li>
+<li><p><strong>返回值</strong> 0 表示配对答复已提交。失败返回统一错误码，例如挑战过期、参数错误或交互配对不支持。提交答复不代表配对已完成。</p></li>
+</ul>
+</section>
+</section>
+<section id="ble-het-svc-ble-h">
+<span id="svc-ble"></span><h2>BLE 数据通道 (het_svc_ble.h)<a class="headerlink" href="#ble-het-svc-ble-h" title="Link to this heading"></a></h2>
+<p><strong>仅有公共声明</strong>　当前 X1 服务源码中未找到本组实现。</p>
+<section class="api-entry" id="het-svc-ble-channel-open">
+<span id="index-38"></span><span id="c.het_svc_ble_channel_open"></span><h3>het_svc_ble_channel_open<a class="headerlink" href="#het-svc-ble-channel-open" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_ble_channel_open</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_ble_channel_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_channel</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>建立通道</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的蓝牙数据服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">options</span></code> （输入）非空通道配置，包含 SERVER/CLIENT 角色、预定义 profile、安全要求和收包回调。客户端必须指定 peer，回调 user 保持到通道终态退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_channel</span></code> （输出）非空输出地址。成功得到长任务通道令牌，提交失败置 0。READY 后才能收发，关闭后在终态释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示通道建立任务已受理。失败返回统一错误码，例如角色/profile 不支持或资源忙。READY 为中间事件，不结束该通道令牌。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-ble-channel-send">
+<span id="index-39"></span><span id="c.het_svc_ble_channel_send"></span><h3>het_svc_ble_channel_send<a class="headerlink" href="#het-svc-ble-channel-send" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_ble_channel_send</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="n">channel</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>发送业务消息</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">channel</span></code> （输入）已 READY 且仍活动的 BLE 通道请求令牌。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data</span></code> （输入）非空业务消息缓冲。有界消息在受理前复制，不要求调用方保存至发送完成。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">length</span></code> （输入）消息字节数，不超过该 profile 公开上限。是否允许空消息由 profile 明确。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示发送请求已受理。失败返回统一错误码，例如通道未就绪、消息过长或队列满。本地发出与对端应用确认使用不同完成依据。</p></li>
+</ul>
+</section>
+</section>
+<section id="wi-fi-het-svc-network-h">
+<span id="svc-network"></span><h2>网络与 Wi-Fi (het_svc_network.h)<a class="headerlink" href="#wi-fi-het-svc-network-h" title="Link to this heading"></a></h2>
+<p><strong>仅有公共声明</strong>　当前 X1 服务源码中未找到本组实现。</p>
+<section class="api-entry" id="het-svc-wifi-scan">
+<span id="index-40"></span><span id="c.het_svc_wifi_scan"></span><h3>het_svc_wifi_scan<a class="headerlink" href="#het-svc-wifi-scan" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_wifi_scan</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_wifi_scan_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>扫描可用 Wi-Fi</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的网络服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">options</span></code> （输入）非空 Wi-Fi 扫描配置，包含结果回调及扫描时限。回调 user 保持到扫描终态退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示扫描已受理。失败返回统一错误码，例如实例不是 Wi-Fi、扫描不支持或设备忙。结果经专用回调交付。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-network-connect">
+<span id="index-41"></span><span id="c.het_svc_network_connect"></span><h3>het_svc_network_connect<a class="headerlink" href="#het-svc-network-connect" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_network_connect</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_network_connect_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>接入指定网络</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的网络服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">options</span></code> （输入）非空接入配置，按网络类型选择 Wi-Fi（SSID 原始字节/长度、凭据引用及保存策略）或 Ethernet（DHCP/静态地址）参数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示接入请求已受理。失败返回统一错误码。获取所需 IP 配置后才报告成功，不等同于已验证互联网可达。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-network-disconnect">
+<span id="index-42"></span><span id="c.het_svc_network_disconnect"></span><h3>het_svc_network_disconnect<a class="headerlink" href="#het-svc-network-disconnect" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_network_disconnect</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>断开网络</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的网络服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示断开网络的请求已受理。失败返回统一错误码。结果通过原请求反馈，不自动删除已保存凭据。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-network-get-snapshot">
+<span id="index-43"></span><span id="c.het_svc_network_get_snapshot"></span><h3>het_svc_network_get_snapshot<a class="headerlink" href="#het-svc-network-get-snapshot" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_network_get_snapshot</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_network_snapshot_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_snapshot</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>读取接入快照</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的网络服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_snapshot</span></code> （输出）非空输出地址，成功写入链路、地址、DNS、有效位及采样时间。未知字段无效。</p></li>
+<li><p><strong>返回值</strong> 0 表示网络快照读取成功。失败返回统一错误码。读取不隐式等待 DHCP 或执行互联网探测。</p></li>
+</ul>
+</section>
+</section>
+<section id="het-svc-voice-h">
+<span id="svc-voice"></span><h2>语音 (het_svc_voice.h)<a class="headerlink" href="#het-svc-voice-h" title="Link to this heading"></a></h2>
+<p><strong>仅有公共声明</strong>　当前 X1 服务源码中未找到本组实现。</p>
+<section class="api-entry" id="het-svc-voice-set-enabled">
+<span id="index-44"></span><span id="c.het_svc_voice_set_enabled"></span><h3>het_svc_voice_set_enabled<a class="headerlink" href="#het-svc-voice-set-enabled" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_voice_set_enabled</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>启用或禁用会话</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的语音服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">enabled</span></code> （输入）true 请求启用语音服务并等待 READY。false 请求停止并等回调退出屏障。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示启停请求已受理。失败返回统一错误码。启用请求完成后会话继续存在，释放该请求不会禁用语音。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-voice-listen">
+<span id="index-45"></span><span id="c.het_svc_voice_listen"></span><h3>het_svc_voice_listen<a class="headerlink" href="#het-svc-voice-listen" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_voice_listen</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_voice_listen_t</span><span class="w"> </span><span class="o">*</span><span class="n">options</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>控制手动监听</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的语音服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">options</span></code> （输入）非空监听控制，区分开始当前语句与正常结束输入。只对支持手动监听的实例使用。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示监听控制已受理。失败返回统一错误码，例如手动模式不支持、会话未就绪或状态冲突。结束输入不等于关闭会话。</p></li>
+</ul>
+</section>
+<section class="api-entry" id="het-svc-voice-speak">
+<span id="index-46"></span><span id="c.het_svc_voice_speak"></span><h3>het_svc_voice_speak<a class="headerlink" href="#het-svc-voice-speak" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_voice_speak</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">text_utf8</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>播报一段文本</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的语音服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">text_utf8</span></code> （输入）非空、合法且以 NUL 结尾的 UTF-8 文本，在受理前复制。字节上限按 profile，当前智灵来源为 2048 字节。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示播报已受理。失败返回统一错误码，例如会话未 READY、文本超限或已有交互。正常终态以本地播放排空为准。</p></li>
+</ul>
+</section>
+</section>
+<section id="het-svc-inference-h">
+<span id="svc-inference"></span><h2>推理 (het_svc_inference.h)<a class="headerlink" href="#het-svc-inference-h" title="Link to this heading"></a></h2>
+<p><strong>仅有公共声明</strong>　当前 X1 服务源码中未找到本组实现。</p>
+<section class="api-entry" id="het-svc-inference-run">
+<span id="index-47"></span><span id="c.het_svc_inference_run"></span><h3>het_svc_inference_run<a class="headerlink" href="#het-svc-inference-run" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_inference_run</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_infer_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">input</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>运行已登记任务</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的推理服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">input</span></code> （输入）非空已登记任务描述，包含 profile ID、类型化输入和调用方结果缓冲。输入描述受理前复制，明确借用的输入/结果缓冲保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示推理任务已受理。失败返回统一错误码，例如模型/格式不支持、结果容量不足或资源忙。执行位置、网络依赖及结果语义按 profile 明示。</p></li>
+</ul>
+</section>
+</section>
+<section id="http-het-svc-http-h">
+<span id="svc-http"></span><h2>HTTP 请求 (het_svc_http.h)<a class="headerlink" href="#http-het-svc-http-h" title="Link to this heading"></a></h2>
+<p><strong>仅有公共声明</strong>　当前 X1 服务源码中未找到本组实现。</p>
+<section class="api-entry" id="het-svc-http-request">
+<span id="index-48"></span><span id="c.het_svc_http_request"></span><h3>het_svc_http_request<a class="headerlink" href="#het-svc-http-request" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">het_status_t</span><span class="w"> </span><span class="nf">het_svc_http_request</span><span class="p">(</span>
+<span class="w">    </span><span class="n">het_svc_target_t</span><span class="w"> </span><span class="n">target</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_http_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">request</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">het_svc_async_t</span><span class="w"> </span><span class="o">*</span><span class="n">async</span><span class="p">,</span>
+<span class="w">    </span><span class="n">het_svc_request_t</span><span class="w"> </span><span class="o">*</span><span class="n">out_request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>执行 HTTP 请求</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> （输入）由产品/BSP 登记的网络请求服务逻辑实例。必须匹配本接口的能力种类，不能传原生设备编号、指针或文件描述符。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">request</span></code> （输入）非空 HTTP 描述，包含 GET/POST、URL、公共 header、有限 body 及响应输出缓冲描述。短描述受理前复制，借用的 body/响应缓冲保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> （输入）本请求的回调、user 和 timeout_ms 配置。可为 NULL，采用运行时默认处理。回调 user 保持到终态回调退出。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out_request</span></code> （输出）非空令牌输出地址。受理成功写入非零请求，提交失败置 0。终态后由持有者释放。</p></li>
+<li><p><strong>返回值</strong> 0 仅表示网络请求已受理。失败返回统一错误码。传输错误与 HTTP 4xx/5xx 分开，响应超出容量不能报告完整成功。</p></li>
+</ul>
+</section>
 </section>
 </section>
 
@@ -597,8 +1109,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="ui.html" class="btn btn-neutral float-left" title="UI API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="../examples/index.html" class="btn btn-neutral float-right" title="示例" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="osal/cond.html" class="btn btn-neutral float-left" title="条件变量 (het_os_cond.h)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="ui.html" class="btn btn-neutral float-right" title="UI API" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

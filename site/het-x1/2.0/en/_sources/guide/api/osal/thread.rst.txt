@@ -1,0 +1,225 @@
+Threads and scheduling (het_os_thread.h)
+========================================
+
+``sdk/include/osal_api/het_os_thread.h``
+
+Initialize the configuration with ``het_os_thread_config_init`` before setting the name and stack. X1 uses 1024 bytes by default and accepts explicit sizes from 256 to 65535 bytes. Only ``HET_OS_SCHED_NORMAL`` and ``HET_OS_THREAD_JOINABLE`` are supported. Prepare arguments before creation as the entry can run before the call returns.
+
+X1 logical priorities run from −7 to 7 with a default of 0. Larger values have higher priority. The adapter maps them to native levels using ``22 - priority``. Do not pass native levels 15 through 29 to ``config.priority``.
+
+Function reference
+------------------
+
+.. index:: single: het_os_thread_create
+
+.. rst-class:: api-entry
+
+het_os_thread_create
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_create(
+       const het_os_thread_config_t *config,
+       het_os_thread_entry_t entry,
+       void *arg,
+       het_os_thread_t *out_thread);
+
+.. index:: single: het_os_thread_self
+
+.. rst-class:: api-entry
+
+het_os_thread_self
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_self(het_os_thread_t *out_thread);
+
+.. index:: single: het_os_thread_exit
+
+.. rst-class:: api-entry
+
+het_os_thread_exit
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   void het_os_thread_exit(void);
+
+.. index:: single: het_os_thread_join
+
+.. rst-class:: api-entry
+
+het_os_thread_join
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_join(het_os_thread_t *thread);
+
+.. index:: single: het_os_thread_init
+
+.. rst-class:: api-entry
+
+het_os_thread_init
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_init(
+       het_os_thread_storage_t *storage,
+       const het_os_thread_config_t *config,
+       het_os_thread_entry_t entry,
+       void *arg,
+       void *stack_start,
+       size_t stack_bytes,
+       het_os_thread_t *out_thread);
+
+**Unavailable on X1**　Valid arguments return ``HET_ERR_COMMON_NOT_SUPPORTED``.
+
+.. index:: single: het_os_thread_startup
+
+.. rst-class:: api-entry
+
+het_os_thread_startup
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_startup(het_os_thread_t thread);
+
+**Unavailable on X1**　Valid arguments return ``HET_ERR_COMMON_NOT_SUPPORTED``.
+
+.. index:: single: het_os_thread_suspend
+
+.. rst-class:: api-entry
+
+het_os_thread_suspend
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_suspend(het_os_thread_t thread);
+
+.. index:: single: het_os_thread_resume
+
+.. rst-class:: api-entry
+
+het_os_thread_resume
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_resume(het_os_thread_t thread);
+
+.. index:: single: het_os_thread_detach
+
+.. rst-class:: api-entry
+
+het_os_thread_detach
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_detach(het_os_thread_t *thread);
+
+**Unavailable on X1**　Valid arguments return ``HET_ERR_COMMON_NOT_SUPPORTED``.
+
+.. index:: single: het_os_thread_equal
+
+.. rst-class:: api-entry
+
+het_os_thread_equal
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_equal(
+       het_os_thread_t lhs,
+       het_os_thread_t rhs,
+       bool *out_equal);
+
+.. index:: single: het_os_thread_config_init
+
+.. rst-class:: api-entry
+
+het_os_thread_config_init
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_config_init(het_os_thread_config_t *config);
+
+.. index:: single: het_os_thread_config_deinit
+
+.. rst-class:: api-entry
+
+het_os_thread_config_deinit
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_config_deinit(het_os_thread_config_t *config);
+
+.. index:: single: het_os_thread_config_set_sched
+
+.. rst-class:: api-entry
+
+het_os_thread_config_set_sched
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_config_set_sched(
+       het_os_thread_config_t *config,
+       het_os_sched_policy_t policy,
+       int32_t priority);
+
+.. index:: single: het_os_thread_yield
+
+.. rst-class:: api-entry
+
+het_os_thread_yield
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_yield(void);
+
+**Unavailable on X1**　Valid arguments return ``HET_ERR_COMMON_NOT_SUPPORTED``.
+
+.. index:: single: het_os_thread_get_stack_free
+
+.. rst-class:: api-entry
+
+het_os_thread_get_stack_free
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_get_stack_free(het_os_thread_t thread, size_t *out_bytes);
+
+.. index:: single: het_os_thread_get_stack_used
+
+.. rst-class:: api-entry
+
+het_os_thread_get_stack_used
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_get_stack_used(het_os_thread_t thread, size_t *out_bytes);
+
+.. index:: single: het_os_thread_get_stack_max_used
+
+.. rst-class:: api-entry
+
+het_os_thread_get_stack_max_used
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_thread_get_stack_max_used(
+       het_os_thread_t thread,
+       size_t *out_bytes);

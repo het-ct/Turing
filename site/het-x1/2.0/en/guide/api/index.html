@@ -21,8 +21,8 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Peripheral HAL" href="peripherals/index.html" />
-    <link rel="prev" title="het_textarea text input box component" href="../widgets/textarea.html" />
+    <link rel="next" title="HAL API" href="peripherals/index.html" />
+    <link rel="prev" title="UI components" href="../widgets/index.html" />
 </head>
 
 <body class="wy-body-for-nav">
@@ -51,11 +51,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Get started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">Developer Guide</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">API Reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">Peripheral HAL</a></li>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html">Middleware API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="services.html">Service API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ui.html">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html">Unified service API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
@@ -90,71 +89,50 @@
 
   <section id="api-reference">
 <h1>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading"></a></h1>
-<p>图灵 and 智灵 share C declarations under <code class="docutils literal notranslate"><span class="pre">sdk/include/</span></code>. The implementation notes here apply to X1. Verify platform libraries and device mappings when porting to 智灵.</p>
-<p>The shared HAL scope covers <strong>ADC, UART, IIC, SPI, GPIO and PWM</strong>. This guide documents DAC, LCD, QDEC and timers as X1 extensions. Check configuration structures, board instances, timeouts and return values on each platform.</p>
-<ul class="simple">
-<li><p><strong>Common</strong> — <code class="docutils literal notranslate"><span class="pre">common_api/het_types.h</span></code> and <code class="docutils literal notranslate"><span class="pre">common_api/het_err.h</span></code> define status types and <a class="reference internal" href="../reference/errror.html"><span class="doc">Status and error codes</span></a>.</p></li>
-<li><p><strong>HAL</strong> — <code class="docutils literal notranslate"><span class="pre">hal_api/het_api_hal.h</span></code> controls peripherals by instance. Include the DAC and QDEC headers separately.</p></li>
-<li><p><strong>OSAL</strong> — <code class="docutils literal notranslate"><span class="pre">osal_api/het_api_osal.h</span></code> covers threads, synchronization, time and memory. See <a class="reference internal" href="../developer-guide/os.html"><span class="doc">OSAL threads, queues and timers</span></a>.</p></li>
-<li><p><strong>Service</strong> — <code class="docutils literal notranslate"><span class="pre">service_api/het_api_service.h</span></code> uses logical targets, snapshots and request handles. See <a class="reference internal" href="services.html"><span class="doc">Unified service API</span></a>.</p></li>
-<li><p><strong>UI</strong> — <code class="docutils literal notranslate"><span class="pre">ui_api/het_api_ui.h</span></code> defines widgets, layouts and events. See <a class="reference internal" href="ui.html"><span class="doc">UI API</span></a>.</p></li>
-</ul>
-<p>This reference uses SDK <code class="docutils literal notranslate"><span class="pre">2c74758</span></code> and API revision <code class="docutils literal notranslate"><span class="pre">a1cc124</span></code>. A declaration requires a matching implementation at link time. Review <code class="docutils literal notranslate"><span class="pre">sdk/sdk.mk</span></code>, feature switches and board resources before enabling a capability.</p>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="peripherals/index.html">Peripheral HAL</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/adc.html">ADC analog-to-digital conversion (het_adc.h)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/dac.html">DAC digital-to-analog conversion (het_dac.h)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/gpio.html">GPIO general input and output (het_gpio.h)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/iic.html">IIC bus (het_iic.h)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/lcd.html">LCD display controller (het_lcd.h)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/pwm.html">PWM pulse width modulation (het_pwm.h)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/qdec.html">QDEC Quadrature Decoder (het_qdec.h)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/spi.html">SPI serial peripheral interface (het_spi.h)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/timer.html">Hardware timer (het_timer.h)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="peripherals/uart.html">UART asynchronous serial port (het_uart.h)</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="middleware.html">Middleware API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html#sdk-middlewares-fs-het-fs-h">sdk/middlewares/fs/het_fs.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="middleware.html#sdk-middlewares-sensor-include-het-camera-h">sdk/middlewares/sensor/include/het_camera.h</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="cbb.html">CBB API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="cbb.html#call-a-component">Call a component</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="ui.html">UI API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="services.html">Unified service API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="services.html#choose-a-call-pattern">Choose a call pattern</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#read-display-brightness">Read display brightness</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#observe-and-release">Observe and release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#x1-coverage">X1 coverage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-display-h">het_svc_display.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-device-h">het_svc_device.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-settings-h">het_svc_settings.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-input-h">het_svc_input.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-sensor-h">het_svc_sensor.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-actuator-h">het_svc_actuator.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-runtime-h">het_svc_runtime.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-light-h">het_svc_light.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-log-h">het_svc_log.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-store-h">het_svc_store.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-power-h">het_svc_power.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#het-svc-usb-h">het_svc_usb.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="services.html#additional-service-declarations">Additional service declarations</a></li>
-</ul>
-</li>
-</ul>
-</div>
+<p>Choose a layer by task. Header paths are relative to <code class="docutils literal notranslate"><span class="pre">sdk/include/</span></code>. Include an individual module header when that is all you need.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 44.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Use case</p></th>
+<th class="head"><p>Aggregate header</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="peripherals/index.html"><span class="doc">HAL API</span></a></p></td>
+<td><p>Control pins, buses, serial ports and hardware timers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hal_api/het_api_hal.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="osal/index.html"><span class="doc">OSAL API</span></a></p></td>
+<td><p>Run threads, synchronize tasks, exchange messages and manage memory</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">osal_api/het_api_osal.h</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="services.html"><span class="doc">Service API</span></a></p></td>
+<td><p>Read device state, control brightness and observe sensors</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">service_api/het_api_service.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ui.html"><span class="doc">UI API</span></a></p></td>
+<td><p>Create widgets and configure layout, text and events</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ui_api/het_api_ui.h</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Use the <a class="reference internal" href="services.html#svc-display"><span class="std std-ref">display service</span></a> for a brightness preference and <a class="reference internal" href="peripherals/lcd.html"><span class="doc">LCD display controller (het_lcd.h)</span></a> for panel control. Include <code class="docutils literal notranslate"><span class="pre">hal_api/het_dac.h</span></code> and <code class="docutils literal notranslate"><span class="pre">hal_api/het_qdec.h</span></code> separately for DAC and QDEC.</p>
+<p>Functions returning <code class="docutils literal notranslate"><span class="pre">het_status_t</span></code> use <code class="docutils literal notranslate"><span class="pre">HET_OK</span></code> (0) for success. For asynchronous requests wait for the final result after acceptance. Check other return types individually. See <code class="docutils literal notranslate"><span class="pre">common_api/het_types.h</span></code> and <a class="reference internal" href="../reference/errror.html"><span class="doc">Status and error codes</span></a>.</p>
+<p>This chapter covers X1 SDK <code class="docutils literal notranslate"><span class="pre">2c74758</span></code> and API revision <code class="docutils literal notranslate"><span class="pre">a1cc124</span></code>. 图灵 and 智灵 share declarations. Check device mappings, build options and linked libraries when porting.</p>
+
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../widgets/textarea.html" class="btn btn-neutral float-left" title="het_textarea text input box component" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="peripherals/index.html" class="btn btn-neutral float-right" title="Peripheral HAL" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../widgets/index.html" class="btn btn-neutral float-left" title="UI components" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="peripherals/index.html" class="btn btn-neutral float-right" title="HAL API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

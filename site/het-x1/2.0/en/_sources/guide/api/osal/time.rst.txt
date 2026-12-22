@@ -1,0 +1,44 @@
+Time and clocks (het_os_time.h)
+===============================
+
+``sdk/include/osal_api/het_os_time.h``
+
+Measure elapsed time by subtracting two ``het_os_now_ms`` readings. X1 only reports monotonic clock resolution. The real-time clock returns ``HET_ERR_COMMON_NOT_SUPPORTED``.
+
+Function reference
+------------------
+
+.. index:: single: het_os_sleep_ms
+
+.. rst-class:: api-entry
+
+het_os_sleep_ms
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_sleep_ms(uint32_t delay_ms);
+
+.. index:: single: het_os_now_ms
+
+.. rst-class:: api-entry
+
+het_os_now_ms
+^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_now_ms(uint64_t *out_ms);
+
+.. index:: single: het_os_clock_get_resolution
+
+.. rst-class:: api-entry
+
+het_os_clock_get_resolution
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_clock_get_resolution(
+       het_os_clock_t clock,
+       uint64_t *out_resolution_ns);

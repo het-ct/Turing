@@ -50,22 +50,12 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/architecture.html">软件架构与分层</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/security.html">系统安全</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/board-config.html">板级配置 config.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/memory.html">内存与存储管理</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/hal.html">HAL 外设</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/drivers.html">驱动与 BSP</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/middleware.html">中间件</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/cbb.html">CBB 能力组件</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/ui-widgets.html">UI 控件</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/ui-effects.html">UI 特效</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/os.html">OSAL 线程、队列与定时器</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/power-management.html">低功耗与电源管理</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/ota.html">OTA 升级</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB 能力组件</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">UI 组件</a><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api/index.html">API接口</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../api/peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/services.html">Service API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../api/ui.html">UI API</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="arc.html">het_arc 圆弧组件</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">het_bar 进度条组件</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#id1">接口声明</a></li>
@@ -88,7 +78,6 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">硬件平台</a></li>
@@ -110,8 +99,8 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../developer-guide/index.html">开发者指南</a></li>
-          <li class="breadcrumb-item"><a href="index.html">UI 组件</a></li>
+          <li class="breadcrumb-item"><a href="../api/index.html">API接口</a></li>
+          <li class="breadcrumb-item"><a href="../api/ui.html">UI API</a></li>
       <li class="breadcrumb-item active">het_bar 进度条组件</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -262,8 +251,8 @@
 <p>设置 bar 的颜色</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> bar 组件对象</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">indic</span></code> 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">bg</span></code> 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">indic</span></code> 指示部分的样式。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bg</span></code> 背景样式。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-bar-set-bg-style">
@@ -274,7 +263,7 @@
 <p>设置背景颜色</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> bar 组件对象</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">bg</span></code> 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bg</span></code> 背景样式。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-bar-set-indic-style">
@@ -285,7 +274,7 @@
 <p>设置指示器颜色</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> bar 组件对象</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">indic</span></code> 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">indic</span></code> 指示部分的样式。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-bar-set-bg-alpha">
@@ -409,8 +398,8 @@
 <p>设置进度条组件的渐变样式</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> 组件对象，必须是本接口对应的有效对象。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">in</span></code> 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">bg</span></code> 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">in</span></code> 指示部分的渐变配置指针。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bg</span></code> 背景渐变配置指针。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-bar-get-value">
@@ -421,7 +410,7 @@
 <p>获取当前值</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> bar 组件对象</p></li>
-<li><p><strong>返回值</strong> 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。</p></li>
+<li><p><strong>返回值</strong> 当前值。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-bar-get-min-value">
@@ -432,7 +421,7 @@
 <p>获取最小值</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> bar 组件对象</p></li>
-<li><p><strong>返回值</strong> 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。</p></li>
+<li><p><strong>返回值</strong> 最小值。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-bar-get-max-value">
@@ -443,7 +432,7 @@
 <p>获取最大值</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> bar 组件对象</p></li>
-<li><p><strong>返回值</strong> 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。</p></li>
+<li><p><strong>返回值</strong> 最大值。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-bar-get-start-value">
@@ -454,7 +443,7 @@
 <p>获取起始值</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> bar 组件对象</p></li>
-<li><p><strong>返回值</strong> 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。</p></li>
+<li><p><strong>返回值</strong> 起始值。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-bar-get-mode">
@@ -465,7 +454,7 @@
 <p>获取 bar 模式</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> 组件对象，必须是本接口对应的有效对象。</p></li>
-<li><p><strong>返回值</strong> 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。</p></li>
+<li><p><strong>返回值</strong>  bar 模式。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-bar-get-orientation">
@@ -476,7 +465,7 @@
 <p>获取方向</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> 组件对象，必须是本接口对应的有效对象。</p></li>
-<li><p><strong>返回值</strong> 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。</p></li>
+<li><p><strong>返回值</strong> 方向。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-bar-get-animating">
@@ -487,7 +476,7 @@
 <p>查询动画是否正在播放</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> bar 组件对象</p></li>
-<li><p><strong>返回值</strong> 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。</p></li>
+<li><p><strong>返回值</strong> 动画播放中返回 true，否则返回 false。</p></li>
 </ul>
 </section>
 </section>

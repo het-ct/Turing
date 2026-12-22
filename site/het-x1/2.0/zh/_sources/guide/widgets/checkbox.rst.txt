@@ -30,7 +30,7 @@ het_checkbox_create
 * ``page`` 所属页面
 * ``mode`` 内部子背景模式
 * ``max_word`` 文本最大字符数
-* ``anim_enable`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``anim_enable`` 是否启用勾选动画。
 * **返回值** 成功时为组件对象，失败时为 NULL。
 
 .. index:: single: het_checkbox_set_pos
@@ -64,7 +64,7 @@ het_checkbox_set_geometry
 设置复选框组件的位置和尺寸
 
 * ``obj`` 组件对象，必须是本接口对应的有效对象。
-* ``rect`` 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。
+* ``rect`` 组件的位置与尺寸，包含 x、y、wid 和 hei。
 
 .. index:: single: het_checkbox_set_box_size
 
@@ -295,4 +295,4 @@ het_checkbox_get_checked
 获取 checkbox 当前勾选状态
 
 * ``obj`` checkbox 对象指针
-* **返回值** 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。
+* **返回值** 已勾选返回 true，否则返回 false。

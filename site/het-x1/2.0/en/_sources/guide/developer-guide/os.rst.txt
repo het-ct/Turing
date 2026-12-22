@@ -40,200 +40,32 @@ X1 limitations
 
 Static threads and IPC objects, thread detach and yield, timer overruns, condition variables, OSAL files and directories, real-time clock operations and blocking queue sends return ``HET_ERR_COMMON_NOT_SUPPORTED``. ``het_os_queue_send_wait`` supports zero wait only. Board tests live in ``sdk/het_os/test/``.
 
-het_os_thread.h
----------------
+For signatures and platform restrictions see :doc:`../api/osal/index`.
 
-.. index:: single: het_os_thread_create
-.. index:: single: het_os_thread_self
-.. index:: single: het_os_thread_exit
-.. index:: single: het_os_thread_join
-.. index:: single: het_os_thread_init
-.. index:: single: het_os_thread_startup
-.. index:: single: het_os_thread_suspend
-.. index:: single: het_os_thread_resume
-.. index:: single: het_os_thread_detach
-.. index:: single: het_os_thread_equal
-.. index:: single: het_os_thread_config_init
-.. index:: single: het_os_thread_config_deinit
-.. index:: single: het_os_thread_config_set_sched
-.. index:: single: het_os_thread_yield
-.. index:: single: het_os_thread_get_stack_free
-.. index:: single: het_os_thread_get_stack_used
-.. index:: single: het_os_thread_get_stack_max_used
+.. _het_os_thread-h:
 
-.. code-block:: c
+* :doc:`Threads and scheduling <../api/osal/thread>`
 
-   het_status_t het_os_thread_create(
-       const het_os_thread_config_t *config,
-       het_os_thread_entry_t entry,
-       void *arg,
-       het_os_thread_t *out_thread);
-   het_status_t het_os_thread_self(het_os_thread_t *out_thread);
-   void het_os_thread_exit(void);
-   het_status_t het_os_thread_join(het_os_thread_t *thread);
-   het_status_t het_os_thread_init(
-       het_os_thread_storage_t *storage,
-       const het_os_thread_config_t *config,
-       het_os_thread_entry_t entry,
-       void *arg,
-       void *stack_start,
-       size_t stack_bytes,
-       het_os_thread_t *out_thread);
-   het_status_t het_os_thread_startup(het_os_thread_t thread);
-   het_status_t het_os_thread_suspend(het_os_thread_t thread);
-   het_status_t het_os_thread_resume(het_os_thread_t thread);
-   het_status_t het_os_thread_detach(het_os_thread_t *thread);
-   het_status_t het_os_thread_equal(
-       het_os_thread_t lhs,
-       het_os_thread_t rhs,
-       bool *out_equal);
-   het_status_t het_os_thread_config_init(het_os_thread_config_t *config);
-   het_status_t het_os_thread_config_deinit(het_os_thread_config_t *config);
-   het_status_t het_os_thread_config_set_sched(
-       het_os_thread_config_t *config,
-       het_os_sched_policy_t policy,
-       int32_t priority);
-   het_status_t het_os_thread_yield(void);
-   het_status_t het_os_thread_get_stack_free(het_os_thread_t thread, size_t *out_bytes);
-   het_status_t het_os_thread_get_stack_used(het_os_thread_t thread, size_t *out_bytes);
-   het_status_t het_os_thread_get_stack_max_used(
-       het_os_thread_t thread,
-       size_t *out_bytes);
+.. _het_os_time-h:
 
-het_os_mutex.h
---------------
+* :doc:`Time and clocks <../api/osal/time>`
 
-.. index:: single: het_os_mutex_create
-.. index:: single: het_os_mutex_lock
-.. index:: single: het_os_mutex_unlock
-.. index:: single: het_os_mutex_destroy
-.. index:: single: het_os_mutex_init
-.. index:: single: het_os_mutex_create_ex
+.. _het_os_mutex-h:
 
-.. code-block:: c
+* :doc:`Mutexes <../api/osal/mutex>`
 
-   het_status_t het_os_mutex_create(het_os_mutex_t *out_mutex);
-   het_status_t het_os_mutex_lock(het_os_mutex_t mutex, uint32_t timeout_ms);
-   het_status_t het_os_mutex_unlock(het_os_mutex_t mutex);
-   het_status_t het_os_mutex_destroy(het_os_mutex_t *mutex);
-   het_status_t het_os_mutex_init(
-       het_os_mutex_storage_t *storage,
-       het_os_mutex_t *out_mutex);
-   het_status_t het_os_mutex_create_ex(
-       const het_os_mutex_config_t *config,
-       het_os_mutex_t *out_mutex);
+.. _het_os_sem-h:
 
-het_os_sem.h
-------------
+* :doc:`Semaphores <../api/osal/sem>`
 
-.. index:: single: het_os_sem_create
-.. index:: single: het_os_sem_wait
-.. index:: single: het_os_sem_post
-.. index:: single: het_os_sem_destroy
-.. index:: single: het_os_sem_init
-.. index:: single: het_os_sem_get_count
+.. _het_os_queue-h:
 
-.. code-block:: c
+* :doc:`Message queues <../api/osal/queue>`
 
-   het_status_t het_os_sem_create(uint32_t initial_count, het_os_sem_t *out_sem);
-   het_status_t het_os_sem_wait(het_os_sem_t sem, uint32_t timeout_ms);
-   het_status_t het_os_sem_post(het_os_sem_t sem);
-   het_status_t het_os_sem_destroy(het_os_sem_t *sem);
-   het_status_t het_os_sem_init(
-       het_os_sem_storage_t *storage,
-       uint32_t initial_count,
-       het_os_sem_t *out_sem);
-   het_status_t het_os_sem_get_count(het_os_sem_t sem, uint32_t *out_count);
+.. _het_os_timer-h:
 
-het_os_queue.h
---------------
+* :doc:`Software timers <../api/osal/timer>`
 
-.. index:: single: het_os_queue_create
-.. index:: single: het_os_queue_send
-.. index:: single: het_os_queue_recv
-.. index:: single: het_os_queue_destroy
-.. index:: single: het_os_queue_init
-.. index:: single: het_os_queue_send_wait
-.. index:: single: het_os_queue_get_info
+.. _het_os_memory-h:
 
-.. code-block:: c
-
-   het_status_t het_os_queue_create(
-       size_t message_size,
-       uint32_t capacity,
-       het_os_queue_t *out_queue);
-   het_status_t het_os_queue_send(het_os_queue_t queue, const void *message, size_t size);
-   het_status_t het_os_queue_recv(
-       het_os_queue_t queue,
-       void *message,
-       size_t buffer_capacity,
-       uint32_t timeout_ms);
-   het_status_t het_os_queue_destroy(het_os_queue_t *queue);
-   het_status_t het_os_queue_init(
-       het_os_queue_storage_t *storage,
-       void *pool,
-       size_t pool_bytes,
-       size_t message_size,
-       uint32_t capacity,
-       het_os_queue_t *out_queue);
-   het_status_t het_os_queue_send_wait(
-       het_os_queue_t queue,
-       const void *message,
-       size_t size,
-       uint32_t timeout_ms);
-   het_status_t het_os_queue_get_info(het_os_queue_t queue, het_os_queue_info_t *out_info);
-
-het_os_time.h
--------------
-
-.. index:: single: het_os_sleep_ms
-.. index:: single: het_os_now_ms
-.. index:: single: het_os_clock_get_resolution
-
-.. code-block:: c
-
-   het_status_t het_os_sleep_ms(uint32_t delay_ms);
-   het_status_t het_os_now_ms(uint64_t *out_ms);
-   het_status_t het_os_clock_get_resolution(
-       het_os_clock_t clock,
-       uint64_t *out_resolution_ns);
-
-het_os_timer.h
---------------
-
-.. index:: single: het_os_timer_create
-.. index:: single: het_os_timer_start
-.. index:: single: het_os_timer_stop
-.. index:: single: het_os_timer_destroy
-.. index:: single: het_os_timer_get_info
-.. index:: single: het_os_timer_get_overrun
-
-.. code-block:: c
-
-   het_status_t het_os_timer_create(
-       het_os_timer_cb_t callback,
-       void *user,
-       het_os_timer_t *out_timer);
-   het_status_t het_os_timer_start(
-       het_os_timer_t timer,
-       uint32_t first_ms,
-       uint32_t period_ms);
-   het_status_t het_os_timer_stop(het_os_timer_t timer);
-   het_status_t het_os_timer_destroy(het_os_timer_t *timer);
-   het_status_t het_os_timer_get_info(het_os_timer_t timer, het_os_timer_info_t *out_info);
-   het_status_t het_os_timer_get_overrun(het_os_timer_t timer, uint32_t *out_overrun);
-
-het_os_memory.h
----------------
-
-.. index:: single: het_os_malloc
-.. index:: single: het_os_free
-.. index:: single: het_os_calloc
-.. index:: single: het_os_realloc
-
-.. code-block:: c
-
-   void *het_os_malloc(size_t size);
-   void het_os_free(void *ptr);
-   void *het_os_calloc(size_t count, size_t size);
-   void *het_os_realloc(void *ptr, size_t size);
+* :doc:`Heap memory <../api/osal/memory>`

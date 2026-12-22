@@ -1,23 +1,38 @@
 API接口
 ========
 
-图灵、智灵共用同一套 C 接口声明。下列路径相对 ``sdk/include/``。本页按图灵 X1 的实现说明可用范围，移植到智灵时需核对对应平台库和设备映射。
+从使用场景选择接口层。下表中的头文件路径相对 ``sdk/include/``。只使用一个模块时，也可以直接包含该模块的头文件。
 
-跨平台 HAL 统一范围为 **ADC、UART、IIC、SPI、GPIO、PWM** 六类。DAC、LCD、QDEC 和 Timer 在本手册中按 X1 扩展说明。跨平台复用时还要核对配置结构、板级实例、超时和返回值。
+.. list-table::
+   :header-rows: 1
+   :widths: 20 44 36
 
-* **Common** — ``common_api/het_types.h``、``common_api/het_err.h``。状态和 :doc:`../reference/errror`。
-* **HAL** — ``hal_api/het_api_hal.h``。按实例控制外设，DAC 与 QDEC 需单独包含对应头文件。
-* **OSAL** — ``osal_api/het_api_osal.h``。管理线程、同步、时间和内存，见 :doc:`../developer-guide/os`。
-* **Service** — ``service_api/het_api_service.h``。使用逻辑目标、快照和请求句柄，见 :doc:`services`。
-* **UI** — ``ui_api/het_api_ui.h``。定义组件、布局和事件，见 :doc:`ui`。
+   * - 接口层
+     - 使用场景
+     - 聚合头文件
+   * - :doc:`peripherals/index`
+     - 控制 GPIO、串口、总线和定时器等外设
+     - ``hal_api/het_api_hal.h``
+   * - :doc:`osal/index`
+     - 创建线程、同步任务、收发消息和管理内存
+     - ``osal_api/het_api_osal.h``
+   * - :doc:`services`
+     - 读取设备状态，控制亮度，订阅传感器数据
+     - ``service_api/het_api_service.h``
+   * - :doc:`ui`
+     - 创建控件，设置布局、文本和交互事件
+     - ``ui_api/het_api_ui.h``
 
-本文对应 SDK ``2c74758`` 与接口子模块 ``a1cc124``。头文件提供声明，链接时还需要所选平台实现。检查 ``sdk/sdk.mk``、产品开关和板级资源后再启用功能。
+例如，设置产品的亮度偏好用 :ref:`显示服务 <svc-display>`，调试面板驱动用 :doc:`peripherals/lcd`。使用 DAC 或 QDEC 时需单独包含 ``hal_api/het_dac.h`` 或 ``hal_api/het_qdec.h``。
+
+返回 ``het_status_t`` 的函数用 ``HET_OK`` （0）表示成功。异步请求受理后还需等待终态。其他返回类型请按函数说明判断。公共类型见 ``common_api/het_types.h``，错误码见 :doc:`../reference/errror`。
+
+本章依据图灵 X1 SDK ``2c74758`` 和接口子仓库 ``a1cc124``。图灵、智灵共用接口声明，具体功能由对应平台库实现。跨平台移植时请核对实例、配置和链接库。
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
 
    peripherals/index
-   middleware
-   cbb
-   ui
+   osal/index
    services
+   ui

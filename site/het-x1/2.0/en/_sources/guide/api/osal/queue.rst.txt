@@ -1,0 +1,112 @@
+Message queues (het_os_queue.h)
+===============================
+
+``sdk/include/osal_api/het_os_queue.h``
+
+A FIFO copies fixed-size messages. Keep any referenced data alive separately. Sends are immediate and receives accept a timeout. See the :doc:`queue example <../../developer-guide/os>`.
+
+Function reference
+------------------
+
+.. index:: single: het_os_queue_create
+
+.. rst-class:: api-entry
+
+het_os_queue_create
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_create(
+       size_t message_size,
+       uint32_t capacity,
+       het_os_queue_t *out_queue);
+
+.. index:: single: het_os_queue_send
+
+.. rst-class:: api-entry
+
+het_os_queue_send
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_send(
+       het_os_queue_t queue,
+       const void *message,
+       size_t size);
+
+.. index:: single: het_os_queue_recv
+
+.. rst-class:: api-entry
+
+het_os_queue_recv
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_recv(
+       het_os_queue_t queue,
+       void *message,
+       size_t buffer_capacity,
+       uint32_t timeout_ms);
+
+.. index:: single: het_os_queue_destroy
+
+.. rst-class:: api-entry
+
+het_os_queue_destroy
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_destroy(het_os_queue_t *queue);
+
+.. index:: single: het_os_queue_init
+
+.. rst-class:: api-entry
+
+het_os_queue_init
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_init(
+       het_os_queue_storage_t *storage,
+       void *pool,
+       size_t pool_bytes,
+       size_t message_size,
+       uint32_t capacity,
+       het_os_queue_t *out_queue);
+
+**Unavailable on X1**　Valid arguments return ``HET_ERR_COMMON_NOT_SUPPORTED``.
+
+.. index:: single: het_os_queue_send_wait
+
+.. rst-class:: api-entry
+
+het_os_queue_send_wait
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_send_wait(
+       het_os_queue_t queue,
+       const void *message,
+       size_t size,
+       uint32_t timeout_ms);
+
+**X1 limitation**　Only ``timeout_ms = 0`` is supported, equivalent to ``het_os_queue_send``. Other valid waits return ``HET_ERR_COMMON_NOT_SUPPORTED``.
+
+.. index:: single: het_os_queue_get_info
+
+.. rst-class:: api-entry
+
+het_os_queue_get_info
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_get_info(
+       het_os_queue_t queue,
+       het_os_queue_info_t *out_info);

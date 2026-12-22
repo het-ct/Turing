@@ -68,6 +68,8 @@
 <li class="toctree-l2"><a class="reference internal" href="os.html">OSAL threads, queues and timers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="power-management.html">Low power consumption and power management</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ota.html">OTA upgrade</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/middleware.html">Middleware API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/cbb.html">CBB API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB capability components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../widgets/index.html">UI components</a></li>
 </ul>
@@ -134,7 +136,7 @@
 </section>
 <section id="declarations-and-implementations">
 <h2>Declarations and implementations<a class="headerlink" href="#declarations-and-implementations" title="Link to this heading"></a></h2>
-<p>For brightness preferences, use the display service in <a class="reference internal" href="../api/services.html"><span class="doc">Unified service API</span></a>. The X1 service manages persistence and policy. The panel driver controls output. For wiring and refresh diagnostics, see <a class="reference internal" href="../api/peripherals/lcd.html"><span class="doc">LCD display controller (het_lcd.h)</span></a>.</p>
+<p>For brightness preferences, use the display service in <a class="reference internal" href="../api/services.html"><span class="doc">Service API</span></a>. The X1 service manages persistence and policy. The panel driver controls output. For wiring and refresh diagnostics, see <a class="reference internal" href="../api/peripherals/lcd.html"><span class="doc">LCD display controller (het_lcd.h)</span></a>.</p>
 <p>Hardware adapters live in <code class="docutils literal notranslate"><span class="pre">sdk/hal/soc/het_x1/</span></code>, OS adapters in <code class="docutils literal notranslate"><span class="pre">sdk/het_os/</span></code>, services in <code class="docutils literal notranslate"><span class="pre">sdk/services/</span></code> and the vendor BSP in <code class="docutils literal notranslate"><span class="pre">sdk/vendor/platform/bsp/</span></code>. Use the public headers listed in <a class="reference internal" href="../api/index.html"><span class="doc">API Reference</span></a> to keep vendor types out of application code.</p>
 </section>
 </section>

@@ -1,0 +1,84 @@
+Condition variables (het_os_cond.h)
+===================================
+
+``sdk/include/osal_api/het_os_cond.h``
+
+.. warning::
+
+   Every function on this page returns ``HET_ERR_COMMON_NOT_SUPPORTED`` on X1.
+
+On supporting platforms, hold the mutex and test the shared condition in a loop. Recheck it after waking.
+
+Function reference
+------------------
+
+.. index:: single: het_os_cond_create
+
+.. rst-class:: api-entry
+
+het_os_cond_create
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_cond_create(het_os_cond_t *out_cond);
+
+.. index:: single: het_os_cond_destroy
+
+.. rst-class:: api-entry
+
+het_os_cond_destroy
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_cond_destroy(het_os_cond_t *cond);
+
+.. index:: single: het_os_cond_wait
+
+.. rst-class:: api-entry
+
+het_os_cond_wait
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_cond_wait(
+       het_os_cond_t cond,
+       het_os_mutex_t mutex,
+       uint32_t timeout_ms);
+
+.. index:: single: het_os_cond_signal
+
+.. rst-class:: api-entry
+
+het_os_cond_signal
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_cond_signal(het_os_cond_t cond);
+
+.. index:: single: het_os_cond_broadcast
+
+.. rst-class:: api-entry
+
+het_os_cond_broadcast
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_cond_broadcast(het_os_cond_t cond);
+
+.. index:: single: het_os_cond_create_ex
+
+.. rst-class:: api-entry
+
+het_os_cond_create_ex
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_cond_create_ex(
+       const het_os_cond_config_t *config,
+       het_os_cond_t *out_cond);

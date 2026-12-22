@@ -1,0 +1,163 @@
+消息队列 (het_os_queue.h)
+=========================
+
+``sdk/include/osal_api/het_os_queue.h``
+
+队列按 FIFO 顺序复制固定长度的消息。若消息包含指针，调用方负责所指数据的生命周期。发送不等待，接收可指定超时。完整示例见 :doc:`../../developer-guide/os`。
+
+函数原型与参数
+--------------
+
+.. index:: single: het_os_queue_create
+
+.. rst-class:: api-entry
+
+het_os_queue_create
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_create(
+       size_t message_size,
+       uint32_t capacity,
+       het_os_queue_t *out_queue);
+
+创建指定容量队列
+
+* ``message_size`` （输入）每条消息的固定字节数，必须大于 0。
+* ``capacity`` （输入）最多容纳的消息条数，必须大于 0 且不超过后端能力。
+* ``out_queue`` （输出）传入非空地址。成功时由调用方持有新句柄，失败时置空。
+* **返回值** 0 表示成功。失败返回统一错误码，如尺寸/容量非法、资源不足或后端不支持。尺寸计算需检查溢出。
+
+.. index:: single: het_os_queue_send
+
+.. rst-class:: api-entry
+
+het_os_queue_send
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_send(
+       het_os_queue_t queue,
+       const void *message,
+       size_t size);
+
+立即发送消息副本
+
+* ``queue`` （输入）有效固定长度 FIFO 队列。
+* ``message`` （输入）非空消息缓冲区，调用期间有效。复制字节，不深拷贝内部指针。
+* ``size`` （输入）发送字节数，必须等于创建时的 message_size。
+* **返回值** 0 表示成功。失败返回统一错误码。满队列立即返回暂不可用，不等待，不增加隐含发送超时。
+
+.. index:: single: het_os_queue_recv
+
+.. rst-class:: api-entry
+
+het_os_queue_recv
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_recv(
+       het_os_queue_t queue,
+       void *message,
+       size_t buffer_capacity,
+       uint32_t timeout_ms);
+
+等待接收消息
+
+* ``queue`` （输入）有效固定长度 FIFO 队列。
+* ``message`` （输出）非空接收缓冲区，成功写入一条固定长度消息。失败时内容不保证有效。
+* ``buffer_capacity`` （输入）可写缓冲区字节数，不得小于创建时的 message_size。
+* ``timeout_ms`` （输入）等待时间，单位 ms，0 立即尝试，1..INT32_MAX 有限等待，UINT32_MAX 永久等待，其余值非法。
+* **返回值** 0 表示成功。失败返回统一错误码。空队列立即尝试返回暂不可用，有限等待到期返回超时。不静默截断。
+
+.. index:: single: het_os_queue_destroy
+
+.. rst-class:: api-entry
+
+het_os_queue_destroy
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_destroy(het_os_queue_t *queue);
+
+销毁队列
+
+* ``queue`` （输入/输出）拥有队列句柄的地址。仅用于动态创建且已停止并发使用的对象。销毁成功置空，失败保留句柄。
+* **返回值** 0 表示成功。失败返回统一错误码。先结束收发与等待者。队列中指针所指对象由业务所有者清理。
+
+.. index:: single: het_os_queue_init
+
+.. rst-class:: api-entry
+
+het_os_queue_init
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_init(
+       het_os_queue_storage_t *storage,
+       void *pool,
+       size_t pool_bytes,
+       size_t message_size,
+       uint32_t capacity,
+       het_os_queue_t *out_queue);
+
+**X1 暂不支持**　有效参数下返回 ``HET_ERR_COMMON_NOT_SUPPORTED``。
+
+初始化调用方消息池
+
+* ``storage`` （输入/输出）调用方提供的静态队列控制存储。
+* ``pool`` （输入/输出）调用方消息池，按后端要求对齐。使用期间不得释放。
+* ``pool_bytes`` （输入）池总字节数，含必要管理开销，不能简单等同 message_size × capacity。
+* ``message_size`` （输入）固定消息字节数，大于 0。
+* ``capacity`` （输入）容量条数，大于 0。
+* ``out_queue`` （输出）成功得到静态队列句柄，失败置空。
+* **公共接口返回值** 0 表示成功。失败返回统一错误码。
+
+.. index:: single: het_os_queue_send_wait
+
+.. rst-class:: api-entry
+
+het_os_queue_send_wait
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_send_wait(
+       het_os_queue_t queue,
+       const void *message,
+       size_t size,
+       uint32_t timeout_ms);
+
+**X1 限制**　仅支持 ``timeout_ms = 0``，等同于 ``het_os_queue_send``。其他合法等待值返回 ``HET_ERR_COMMON_NOT_SUPPORTED``。
+
+按指定等待时间发送消息
+
+* ``queue`` （输入）支持等待发送扩展的队列。
+* ``message`` （输入）调用期间有效的非空消息地址。
+* ``size`` （输入）等于固定消息字节数。
+* ``timeout_ms`` （输入）等待时间，单位 ms，0 立即尝试，1..INT32_MAX 有限等待，UINT32_MAX 永久等待，其余值非法。
+* **返回值** 0 表示成功。失败返回统一错误码。
+
+.. index:: single: het_os_queue_get_info
+
+.. rst-class:: api-entry
+
+het_os_queue_get_info
+^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_queue_get_info(
+       het_os_queue_t queue,
+       het_os_queue_info_t *out_info);
+
+读取消息大小、队列容量和当前消息数
+
+* ``queue`` （输入）有效队列句柄。
+* ``out_info`` （输出）公共信息结构，包含消息字节数、容量和当前消息数。并发下为快照。
+* **返回值** 0 表示成功。失败返回统一错误码。

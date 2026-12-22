@@ -1,0 +1,207 @@
+Files and directories (het_os_file.h)
+=====================================
+
+``sdk/include/osal_api/het_os_file.h``
+
+.. warning::
+
+   Every function on this page returns ``HET_ERR_COMMON_NOT_SUPPORTED`` on X1.
+
+These declarations describe the portable contract. For X1 file I/O see :doc:`../middleware`. For binary objects stored by key see :doc:`../services`.
+
+Function reference
+------------------
+
+.. index:: single: het_os_file_open
+
+.. rst-class:: api-entry
+
+het_os_file_open
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_open(
+       const char *path,
+       uint32_t flags,
+       het_os_file_t *out_file);
+
+.. index:: single: het_os_file_close
+
+.. rst-class:: api-entry
+
+het_os_file_close
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_close(het_os_file_t *file);
+
+.. index:: single: het_os_file_read
+
+.. rst-class:: api-entry
+
+het_os_file_read
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_read(
+       het_os_file_t file,
+       void *buffer,
+       size_t size,
+       size_t *out_read);
+
+.. index:: single: het_os_file_write
+
+.. rst-class:: api-entry
+
+het_os_file_write
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_write(
+       het_os_file_t file,
+       const void *buffer,
+       size_t size,
+       size_t *out_written);
+
+.. index:: single: het_os_file_seek
+
+.. rst-class:: api-entry
+
+het_os_file_seek
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_seek(
+       het_os_file_t file,
+       int64_t offset,
+       het_os_seek_whence_t whence,
+       uint64_t *out_position);
+
+.. index:: single: het_os_file_sync
+
+.. rst-class:: api-entry
+
+het_os_file_sync
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_sync(het_os_file_t file);
+
+.. index:: single: het_os_file_truncate
+
+.. rst-class:: api-entry
+
+het_os_file_truncate
+^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_truncate(het_os_file_t file, uint64_t length);
+
+.. index:: single: het_os_file_stat
+
+.. rst-class:: api-entry
+
+het_os_file_stat
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_stat(const char *path, het_os_file_info_t *out_info);
+
+.. index:: single: het_os_file_fstat
+
+.. rst-class:: api-entry
+
+het_os_file_fstat
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_fstat(het_os_file_t file, het_os_file_info_t *out_info);
+
+.. index:: single: het_os_file_rename
+
+.. rst-class:: api-entry
+
+het_os_file_rename
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_rename(const char *old_path, const char *new_path);
+
+.. index:: single: het_os_file_remove
+
+.. rst-class:: api-entry
+
+het_os_file_remove
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_file_remove(const char *path);
+
+.. index:: single: het_os_dir_create
+
+.. rst-class:: api-entry
+
+het_os_dir_create
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_dir_create(const char *path);
+
+.. index:: single: het_os_dir_remove
+
+.. rst-class:: api-entry
+
+het_os_dir_remove
+^^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_dir_remove(const char *path);
+
+.. index:: single: het_os_dir_open
+
+.. rst-class:: api-entry
+
+het_os_dir_open
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_dir_open(const char *path, het_os_dir_t *out_dir);
+
+.. index:: single: het_os_dir_read
+
+.. rst-class:: api-entry
+
+het_os_dir_read
+^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_dir_read(
+       het_os_dir_t dir,
+       het_os_dir_entry_t *out_entry,
+       bool *out_has_entry);
+
+.. index:: single: het_os_dir_close
+
+.. rst-class:: api-entry
+
+het_os_dir_close
+^^^^^^^^^^^^^^^^
+
+.. code-block:: c
+
+   het_status_t het_os_dir_close(het_os_dir_t *dir);

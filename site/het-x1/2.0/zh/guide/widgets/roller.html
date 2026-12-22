@@ -50,22 +50,12 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../quick-start/index.html">快速开始</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">开始使用</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/architecture.html">软件架构与分层</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/security.html">系统安全</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/board-config.html">板级配置 config.h</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/memory.html">内存与存储管理</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/hal.html">HAL 外设</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/drivers.html">驱动与 BSP</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/middleware.html">中间件</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/cbb.html">CBB 能力组件</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/ui-widgets.html">UI 控件</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/ui-effects.html">UI 特效</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/os.html">OSAL 线程、队列与定时器</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/power-management.html">低功耗与电源管理</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../developer-guide/ota.html">OTA 升级</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cbb/index.html">CBB 能力组件</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">UI 组件</a><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../developer-guide/index.html">开发者指南</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api/index.html">API接口</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../api/peripherals/index.html">HAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/services.html">Service API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../api/ui.html">UI API</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="arc.html">het_arc 圆弧组件</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bar.html">het_bar 进度条组件</a></li>
 <li class="toctree-l3"><a class="reference internal" href="button.html">het_button 按钮组件</a></li>
@@ -88,7 +78,6 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API接口</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">示例</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../demo-projects/index.html">演示工程</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform/index.html">硬件平台</a></li>
@@ -110,8 +99,8 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../developer-guide/index.html">开发者指南</a></li>
-          <li class="breadcrumb-item"><a href="index.html">UI 组件</a></li>
+          <li class="breadcrumb-item"><a href="../api/index.html">API接口</a></li>
+          <li class="breadcrumb-item"><a href="../api/ui.html">UI API</a></li>
       <li class="breadcrumb-item active">het_roller 滚轮选择器组件</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -140,8 +129,8 @@
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">pool</span></code> 内存池指针</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">page</span></code> 所属页面</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">visible_cnt</span></code> 可见行数</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">max_word</span></code> 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">visible_cnt</span></code> 可见行数，建议取 1、3、5 或 7，避免偶数行引起错位。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_word</span></code> 每个可见行的文本容量。</p></li>
 <li><p><strong>返回值</strong> 成功时为组件对象，失败时为 NULL。</p></li>
 </ul>
 </section>
@@ -203,10 +192,10 @@
 <p>设置配色</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> Roller 对象指针</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">bg</span></code> 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">sel</span></code> 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">txt</span></code> 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">sel_txt</span></code> 含义及取值范围见本接口说明和配套公共类型；使用方案约定的单位。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bg</span></code> 滚轮背景颜色。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sel</span></code> 选中行的背景颜色。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">txt</span></code> 普通行的文字颜色。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sel_txt</span></code> 选中行的文字颜色。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-roller-set-font">
@@ -284,7 +273,7 @@
 <p>获取当前选中项索引</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">obj</span></code> Roller 对象指针（const）</p></li>
-<li><p><strong>返回值</strong> 返回本接口对应的当前值、状态或处理结果；详见备注，不套用 OSAL/服务的状态码判断。</p></li>
+<li><p><strong>返回值</strong> 当前选中项的索引，从 0 开始。</p></li>
 </ul>
 </section>
 <section class="api-entry" id="het-roller-get-selected-str">

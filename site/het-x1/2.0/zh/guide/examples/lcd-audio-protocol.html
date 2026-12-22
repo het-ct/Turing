@@ -95,7 +95,7 @@
 
   <section id="id1">
 <h1>显示服务验证<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">application/tests/demo_svc/het_test_display_backlight.c</span></code> 演示亮度偏好写入和快照回读。先按 <a class="reference internal" href="../api/services.html"><span class="doc">统一服务 API</span></a> 读取快照，记录有效字段和原始值。写入后检查屏幕、回读值和重启后的持久化结果，最后恢复原偏好。</p>
+<p><code class="docutils literal notranslate"><span class="pre">application/tests/demo_svc/het_test_display_backlight.c</span></code> 演示亮度偏好写入和快照回读。先按 <a class="reference internal" href="../api/services.html"><span class="doc">Service API</span></a> 读取快照，记录有效字段和原始值。写入后检查屏幕、回读值和重启后的持久化结果，最后恢复原偏好。</p>
 <p>音频和产品协议依赖配套板卡与服务库。<code class="docutils literal notranslate"><span class="pre">het_svc_audio.h</span></code> 提供统一声明，接入前先确认实际后端和音频资源。</p>
 </section>
 

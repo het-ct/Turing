@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>片内外设 HAL &mdash; Turing SDK开发手册 2.0</title>
+  <title>HAL API &mdash; Turing SDK开发手册 2.0</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e891653f" />
@@ -52,7 +52,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">开始使用</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../developer-guide/index.html">开发者指南</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">API接口</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">片内外设 HAL</a><ul>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">HAL API</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="adc.html">ADC 模数转换（het_adc.h）</a></li>
 <li class="toctree-l3"><a class="reference internal" href="dac.html">DAC 数模转换（het_dac.h）</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gpio.html">GPIO 通用输入输出（het_gpio.h）</a></li>
@@ -65,10 +65,9 @@
 <li class="toctree-l3"><a class="reference internal" href="uart.html">UART 异步串口（het_uart.h）</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../middleware.html">中间件 API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../cbb.html">CBB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../osal/index.html">OSAL API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../services.html">Service API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../ui.html">UI API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../services.html">统一服务 API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">示例</a></li>
@@ -93,7 +92,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../index.html">API接口</a></li>
-      <li class="breadcrumb-item active">片内外设 HAL</li>
+      <li class="breadcrumb-item active">HAL API</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   <li class="sdk-toolbar-actions"><label class="sdk-language-switch sdk-navigation-select"><span class="fa fa-globe" aria-hidden="true"></span><span class="sr-only">切换语言</span><select aria-label="切换语言"><option value="../../../../en/guide/api/peripherals/index.html">English</option><option value="../../../../zh/guide/api/peripherals/index.html" selected>简体中文</option></select></label></li></ul>
@@ -102,59 +101,23 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
 
-  <section id="hal">
-<h1>片内外设 HAL<a class="headerlink" href="#hal" title="Link to this heading"></a></h1>
+  <section id="hal-api">
+<h1>HAL API<a class="headerlink" href="#hal-api" title="Link to this heading"></a></h1>
 <p>跨平台 HAL 统一范围为 <strong>ADC、UART、IIC、SPI、GPIO、PWM</strong> 六类。DAC、LCD、QDEC 和 Timer 在本手册中按 X1 扩展说明。跨平台复用时还要核对配置结构、板级实例、超时和返回值。</p>
 <p>各页列出 <code class="docutils literal notranslate"><span class="pre">sdk/include/hal_api/</span></code> 中的函数声明和 X1 使用限制。<code class="docutils literal notranslate"><span class="pre">het_api_hal.h</span></code> 汇总 ADC、SPI、LCD、Timer、PWM、UART、GPIO 和 IIC。使用 DAC、QDEC 时分别包含 <code class="docutils literal notranslate"><span class="pre">het_dac.h</span></code>、<code class="docutils literal notranslate"><span class="pre">het_qdec.h</span></code>。</p>
 <p>移植步骤见 <a class="reference internal" href="../../developer-guide/hal.html"><span class="doc">HAL 外设</span></a>，接线见 <a class="reference internal" href="../../developer-guide/board-config.html"><span class="doc">板级配置 config.h</span></a>。</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="adc.html">ADC 模数转换（het_adc.h）</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="adc.html#id1">配置结构</a></li>
-<li class="toctree-l2"><a class="reference internal" href="adc.html#id2">函数声明与参数</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="dac.html">DAC 数模转换（het_dac.h）</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="dac.html#id1">函数声明与参数</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="gpio.html">GPIO 通用输入输出（het_gpio.h）</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="gpio.html#id1">配置结构</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gpio.html#id2">函数声明与参数</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="iic.html">IIC 总线（het_iic.h）</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="iic.html#id1">配置结构</a></li>
-<li class="toctree-l2"><a class="reference internal" href="iic.html#id2">函数声明与参数</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="lcd.html">LCD 显示控制器（het_lcd.h）</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="lcd.html#id1">函数声明与参数</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="pwm.html">PWM 脉宽调制（het_pwm.h）</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="pwm.html#id1">配置结构</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pwm.html#id2">函数声明与参数</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="qdec.html">QDEC 正交解码器（het_qdec.h）</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="qdec.html#id1">函数声明与参数</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="spi.html">SPI 串行外设接口（het_spi.h）</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="spi.html#id1">配置结构</a></li>
-<li class="toctree-l2"><a class="reference internal" href="spi.html#id2">函数声明与参数</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="timer.html">Timer 定时器（het_timer.h）</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="timer.html#id1">函数声明与参数</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="uart.html">UART 异步串口（het_uart.h）</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="uart.html#id1">配置结构</a></li>
-<li class="toctree-l2"><a class="reference internal" href="uart.html#id2">函数声明与参数</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="adc.html">ADC 模数转换（het_adc.h）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dac.html">DAC 数模转换（het_dac.h）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gpio.html">GPIO 通用输入输出（het_gpio.h）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iic.html">IIC 总线（het_iic.h）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lcd.html">LCD 显示控制器（het_lcd.h）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pwm.html">PWM 脉宽调制（het_pwm.h）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qdec.html">QDEC 正交解码器（het_qdec.h）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spi.html">SPI 串行外设接口（het_spi.h）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timer.html">Timer 定时器（het_timer.h）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="uart.html">UART 异步串口（het_uart.h）</a></li>
 </ul>
 </div>
 </section>
